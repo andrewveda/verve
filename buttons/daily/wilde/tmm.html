@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Model Millionaire</title>
+<!-- Auth Guard to protect and load user session -->
+<script src="../../auth-guard.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Playfair+Display:wght@600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6ea;--fg:#2a2540;--mut:#7a6f5c;--card:#fffdf7;--bd:#e6d9b8;--ac:#9a7b2f;--ok:#2f6b4f;--bad:#a1263a;--fs:20px;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{overflow:hidden;overscroll-behavior:none}
+body{margin:0;background:radial-gradient(circle at 50% 0,#fffdf7,#f6eedb);color:var(--fg);font:16px/1.4 "Cormorant Garamond",Georgia,serif;height:calc(var(--vh,100dvh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;overflow:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fffdf7;z-index:8}
+.top{flex:none;background:#fffdf7;border-bottom:3px double #b08d3c}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 10px}
+.t{font:400 30px/1 "Pinyon Script",cursive;color:#4a1f2f}
+.r{display:flex;align-items:center;gap:5px}
+.t small{display:block;font:italic 500 13px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--mut);max-width:42vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pn{font-size:14px;color:var(--mut);margin-right:2px}
+button{font:700 15px "Cormorant Garamond",Georgia,serif;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--fg)}
+.top button{min-height:36px;min-width:38px;padding:0 8px}
+button.pri{background:linear-gradient(#b08d3c,#8f7027);color:#fff;border-color:#8f7027}
+button:disabled{opacity:.4}
+.prog{height:3px;background:var(--bd)}.prog i{display:block;height:100%;width:0;background:var(--ac);transition:width .25s}
+#ps{flex:1;min-height:0;overflow:hidden;width:100%;max-width:680px;margin:0 auto;box-sizing:border-box}
+#tx{padding:12px 16px}
+#tx h1{font:700 calc(var(--fs)*1.35)/1.2 "Playfair Display",Georgia,serif;margin:0 0 .15em;color:#4a1f2f;text-align:center;letter-spacing:.02em}
+#tx h1::after{content:"❦";display:block;font-size:.6em;color:#b08d3c;margin-top:.2em}
+#tx .by{font:italic 500 calc(var(--fs)*.85) "Cormorant Garamond",Georgia,serif;color:var(--mut);margin:0 0 .9em;text-align:center}
+#pt{font:500 calc(var(--fs)*1.12)/1.7 "Cormorant Garamond",Georgia,serif;margin:0;white-space:pre-line}
+#pt.q{font-style:italic;border-left:3px solid var(--ac);padding-left:12px}
+#pt.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){#pt.shake{animation:none}}
+.bl{display:inline-block;min-width:3.4em;border-bottom:2px solid var(--ac);text-align:center;line-height:1.1;font-style:normal}
+.bl.cur{background:rgba(176,141,60,.22);border-radius:4px 4px 0 0}
+.bl.ok{color:var(--ok);border-bottom-color:var(--ok);font-weight:700}
+.low{flex:none;width:100%;max-width:680px;margin:0 auto;box-sizing:border-box;padding:0 10px}
+.box{background:var(--card);border:2px solid #e0cf9f;border-radius:14px;padding:6px 10px;margin-top:6px;box-shadow:0 2px 6px rgba(154,123,47,.12)}
+.lb{display:flex;justify-content:space-between;align-items:center}
+.lb label{font:700 19px/1.1 "Cormorant Garamond",Georgia,serif;color:#4a1f2f}
+.dn{display:none;min-height:32px;padding:0 12px;font-size:14px}
+textarea{display:block;width:100%;box-sizing:border-box;height:46px;font:700 21px/26px "Cormorant Garamond",Georgia,serif;padding:0 10px;border:2px dashed var(--ac);border-radius:10px;color:var(--fg);resize:none;background-color:var(--bg);background-image:repeating-linear-gradient(transparent,transparent 25px,var(--bd) 25px,var(--bd) 26px);background-attachment:local}
+#op{display:flex;gap:8px;align-items:center;border-color:var(--ac)}
+#op .msg{flex:1;text-align:center;font:700 16px "Cormorant Garamond",Georgia,serif;color:var(--mut);padding:8px 0}
+#op .msg.good{color:var(--ok)}
+.opt{flex:1;min-height:48px;font:700 19px "Cormorant Garamond",Georgia,serif;padding:0 6px}
+.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+#rs{min-height:26px;font-size:22px;line-height:26px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-bottom:4px}
+#rs:empty::before{content:"Tap an emoji to unlock Next ↓ (required)";font:italic 700 15px "Cormorant Garamond",Georgia,serif;color:var(--bad)}
+.em{display:flex;gap:4px}.em button{flex:1;min-width:0;min-height:38px;padding:0;font-size:21px;line-height:1;background:var(--bg)}
+.em button:active{transform:scale(1.2)}.em .x{font-size:15px;color:var(--mut)}
+.dock{flex:none;display:flex;gap:8px;padding:8px 10px;margin-top:6px;background:var(--card);border-top:3px double #b08d3c}
+.dock button{flex:1;min-height:48px;font-size:17px}
+.ty .dock,.ty #op,.ty #rx{display:none}.ty .dn{display:block}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#2a2540;color:#fffdf7;padding:10px 16px;border-radius:99px;font:700 15px "Cormorant Garamond",Georgia,serif;display:none;z-index:20;max-width:90%}
+.ctl{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.ctl button{min-height:32px;min-width:38px;padding:0 8px}
+#pn{font-size:15px;color:var(--mut)}
+</style></head><body>
+<div id="ps"><div id="tx"></div></div>
+<div class="low">
+<div class="box" id="op"></div>
+<div class="box" id="b1"><div class="lb"><label for="cm">✏️ My comments on this page</label><button class="dn">Done ✓</button></div><textarea id="cm" placeholder="Tap here and type your thoughts…"></textarea></div>
+<div class="box" id="rx"><div class="ctl"><b id="pn"></b><span class="r"><button id="fm" aria-label="Smaller text">A−</button><button id="fp" aria-label="Bigger text" style="font-size:19px">A+</button></span></div><div class="prog"><i id="pr"></i></div><div id="rs" style="margin-top:4px"></div><div class="em"></div></div>
+</div>
+<div class="dock"><button id="pv">← Back</button><button id="nx" class="pri" disabled>Next →</button></div>
+<div id="toast"></div>
+<script>
+const QUEST_ID='Quest 88';
+const TITLE='The Model Millionaire';
+const BY='A Note of Admiration · by Oscar Wilde';
+const BLANKS=3;                              // blanks per page (minimum 3 recommended)
+const MAX_WORDS=40, MIN_WORDS=34;            // page length: a new page starts once it has MIN_WORDS words
+const P=[
+`Unless one is wealthy there is no use in being a charming fellow. Romance is the privilege of the rich, not the profession of the unemployed. The poor should be practical and prosaic. It is better to have a permanent income than to be fascinating. These are the great truths of modern life which Hughie Erskine never realised. Poor Hughie! Intellectually, we must admit, he was not of much importance. He never said a brilliant or even an ill-natured thing in his life. But then he was wonderfully good-looking, with his crisp brown hair, his clear-cut profile, and his grey eyes. He was as popular with men as he was with women, and he had every accomplishment except that of making money. His father had bequeathed him his cavalry sword, and a History of the Peninsular War in fifteen volumes. Hughie hung the first over his looking-glass, put the second on a shelf between Ruff’s Guide and Bailey’s Magazine, and lived on two hundred a year that an old aunt allowed him. He had tried everything. He had gone on the Stock Exchange for six months; but what was a butterfly to do among bulls and bears? He had been a tea-merchant for a little longer, but had soon tired of pekoe and souchong. Then he had tried selling dry sherry. That did not answer; the sherry was a little too dry. Ultimately he became nothing, a delightful, ineffectual young man with a perfect profile and no profession. To make matters worse, he was in love. The girl he loved was Laura Merton, the daughter of a retired Colonel who had lost his temper and his digestion in India, and had never found either of them again. Laura adored him, and he was ready to kiss her shoe-strings. They were the handsomest couple in London, and had not a penny-piece between them. The Colonel was very fond of Hughie, but would not hear of any engagement. “Come to me, my boy, when you have got ten thousand pounds of your own, and we will see about it,” he used to say; and Hughie looked very glum in those days, and had to go to Laura for consolation. One morning, as he was on his way to Holland Park, where the Mertons lived, he dropped in to see a great friend of his, Alan Trevor. Trevor was a painter. Indeed, few people escape that nowadays. But he was also an artist, and artists are rather rare. Personally he was a strange rough fellow, with a freckled face and a red ragged beard. However, when he took up the brush he was a real master, and his pictures were eagerly sought after. He had been very much attracted by Hughie at first, it must be acknowledged, entirely on account of his personal charm. “The only people a painter should know,” he used to say, “are people who are bête and beautiful, people who are an artistic pleasure to look at and an intellectual repose to talk to. Men who are dandies and women who are darlings rule the world, at least they should do so.” However, after he got to know Hughie better, he liked him quite as much for his bright, buoyant spirits and his generous, reckless nature, and had given him the permanent entrée to his studio. When Hughie came in he found Trevor putting the finishing touches to a wonderful life-size picture of a beggar-man. The beggar himself was standing on a raised platform in a corner of the studio. He was a wizened old man, with a face like wrinkled parchment, and a most piteous expression. Over his shoulders was flung a coarse brown cloak, all tears and tatters; his thick boots were patched and cobbled, and with one hand he leant on a rough stick, while with the other he held out his battered hat for alms. “What an amazing model!” whispered Hughie, as he shook hands with his friend. “An amazing model?” shouted Trevor at the top of his voice; “I should think so! Such beggars as he are not to be met with every day. A trouvaille, mon cher; a living Velasquez! My stars! what an etching Rembrandt would have made of him!” “Poor old chap!” said Hughie, “how miserable he looks! But I suppose, to you painters, his face is his fortune?” “Certainly,” replied Trevor, “you don’t want a beggar to look happy, do you?” “How much does a model get for sitting?” asked Hughie, as he found himself a comfortable seat on a divan. “A shilling an hour.” “And how much do you get for your picture, Alan?” “Oh, for this I get two thousand!” “Pounds?” “Guineas. Painters, poets, and physicians always get guineas.” “Well, I think the model should have a percentage,” cried Hughie, laughing; “they work quite as hard as you do.” “Nonsense, nonsense! Why, look at the trouble of laying on the paint alone, and standing all day long at one’s easel! It’s all very well, Hughie, for you to talk, but I assure you that there are moments when Art almost attains to the dignity of manual labour. But you mustn’t chatter; I’m very busy. Smoke a cigarette, and keep quiet.” After some time the servant came in, and told Trevor that the frame-maker wanted to speak to him. “Don’t run away, Hughie,” he said, as he went out, “I will be back in a moment.” The old beggar-man took advantage of Trevor’s absence to rest for a moment on a wooden bench that was behind him. He looked so forlorn and wretched that Hughie could not help pitying him, and felt in his pockets to see what money he had. All he could find was a sovereign and some coppers. “Poor old fellow,” he thought to himself, “he wants it more than I do, but it means no hansoms for a fortnight”; and he walked across the studio and slipped the sovereign into the beggar’s hand. The old man started, and a faint smile flitted across his withered lips. “Thank you, sir,” he said, “thank you.” Then Trevor arrived, and Hughie took his leave, blushing a little at what he had done. He spent the day with Laura, got a charming scolding for his extravagance, and had to walk home. That night he strolled into the Palette Club about eleven o’clock, and found Trevor sitting by himself in the smoking-room drinking hock and seltzer. “Well, Alan, did you get the picture finished all right?” he said, as he lit his cigarette. “Finished and framed, my boy!” answered Trevor; “and, by-the-bye, you have made a conquest. That old model you saw is quite devoted to you. I had to tell him all about you—who you are, where you live, what your income is, what prospects you have—” “My dear Alan,” cried Hughie, “I shall probably find him waiting for me when I go home. But of course you are only joking. Poor old wretch! I wish I could do something for him. I think it is dreadful that any one should be so miserable. I have got heaps of old clothes at home—do you think he would care for any of them? Why, his rags were falling to bits.” “But he looks splendid in them,” said Trevor. “I wouldn’t paint him in a frock-coat for anything. What you call rags I call romance. What seems poverty to you is picturesqueness to me. However, I’ll tell him of your offer.” “Alan,” said Hughie seriously, “you painters are a heartless lot.” “An artist’s heart is his head,” replied Trevor; “and besides, our business is to realise the world as we see it, not to reform it as we know it. A chacun son métier. And now tell me how Laura is. The old model was quite interested in her.” “You don’t mean to say you talked to him about her?” said Hughie. “Certainly I did. He knows all about the relentless colonel, the lovely Laura, and the £10,000.” “You told that old beggar all my private affairs?” cried Hughie, looking very red and angry. “My dear boy,” said Trevor, smiling, “that old beggar, as you call him, is one of the richest men in Europe. He could buy all London to-morrow without overdrawing his account. He has a house in every capital, dines off gold plate, and can prevent Russia going to war when he chooses.” “What on earth do you mean?” exclaimed Hughie. “What I say,” said Trevor. “The old man you saw to-day in the studio was Baron Hausberg. He is a great friend of mine, buys all my pictures and that sort of thing, and gave me a commission a month ago to paint him as a beggar. Que voulez-vous? La fantaisie d’un millionnaire! And I must say he made a magnificent figure in his rags, or perhaps I should say in my rags; they are an old suit I got in Spain.” “Baron Hausberg!” cried Hughie. “Good heavens! I gave him a sovereign!” and he sank into an armchair the picture of dismay. “Gave him a sovereign!” shouted Trevor, and he burst into a roar of laughter. “My dear boy, you’ll never see it again. Son affaire c’est l’argent des autres.” “I think you might have told me, Alan,” said Hughie sulkily, “and not have let me make such a fool of myself.” “Well, to begin with, Hughie,” said Trevor, “it never entered my mind that you went about distributing alms in that reckless way. I can understand your kissing a pretty model, but your giving a sovereign to an ugly one—by Jove, no! Besides, the fact is that I really was not at home to-day to any one; and when you came in I didn’t know whether Hausberg would like his name mentioned. You know he wasn’t in full dress.” “What a duffer he must think me!” said Hughie. “Not at all. He was in the highest spirits after you left; kept chuckling to himself and rubbing his old wrinkled hands together. I couldn’t make out why he was so interested to know all about you; but I see it all now. He’ll invest your sovereign for you, Hughie, pay you the interest every six months, and have a capital story to tell after dinner.” “I am an unlucky devil,” growled Hughie. “The best thing I can do is to go to bed; and, my dear Alan, you mustn’t tell any one. I shouldn’t dare show my face in the Row.” “Nonsense! It reflects the highest credit on your philanthropic spirit, Hughie. And don’t run away. Have another cigarette, and you can talk about Laura as much as you like.” However, Hughie wouldn’t stop, but walked home, feeling very unhappy, and leaving Alan Trevor in fits of laughter. The next morning, as he was at breakfast, the servant brought him up a card on which was written, “Monsieur Gustave Naudin, de la part de M. le Baron Hausberg.” “I suppose he has come for an apology,” said Hughie to himself; and he told the servant to show the visitor up. An old gentleman with gold spectacles and grey hair came into the room, and said, in a slight French accent, “Have I the honour to address Monsieur Erskine?” Hughie bowed. “I have come from Baron Hausberg,” he continued. “The Baron—” “I beg, sir, that you will offer him my sincere apologies,” stammered Hughie. “The Baron,” said the old gentleman with a smile, “has commissioned me to bring you this letter”; and he extended a sealed envelope. On the outside was written, “A wedding present to Hugh Erskine and Laura Merton, from an old beggar,” and inside was a cheque for £10,000. When they were married Alan Trevor was the best man, and the Baron made a speech at the wedding breakfast. “Millionaire models,” remarked Alan, “are rare enough; but, by Jove, model millionaires are rarer still!”`
+];
+const EDGE_FUNCTION_URL="https://yellow-lab-4999.andrewveda.workers.dev/functions/v1/logQuest";
+/* ===== END OF EDITABLE BLOCK ===== */
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const EM=['💯','😁','😂','🤣','👽','✨'];
+const STOP=new Set('about above after again against also because been before being below between both could does doing down during each even every from further have having here hers herself himself into itself just more most much must myself once only other ours over same should some such than that their theirs them then there these they this those through under until very were what when where which while whom will with would your yours anyone someone something everything anything'.split(' '));
+function sents(t){const o=[];let s='';
+ for(let i=0;i<t.length;i++){const c=s+=t[i],ch=t[i];
+  if('.?!'.includes(ch)){if(t[i+1]=='”'){s+='”';i++}
+   if(i+1>=t.length||(t[i+1]==' '&&t[i+2]!='—')){o.push(s.trim());s=''}}}
+ if(s.trim())o.push(s.trim());return o}
+const pages=[];
+P.forEach(par=>{if(par.includes('\n')){let g=[],w=0;par.split(/\n\s*\n/).forEach(st=>{g.push(st.trim());w+=st.split(/\s+/).length;if(w>=MIN_WORDS){pages.push({t:g.join('\n\n')});g=[];w=0}});if(g.length)pages.push({t:g.join('\n\n')});return}
+ let cur=[],w=0;const fl=()=>{if(cur.length){pages.push({t:cur.join(' ')});cur=[];w=0}};
+ sents(par).forEach(s=>{const n=s.split(/\s+/).length;if(cur.length&&w+n>MAX_WORDS)fl();cur.push(s);w+=n;if(w>=MIN_WORDS)fl()});fl()});
+const N=pages.length;
+
+/* ---- automatic cloze builder ---- */
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(a,r){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const uniq=a=>{const s=new Set();return a.filter(w=>{const k=w.toLowerCase();if(s.has(k))return false;s.add(k);return true})};
+const lc=w=>w[0]==w[0].toLowerCase(),noAp=w=>!/[’']/.test(w);
+const ALL=uniq((P.join(' ').match(/[A-Za-z]{4,}/g)||[]).filter(w=>!STOP.has(w.toLowerCase())));
+function build(i,att){
+ const text=pages[i].t,r=rng(i*977+att*131+7);
+ const W=[...text.matchAll(/[A-Za-z]+(?:[’'][A-Za-z]+)?/g)].map(m=>({w:m[0],i:m.index}));
+ let cur=0;const rg=sents(text).map(s=>{const a=text.indexOf(s,cur);cur=a+s.length;return[a,cur]});
+ W.forEach(x=>x.s=Math.max(0,rg.findIndex(([a,b])=>x.i>=a&&x.i<b)));
+ const ok=f=>W.filter(x=>noAp(x.w)&&!STOP.has(x.w.toLowerCase())&&f(x));
+ let c=ok(x=>x.w.length>=4&&lc(x.w));
+ if(c.length<BLANKS)c=ok(x=>x.w.length>=4);
+ if(c.length<BLANKS)c=ok(x=>x.w.length>=3);
+ const seen=new Set();c=c.filter(x=>{const k=x.w.toLowerCase();if(seen.has(k))return false;seen.add(k);return true});
+ const bs={};c.forEach(x=>(bs[x.s]=bs[x.s]||[]).push(x));
+ const keys=shuf(Object.keys(bs),r),pick=[];
+ for(let k=0;keys.length&&pick.length<Math.min(BLANKS,c.length)&&k<200;k++){
+  const arr=bs[keys[k%keys.length]].filter(x=>!pick.includes(x));
+  if(arr.length)pick.push(arr[Math.floor(r()*arr.length)])}
+ pick.sort((a,b)=>a.i-b.i);
+ return pick.map(x=>{
+  const lw=x.w.toLowerCase(),same=y=>noAp(y.w)&&y.w.length>=3&&y.w.toLowerCase()!=lw&&lc(y.w)==lc(x.w)&&!STOP.has(y.w.toLowerCase());
+  let pool=uniq(W.filter(y=>y.s==x.s&&same(y)).map(y=>y.w));
+  if(pool.length<2)pool=uniq([...pool,...W.filter(same).map(y=>y.w)]);
+  if(pool.length<2)pool=uniq([...pool,...ALL.filter(w=>w.toLowerCase()!=lw)]);
+  return{i:x.i,w:x.w,o:shuf([x.w,...shuf(pool,r).slice(0,2)],r)}})}
+
+/* ---- state ---- */
+let KEY='',S={pg:0,fs:20,C:{},R:{},D:{},cor:0,wr:0,T:0,sent:0},R={att:0,bl:[],k:0,lock:false},tt=0,playerName='Guest',playerDept='Unknown',elapsedSeconds=0;
+const save=()=>{if(!KEY)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const hasEm=()=>(S.R[S.pg]||[]).length>0;
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',2200)}
+function fit(){const ps=$('#ps'),tx=$('#tx');let f=S.fs;for(;;){tx.style.setProperty('--fs',f+'px');if(tx.offsetHeight<=ps.clientHeight||f<=11)break;f--}return f}
+function textHTML(){const t=pages[S.pg].t;if(S.D[S.pg])return esc(t);
+ let h='',pos=0;R.bl.forEach((b,n)=>{h+=esc(t.slice(pos,b.i))+(n<R.k?`<span class="bl ok">${esc(b.w)}</span>`:`<span class="bl${n==R.k?' cur':''}"></span>`);pos=b.i+b.w.length});
+ return h+esc(t.slice(pos))}
+function drawText(){const p=$('#pt');p.innerHTML=textHTML();fit()}
+function drawOpts(){const o=$('#op');
+ if(S.D[S.pg]){o.innerHTML=`<div class="msg good">✓ All correct! Now tap an emoji below to unlock ${S.pg==N-1?'Finish':'Next'}.</div>`;return}
+ o.innerHTML=R.bl[R.k].o.map(w=>`<button class="opt" data-w="${esc(w)}">${esc(w)}</button>`).join('')}
+function drawRx(){$('#rs').textContent=(S.R[S.pg]||[]).join('')}
+function drawNav(){$('#nx').disabled=!(S.D[S.pg]&&hasEm())}
+function render(){const i=S.pg,p=pages[i];
+ if(!S.D[i]){R.bl=build(i,R.att);R.k=0}
+ R.lock=false;
+ $('#pn').textContent=(i+1)+' / '+N;$('#pr').style.width=((i+1)/N*100)+'%';
+ $('#tx').innerHTML=(i==0?`<h1>${esc(TITLE)}</h1><div class="by">${esc(BY)}</div>`:'')+`<p id="pt"${/^“[^”]*”$/.test(p.t)?' class="q"':''}></p>`;
+ $('#cm').value=S.C[i]||'';
+ $('#pv').disabled=i==0;$('#nx').textContent=i==N-1?'Finish ✓':'Next →';
+ drawRx();drawOpts();drawNav();drawText()}
+function go(d){const j=S.pg+d;if(j<0||j>=N||R.lock)return;S.pg=j;R.att=0;save();render()}
+$('#pv').onclick=()=>go(-1);
+$('#nx').onclick=()=>{if(!S.D[S.pg])return;if(!hasEm()){toast('Tap an emoji first ✨');return}S.pg==N-1?finish():go(1)};
+function size(d){S.fs=Math.max(14,Math.min(34,S.fs+d));save();const f=fit();if(d>0&&f<S.fs)toast('Biggest that fits this page')}
+$('#fm').onclick=()=>size(-2);$('#fp').onclick=()=>size(2);
+
+/* ---- answering ---- */
+$('#op').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||R.lock)return;
+ const bl=R.bl[R.k];
+ if(b.dataset.w===bl.w){S.cor++;R.k++;
+  if(R.k>=R.bl.length){S.D[S.pg]=1;save();drawText();drawOpts();drawNav();toast('Perfect run ✓ — now tap an emoji');return}
+  save();drawText();drawOpts()}
+ else{S.wr++;R.lock=true;save();b.classList.add('bad');$('#pt').classList.add('shake');
+  setTimeout(()=>{R.att++;toast('Not quite.');render()},250)}});
+
+/* ---- comments + emoji string ---- */
+const ct=$('#cm');
+ct.addEventListener('input',e=>{S.C[S.pg]=e.target.value;save()});
+ct.addEventListener('focus',()=>{document.body.classList.add('ty');setTimeout(()=>{scrollTo(0,0);fit()},300)});
+ct.addEventListener('blur',()=>{document.body.classList.remove('ty');setTimeout(fit,100)});
+document.querySelector('.dn').addEventListener('pointerdown',e=>e.preventDefault());
+document.querySelector('.dn').onclick=()=>ct.blur();
+$('#rx .em').innerHTML=EM.map(e=>`<button data-e="${e}">${e}</button>`).join('')+'<button class="x" data-e="" aria-label="Remove last emoji">⌫</button>';
+$('#rx .em').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=S.R[S.pg]=S.R[S.pg]||[];
+ if(b.dataset.e){if(a.length<40)a.push(b.dataset.e)}else a.pop();save();drawRx();drawNav()});
+
+/* ---- viewport ---- */
+const vv=window.visualViewport;
+function vh(){document.documentElement.style.setProperty('--vh',(vv?vv.height:innerHeight)+'px');scrollTo(0,0);fit()}
+(vv||window).addEventListener('resize',vh);vh();
+
+/* ---- downloadable report ---- */
+function report(){
+ const rows=pages.map((p,i)=>`<section>
+  <h3>Page ${i+1}</h3>
+  <p class="t">${esc(p.t)}</p>
+  <p class="c"><b>✏️ My comments:</b><br>${S.C[i]?esc(S.C[i]).replace(/\n/g,'<br>'):'<i>(none)</i>'}</p>
+  <p class="e"><b>Reaction:</b> <span>${esc((S.R[i]||[]).join('')||'—')}</span></p>
+ </section>`).join('');
+ return `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(TITLE)} – ${esc(playerName)}</title>
+<style>
+body{font:17px/1.6 Georgia,serif;max-width:720px;margin:0 auto;padding:20px;background:#fbf6ea;color:#2a2540}
+h1{margin:0 0 4px;color:#4a1f2f}.meta{color:#7a6f5c;font:14px system-ui,sans-serif;margin-bottom:18px}
+section{background:#fffdf7;border:1px solid #e6d9b8;border-radius:12px;padding:12px 16px;margin:12px 0}
+h3{margin:0 0 6px;font:700 13px system-ui,sans-serif;color:#9a7b2f}
+.t{margin:0 0 8px;white-space:pre-line}.c,.e{margin:6px 0;font-family:system-ui,sans-serif}.e span{font-size:22px}
+</style></head><body>
+<h1>${esc(TITLE)}</h1>
+<div class="meta">${esc(BY)}<br>${esc(playerName)} · ${esc(playerDept)} · ${esc(QUEST_ID)}<br>
+Correct: ${S.cor} · Wrong: ${S.wr} · Time: ${Math.floor(elapsedSeconds/60)}m ${elapsedSeconds%60}s</div>
+${rows}
+</body></html>`}
+
+function downloadReport(){
+ const blob=new Blob([report()],{type:'text/html'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download=(QUEST_ID+'-'+playerName).replace(/[^\w\-]+/g,'_')+'.html';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+/* ---- send scores ---- */
+function finish(){
+ if(!S.sent){S.sent=1;save();
+  fetch(EDGE_FUNCTION_URL,{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({
+   student_name:playerName,department:playerDept,correct:S.cor,wrong:S.wr,time_spent:elapsedSeconds,quest_id:QUEST_ID})}).catch(()=>{S.sent=0;save()});
+ toast('Quest complete! Score sent ✓ Downloading your work…')}
+ else toast('Quest complete ✓ Downloading your work…');
+ downloadReport();
+}
+function boot(){
+ if(window.GH){playerName=window.GH.name||window.GH.username||'Student';playerDept=window.GH.dept||'Department Unspecified'}
+ else{playerName=localStorage.getItem('questPlayerName')||'Test Student';playerDept=localStorage.getItem('questPlayerDept')||'CSE'}
+ 
+ KEY='quest-'+QUEST_ID.replace(/\W/g,'')+'-'+playerName;
+ try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S={...S,...s}}catch(e){}
+ if(S.pg>=N)S.pg=0;
+ elapsedSeconds=S.T||0;render();
+ setInterval(()=>{if(document.visibilityState=='visible'){S.T=(S.T||0)+1;elapsedSeconds=S.T;if(S.T%5==0)save()}},1000);
+}
+const go0=()=>window.GH?boot():setTimeout(boot,500);
+document.readyState=='loading'?addEventListener('DOMContentLoaded',go0):go0();
+if(document.fonts)document.fonts.ready.then(fit);
+</script></body></html>
