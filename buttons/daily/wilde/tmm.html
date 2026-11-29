@@ -66,7 +66,7 @@ textarea{display:block;width:100%;box-sizing:border-box;height:46px;font:700 21p
 <div class="dock"><button id="pv">← Back</button><button id="nx" class="pri" disabled>Next →</button></div>
 <div id="toast"></div>
 <script>
-const QUEST_ID='Quest 88';
+const QUEST_ID='Quest 93';
 const TITLE='The Model Millionaire';
 const BY='A Note of Admiration · by Oscar Wilde';
 const BLANKS=3;                              // blanks per page (minimum 3 recommended)
@@ -219,7 +219,8 @@ function boot(){
  if(window.GH){playerName=window.GH.name||window.GH.username||'Student';playerDept=window.GH.dept||'Department Unspecified'}
  else{playerName=localStorage.getItem('questPlayerName')||'Test Student';playerDept=localStorage.getItem('questPlayerDept')||'CSE'}
  
- KEY='quest-'+QUEST_ID.replace(/\W/g,'')+'-'+playerName;
+ let h=0;for(const ch of P.join('')){h=(h*31+ch.charCodeAt(0))|0}
+ KEY='quest-'+QUEST_ID.replace(/\W/g,'')+'-'+playerName+'-'+(h>>>0).toString(36);
  try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S={...S,...s}}catch(e){}
  if(S.pg>=N)S.pg=0;
  elapsedSeconds=S.T||0;render();
