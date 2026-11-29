@@ -11,7 +11,21 @@ window.PUZZLE_DIRECTORY = {
         "ref": "Marcus Aurelius"
       },
       "puzzles": [
-
+{
+  "id": "quote-229",
+  "num": 229,
+  "title": "Puzzle 229",
+  "sub": "I don't wanna live a thousand years…",
+  "cols": 4,
+  "rows": 5,
+  "quoteData": {
+    "quote": "I don't wanna live a thousand years. If I just live through today, that'll be enough.",
+    "author": "Portgas D. Ace",
+    "contributor": "Kavitha",
+    "dept": "CSE-2",
+    "meaning": "Life isn't about how long we live, but about appreciating each day, valuing the people around us, and making every moment meaningful."
+  }
+},
         {
   "id": "quote-228",
   "num": 228,
