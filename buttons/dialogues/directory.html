@@ -31,7 +31,7 @@ body::before { content:''; position:fixed; inset:0; pointer-events:none; z-index
 .stat-pill { display:flex; align-items:center; gap:0.35rem; font-size:0.78rem; font-weight:500; letter-spacing:0.04em; color:var(--ink-mid); background:var(--paper); border:1px solid var(--border); border-radius:20px; padding:0.28rem 0.75rem; font-family:'DM Sans',sans-serif; transition:all 0.3s ease; }
 .stat-pill.pulse { animation:pillPulse 0.35s ease; }
 @keyframes pillPulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.1); } }
-#timer { color:var(--ink-light); }
+#timer { display:none; }
 #gemsCounter { color:var(--rose-gold-dk); }
 
 .container { position:relative; z-index:1; width:100%; min-height:100vh; }
@@ -126,6 +126,17 @@ body::before { content:''; position:fixed; inset:0; pointer-events:none; z-index
 #nextPageBtn { pointer-events:all; display:none; padding:0.8rem 2.8rem; font-size:0.8rem; font-family:'DM Sans',sans-serif; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; background:var(--ink); border:none; border-radius:50px; cursor:pointer; color:var(--white); transition:all 0.25s var(--transition); box-shadow:var(--shadow-md); animation:btnRise 0.4s var(--transition) forwards; }
 @keyframes btnRise { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
 #nextPageBtn:hover { background:#2e2a26; transform:translateY(-2px); box-shadow:var(--shadow-lg); }
+
+
+/* FINISH PANEL */
+.finish-panel { margin:1.5rem auto 0; max-width:520px; text-align:center; background:var(--white); border:1px solid var(--border); border-radius:20px; padding:2.2rem 2rem 2rem; box-shadow:var(--shadow-lg); position:relative; overflow:hidden; animation:cardReveal 0.7s var(--transition) forwards; }
+.finish-panel::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg, transparent 5%, var(--rose-gold) 40%, var(--rose-gold-lt) 60%, transparent 95%); }
+.finish-emoji { font-size:3rem; line-height:1; margin-bottom:0.6rem; filter:drop-shadow(0 0 18px rgba(196,149,106,0.4)); }
+.finish-title { font-family:'Cormorant Garamond',Georgia,serif; font-size:2.1rem; font-weight:400; color:var(--ink); margin-bottom:0.5rem; }
+.finish-text { font-family:'Cormorant Garamond',Georgia,serif; font-size:1.15rem; line-height:1.6; color:var(--ink-mid); margin-bottom:1.5rem; }
+.finish-btn { width:100%; padding:1rem; font-size:0.82rem; font-family:'DM Sans',sans-serif; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; background:var(--rose-gold); border:none; border-radius:var(--radius-sm); cursor:pointer; color:var(--white); transition:all 0.25s ease; box-shadow:0 4px 16px rgba(196,149,106,0.3); }
+.finish-btn:hover { background:var(--rose-gold-lt); transform:translateY(-2px); }
+.finish-btn:disabled { opacity:0.6; cursor:default; transform:none; }
 
 /* SCORE CARD */
 @keyframes cardReveal { from { opacity:0; transform:translateY(20px) scale(0.98); } to { opacity:1; transform:translateY(0) scale(1); } }
@@ -477,7 +488,7 @@ function launchQuiz() {
 
 function startQuiz() {
   currentLine = 0; correctCount = 0; totalWrongGuesses = 0; gemsCount = 0;
-  busy = false; lineToken++; lineState = null; scoreShown = false;
+  busy = false; lineToken++; lineState = null; scoreShown = false; completionShown = false;
   startTime = Date.now();
   timerEl.textContent = "⏳ 0s";
   gemsCounterEl.textContent = "💎 0";
@@ -622,7 +633,7 @@ function buildChoiceDeck(targetEl) {
 // ── SHOW A LINE ───────────────────────────────────────────
 function showNextLine() {
   if (!chatAreaEl) chatAreaEl = document.getElementById("chatArea");
-  if (currentLine >= conversation.length) { showScore(); return; }
+  if (currentLine >= conversation.length) { showCompletion(); return; }
   updateProgress();
   lineToken++;                       // invalidates any timers from the previous line
   busy = false;
@@ -692,7 +703,7 @@ function handleChoice(card, word, token) {
       if (token !== lineToken) return;
       if (deck) { deck.querySelectorAll('.choice-card').forEach(c => c.classList.add('dismissed')); setTimeout(() => deck.remove(), 250); }
       currentLine++;
-      if (currentLine >= conversation.length) showScore();
+      if (currentLine >= conversation.length) showCompletion();
       else setTimeout(showNextLine, 420);
     }, 520);
   } else {
@@ -768,6 +779,33 @@ function startTimer() {
     const m = Math.floor(e / 60), s = e % 60;
     timerEl.textContent = m > 0 ? `⏳ ${m}m ${s}s` : `⏳ ${e}s`;
   }, 1000);
+}
+
+// ── COMPLETION (celebration + read-through prompt) ────────
+// The timer keeps running (it is hidden) until the student clicks the button.
+let completionShown = false;
+function showCompletion() {
+  if (completionShown) return;
+  completionShown = true;
+  lineToken++; busy = true;
+  progressBarFill.style.width = '100%';
+  progressTracker.textContent = '✦';
+  launchConfetti();
+
+  const panel = document.createElement('div');
+  panel.className = 'finish-panel';
+  panel.innerHTML = `
+    <div class="finish-emoji">🎉</div>
+    <h2 class="finish-title">Quest Complete</h2>
+    <p class="finish-text">Well done! Before you finish, scroll up and read the entire conversation once more from beginning to end. With every blank filled in, it now reads as the complete story.</p>
+    <button type="button" class="finish-btn" id="endQuestBtn">End Quest &amp; See Scores ➔</button>`;
+  chatAreaEl.appendChild(panel);
+  setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120);
+
+  document.getElementById('endQuestBtn').onclick = (e) => {
+    e.target.disabled = true;
+    showScore();
+  };
 }
 
 // ── SCORE ─────────────────────────────────────────────────
