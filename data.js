@@ -12,6 +12,21 @@ window.PUZZLE_DIRECTORY = {
       },
       "puzzles": [
 {
+  "id": "quote-230",
+  "num": 230,
+  "title": "Puzzle 230",
+  "sub": "The very thing that makes you different…",
+  "cols": 4,
+  "rows": 5,
+  "quoteData": {
+    "quote": "The very thing that makes you different is what makes you special.",
+    "author": "Martin Stein",
+    "contributor": "Barry (Pacman)",
+    "dept": "Cyber Security",
+    "meaning": "The qualities that set us apart from others are what make us unique, and those are the things we should embrace."
+  }
+},
+{
   "id": "quote-229",
   "num": 229,
   "title": "Puzzle 229",
