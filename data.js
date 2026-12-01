@@ -12,6 +12,21 @@ window.PUZZLE_DIRECTORY = {
       },
       "puzzles": [
 {
+  "id": "quote-231",
+  "num": 231,
+  "title": "Puzzle 231",
+  "sub": "Sometimes, the best way to win a fight…",
+  "cols": 4,
+  "rows": 5,
+  "quoteData": {
+    "quote": "Sometimes, the best way to win a fight is not to start one. If you are not strong enough, be smart. It's okay to run the other way.",
+    "author": "Joe West",
+    "contributor": "Barry (Pacman)",
+    "dept": "Cyber Security",
+    "meaning": "Winning isn't about defeating someone. Sometimes, it is about having the grit and wisdom to avoid a conflict and knowing it's okay to go the other way."
+  }
+},
+{
   "id": "quote-230",
   "num": 230,
   "title": "Puzzle 230",
