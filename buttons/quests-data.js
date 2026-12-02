@@ -266,7 +266,7 @@ const TESTS = [
 },
    {
   id: "queen-we-are-the-champions",
-  questId: "Quest Song 34",
+  questId: "Quest 45",
   category: "Queen",
   difficulty: "Intermediate",
   title: "Queen - We Are the Champions (Lyrics)",
@@ -323,7 +323,7 @@ const TESTS = [
 },
    {
   id: "queen-dont-stop-me-now",
-  questId: "Quest Song 26",
+  questId: "Quest 46",
   category: "Queen",
   difficulty: "Intermediate",
   title: "Queen - Don't Stop Me Now (Lyrics)",
@@ -437,7 +437,7 @@ const TESTS = [
   ]
 },
    {
-  id: "vast-the-show-must-go-on", questId: "Quest Song 24", category: "Queen", difficulty: "Intermediate",
+  id: "vast-the-show-must-go-on", questId: "Quest 48", category: "Queen", difficulty: "Intermediate",
   title: "Queen - The Show Must Go On (Lyrics)", youtubeId: "uKLMYZlbIb8", durationHint: 230,
   description: "A lyric video by Vast for Queen's powerful anthem 'The Show Must Go On'.",
   questions: [
@@ -470,7 +470,7 @@ const TESTS = [
 },
    {
   id: "abba-thank-you-for-the-music",
-  questId: "Quest Song 37",
+  questId: "Quest 52",
   category: "ABBA",
   difficulty: "Intermediate",
   title: "ABBA - Thank You for the Music (Lyrics)",
@@ -523,7 +523,7 @@ const TESTS = [
 },
    {
   id: "abba-eagle",
-  questId: "Quest Song 38",
+  questId: "Quest 53",
   category: "ABBA",
   difficulty: "Intermediate",
   title: "ABBA - Eagle (Lyrics)",
@@ -579,7 +579,7 @@ const TESTS = [
 },
    {
   id: "abba-fernando",
-  questId: "Quest Song 39",
+  questId: "Quest 55",
   category: "ABBA",
   difficulty: "Intermediate",
   title: "ABBA - Fernando (Lyrics)",
