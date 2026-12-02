@@ -699,7 +699,7 @@ const TESTS = [
 },
    {
   id: "abba-i-have-a-dream",
-  questId: "Quest Song 41",
+  questId: "Quest 61",
   category: "ABBA",
   difficulty: "Intermediate",
   title: "ABBA - I Have a Dream (Lyrics)",
@@ -742,7 +742,7 @@ const TESTS = [
 },
   {
   id: "bob-dylan-like-a-rolling-stone",
-  questId: "Quest Song 50",
+  questId: "Quest 77",
   category: "Bob Dylan",
   difficulty: "Advanced",
   title: "Bob Dylan - Like a Rolling Stone (Lyrics)",
@@ -797,7 +797,7 @@ const TESTS = [
 },
   {
   id: "bob-dylan-hurricane",
-  questId: "Quest Song 51",
+  questId: "Quest 78",
   category: "Bob Dylan",
   difficulty: "Advanced",
   title: "Bob Dylan - Hurricane (Lyrics)",
@@ -890,7 +890,7 @@ const TESTS = [
 },
   {
   id: "bob-dylan-blowin-in-the-wind",
-  questId: "Quest Song 53",
+  questId: "Quest 79",
   category: "Bob Dylan",
   difficulty: "Advanced",
   title: "Bob Dylan - Blowin' in the Wind (Lyrics)",
@@ -926,7 +926,7 @@ const TESTS = [
 },
   {
   id: "bob-dylan-the-times-they-are-a-changin",
-  questId: "Quest Song 54",
+  questId: "Quest 80",
   category: "Bob Dylan",
   difficulty: "Advanced",
   title: "Bob Dylan - The Times They Are A-Changin' (Lyrics)",
@@ -979,7 +979,7 @@ const TESTS = [
 },
      {
   id: "bob-dylan-dont-think-twice-its-all-right",
-  questId: "Quest Song 55",
+  questId: "Quest 86",
   category: "Bob Dylan",
   difficulty: "Advanced",
   title: "Bob Dylan - Don't Think Twice, It's All Right (Lyrics)",
