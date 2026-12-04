@@ -12,6 +12,21 @@ window.PUZZLE_DIRECTORY = {
       },
       "puzzles": [
 {
+  "id": "quote-232",
+  "num": 232,
+  "title": "Puzzle 232",
+  "sub": "The goal was never to impress people…",
+  "cols": 4,
+  "rows": 5,
+  "quoteData": {
+    "quote": "The goal was never to impress people. The goal was to make the old me say damn.",
+    "author": "Unknown",
+    "contributor": "Kavinila M",
+    "dept": "CSE-2",
+    "meaning": "Growth is not about showing off to others. It is about becoming better than who I was yesterday, and being proud of how far I have come."
+  }
+},
+{
   "id": "quote-231",
   "num": 231,
   "title": "Puzzle 231",
