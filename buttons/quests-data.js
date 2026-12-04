@@ -1,7 +1,7 @@
 const TESTS = [
   {
     id: "ocean-way-studios-hollywood",
-    questId: "Quest 116",
+    questId: "Quest 117",
     category: "Hugh Laurie",
     difficulty: "Easy",
     title: "Unchain my Heart Hugh Laurie",
