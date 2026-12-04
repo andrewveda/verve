@@ -1,7 +1,7 @@
 const TESTS = [
 {
   id: "queen-bohemian-rhapsody",
-  questId: "Quest Song 25",
+  questId: "Quest 105",
   category: "Queen",
   difficulty: "Advanced",
   title: "Queen - Bohemian Rhapsody (Lyrics)",
@@ -69,7 +69,7 @@ const TESTS = [
 },
    {
   id: "queen-another-one-bites-the-dust",
-  questId: "Quest Song 27",
+  questId: "Quest 106",
   category: "Queen",
   difficulty: "Intermediate",
   title: "Queen - Another One Bites the Dust (Lyrics)",
@@ -149,7 +149,7 @@ const TESTS = [
 },
    {
   id: "queen-killer-queen",
-  questId: "Quest Song 32",
+  questId: "Quest 107",
   category: "Queen",
   difficulty: "Advanced",
   title: "Queen - Killer Queen (Lyrics)",
@@ -211,7 +211,7 @@ const TESTS = [
 },
    {
   id: "queen-crazy-little-thing-called-love",
-  questId: "Quest Song 36",
+  questId: "Quest 108",
   category: "Queen",
   difficulty: "Intermediate",
   title: "Queen - Crazy Little Thing Called Love (Lyrics)",
@@ -396,7 +396,7 @@ const TESTS = [
 },
    {
   id: "queen-who-wants-to-live-forever",
-  questId: "Quest Song 35",
+  questId: "Quest 109",
   category: "Queen",
   difficulty: "Intermediate",
   title: "Queen - Who Wants to Live Forever (Lyrics)",
@@ -634,7 +634,7 @@ const TESTS = [
 },
    {
   id: "abba-chiquitita",
-  questId: "Quest Song 40",
+  questId: "Quest 110",
   category: "ABBA",
   difficulty: "Intermediate",
   title: "ABBA - Chiquitita (Lyrics)",
@@ -861,7 +861,7 @@ const TESTS = [
 },
   {
   id: "bob-dylan-mr-tambourine-man",
-  questId: "Quest Song 52",
+  questId: "Quest 111",
   category: "Bob Dylan",
   difficulty: "Advanced",
   title: "Bob Dylan - Mr. Tambourine Man (Lyrics)",
@@ -1023,7 +1023,7 @@ const TESTS = [
 },
   {
   id: "bob-dylan-make-you-feel-my-love",
-  questId: "Quest Song 56",
+  questId: "Quest 112",
   category: "Bob Dylan",
   difficulty: "Advanced",
   title: "Bob Dylan - Make You Feel My Love (Lyrics)",
@@ -1065,7 +1065,7 @@ const TESTS = [
 },
     {
   id: "bob-dylan-forever-young",
-  questId: "Quest Song 57",
+  questId: "Quest 113",
   category: "Bob Dylan",
   difficulty: "Advanced",
   title: "Bob Dylan - Forever Young (Lyrics)",
@@ -1104,7 +1104,7 @@ const TESTS = [
 },
 {
   id: "bob-dylan-its-alright-ma-im-only-bleeding",
-  questId: "Quest Song 59",
+  questId: "Quest 114",
   category: "Bob Dylan",
   difficulty: "Advanced",
   title: "It's Alright, Ma",
