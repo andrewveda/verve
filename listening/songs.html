@@ -162,7 +162,6 @@ button { touch-action: manipulation; font-family: inherit; border: none; backgro
 .qpanel-counter { font-family: var(--mono); font-size: 10.5px; color: rgba(255,255,255,0.55); white-space: nowrap; }
 .qpanel-right { display: flex; align-items: center; gap: 8px; }
 .qpanel-streak { font-family: var(--mono); font-size: 10.5px; color: var(--gold-light); min-width: 44px; text-align: right; }
-.sound-toggle { font-size: 14px; width: 30px; height: 26px; border-radius: 8px; background: rgba(255,255,255,0.08); color: #fff; }
 .qpanel-mode-badge { font-family: var(--mono); font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 9px; border-radius: 8px; background: rgba(107,15,26,0.2); color: #e08a93; }
 .qpanel-dots { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 20px; }
 .qpanel-dot { width: 9px; height: 9px; min-width: 9px; border-radius: 50%; background: rgba(255,255,255,0.18); transition: all 0.2s var(--ease); cursor: pointer; }
@@ -179,21 +178,10 @@ button { touch-action: manipulation; font-family: inherit; border: none; backgro
 .qpanel-option.selected { border-color: var(--gold-light); background: #f2dfae; }
 .qpanel-option.selected .qpanel-option-letter { background: var(--gold); border-color: var(--gold); color: #fff; }
 .qpanel-option.selected .qpanel-option-text { font-weight: 500; }
-.qpanel-option.hit { border-color: var(--green); background: #d9f1e3; animation: beatPulse 0.46s ease-in-out 2; }
+.qpanel-option.hit { border-color: var(--green); background: #d9f1e3; }
 .qpanel-option.hit .qpanel-option-letter { background: var(--green); border-color: var(--green); color: #fff; }
-.qpanel-option.miss { border-color: #cf8a8c; background: #f6e1e1; animation: missShake 0.35s ease-in-out; }
+.qpanel-option.miss { border-color: #cf8a8c; background: #f6e1e1; }
 .qpanel-option.miss .qpanel-option-letter { background: var(--red); border-color: var(--red); color: #fff; }
-@keyframes beatPulse { 0%,100% { transform: scale(1); } 40% { transform: scale(1.035); box-shadow: 0 0 0 6px rgba(47,143,91,0.22); } }
-@keyframes missShake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
-
-.rhythm-fb { min-height: 52px; margin-bottom: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
-.rhythm-label { font-family: var(--fell); font-style: italic; font-size: 1.02rem; color: var(--gold-light); letter-spacing: 0.3px; animation: fbIn 0.25s var(--spring); }
-.rhythm-label.miss { color: rgba(255,255,255,0.5); font-size: 0.92rem; }
-.rhythm-strip { display: flex; gap: 6px; align-items: flex-end; height: 22px; }
-.rhythm-pip { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.16); transition: all 0.09s ease-out; }
-.rhythm-pip.on { background: var(--gold); height: 20px; border-radius: 4px; box-shadow: 0 0 10px rgba(212,170,88,0.7); }
-.rhythm-pip.accent.on { background: var(--teal-light); box-shadow: 0 0 10px rgba(79,150,145,0.8); }
-@keyframes fbIn { from { transform: translateY(6px) scale(0.92); opacity: 0; } to { transform: none; opacity: 1; } }
 
 .qpanel-nav { display: flex; gap: 10px; margin-bottom: 18px; }
 .qpanel-nav-btn { flex: 1; padding: 15px; border-radius: 13px; font-weight: 500; font-size: 14px; text-align: center; transition: all 0.2s var(--ease); }
@@ -260,7 +248,7 @@ button { touch-action: manipulation; font-family: inherit; border: none; backgro
   .qpanel-nav { margin-top: auto; }
 }
 @media (max-width: 899px) { .intro-layout, .intro-left, .intro-right { display: contents; } }
-@media (prefers-reduced-motion: reduce) { .qpanel-option.hit, .qpanel-option.miss, .audio-cover.playing span { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .audio-cover.playing span { animation: none; } }
 </style>
 </head>
 <body>
@@ -275,7 +263,7 @@ button { touch-action: manipulation; font-family: inherit; border: none; backgro
     <div class="home-heading">
       <div class="home-eyebrow">BOSS Practice</div>
       <div class="home-headline">Listening Lab <span class="home-xp-badge" id="homeXpBadge"></span></div>
-      <div class="home-sub">Listen to the full track, answer every question, and keep the rhythm going with a streak of correct answers.</div>
+      <div class="home-sub">Listen to the full track and answer every question as you go.</div>
     </div>
     <div class="filter-row" id="filterRow"></div>
     <div class="test-list" id="testList"></div>
@@ -331,8 +319,8 @@ button { touch-action: manipulation; font-family: inherit; border: none; backgro
    LISTENING LAB — BOSS-only edition
    - One mode (BOSS): every question, 40 XP per correct answer,
      Boss correct count is doubled when sent to the server (unchanged).
-   - Answers lock once chosen and trigger rhythm feedback when correct
-     (synth beat pattern + visual beat strip + haptics; grows with streak).
+   - Answers lock once chosen and the quiz jumps straight to the
+     next question (no sound, no rhythm feedback, no delay).
    - Hardened player: fresh player host on every start, stale-callback
      guard, API-load retry, ready timeout, end-of-video fallback,
      watchdog, offline handling, wake lock, back-button guard.
@@ -382,7 +370,7 @@ let selectedAnswers = {}, results = {};          // results[i] = true/false once
 let streak = 0, bestStreak = 0;
 let videoEnded = false, audioStarted = false, audioOverrideUnlocked = false;
 let ytPlayer = null, sessionId = 0, startTime = null;
-let progressInterval = null, watchdogInterval = null, advanceTimer = null, readyTimer = null, startCheckTimer = null;
+let progressInterval = null, watchdogInterval = null, readyTimer = null, startCheckTimer = null;
 let lastWatchdogTime = -1, stallStreak = 0, bufferingSince = null, resumeAttempts = 0;
 let wakeLock = null;
 let scoresMap = loadJSON('lst_scores', {});
@@ -397,89 +385,6 @@ function shuffleQuestionOptions(question) {
   return { ...question, options: options.map(o => o.text), correct: options.findIndex(o => o.isCorrect) };
 }
 function questionsFor(test) { return test.questions.slice().sort((a, b) => a.at - b.at); }
-
-/* ═══ RHYTHM ENGINE (WebAudio + vibration) ═══ */
-let audioCtx = null, noiseBuf = null, soundOn = loadJSON('lst_sound', true);
-function getCtx() {
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-  } catch (e) { audioCtx = null; }
-  return audioCtx;
-}
-function tone(c, t, o) {
-  const osc = c.createOscillator(), g = c.createGain();
-  osc.type = o.type || 'sine';
-  osc.frequency.setValueAtTime(o.f0, t);
-  if (o.f1) osc.frequency.exponentialRampToValueAtTime(o.f1, t + o.dur);
-  g.gain.setValueAtTime(o.vol, t);
-  g.gain.exponentialRampToValueAtTime(0.0008, t + o.dur);
-  osc.connect(g); g.connect(c.destination);
-  osc.start(t); osc.stop(t + o.dur + 0.03);
-}
-function noise(c, t, dur, vol, ftype, freq) {
-  if (!noiseBuf) {
-    noiseBuf = c.createBuffer(1, c.sampleRate * 0.3, c.sampleRate);
-    const d = noiseBuf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-  }
-  const src = c.createBufferSource(); src.buffer = noiseBuf;
-  const f = c.createBiquadFilter(); f.type = ftype; f.frequency.value = freq;
-  const g = c.createGain();
-  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
-  src.connect(f); f.connect(g); g.connect(c.destination);
-  src.start(t); src.stop(t + dur + 0.02);
-}
-const SOUNDS = {
-  kick:  (c, t) => tone(c, t, { f0: 160, f1: 45, dur: 0.16, vol: 0.32 }),
-  tick:  (c, t) => tone(c, t, { type: 'triangle', f0: 880, dur: 0.07, vol: 0.12 }),
-  hat:   (c, t) => noise(c, t, 0.05, 0.10, 'highpass', 7000),
-  clap:  (c, t) => noise(c, t, 0.11, 0.20, 'bandpass', 1600),
-  chime: (c, t) => { tone(c, t, { f0: 1175, dur: 0.28, vol: 0.12 }); tone(c, t + 0.02, { f0: 1568, dur: 0.3, vol: 0.09 }); },
-  thud:  (c, t) => tone(c, t, { f0: 110, f1: 60, dur: 0.14, vol: 0.14 })
-};
-const STEP = 0.115; // seconds per rhythm step
-const PATTERNS = [
-  null,
-  [[0,'kick'],[2,'tick']],
-  [[0,'kick'],[2,'clap'],[3,'tick']],
-  [[0,'kick'],[1,'hat'],[2,'clap'],[3,'hat'],[4,'kick']],
-  [[0,'kick'],[1,'hat'],[2,'clap'],[3,'hat'],[4,'kick'],[5,'kick'],[6,'clap'],[7,'chime']]
-];
-const RHYTHM_LABELS = ['', 'On the beat', 'Keeping time', 'In the groove', 'Full rhythm'];
-
-function playFeedback(correct) {
-  const fb = $('rhythmFb');
-  if (!fb) return;
-  if (!correct) {
-    fb.innerHTML = `<div class="rhythm-label miss">Missed the beat — keep going</div>`;
-    if (soundOn) { const c = getCtx(); if (c) SOUNDS.thud(c, c.currentTime + 0.01); }
-    try { navigator.vibrate && navigator.vibrate(45); } catch (e) {}
-    return;
-  }
-  const pat = PATTERNS[Math.min(streak, 4)];
-  const label = streak >= 4 ? `${RHYTHM_LABELS[4]} ×${streak}` : (streak > 1 ? `${RHYTHM_LABELS[streak]} ×${streak}` : RHYTHM_LABELS[1]);
-  fb.innerHTML = `<div class="rhythm-label">${label}</div><div class="rhythm-strip">${pat.map(([, s]) => `<div class="rhythm-pip${s === 'kick' || s === 'chime' ? ' accent' : ''}"></div>`).join('')}</div>`;
-  const pips = fb.querySelectorAll('.rhythm-pip');
-  const c = soundOn ? getCtx() : null;
-  const t0 = c ? c.currentTime + 0.02 : 0;
-  pat.forEach(([step, snd], i) => {
-    if (c) SOUNDS[snd](c, t0 + step * STEP);
-    setTimeout(() => {
-      if (pips[i] && pips[i].isConnected) {
-        pips[i].classList.add('on');
-        setTimeout(() => pips[i] && pips[i].classList.remove('on'), 110);
-      }
-    }, step * STEP * 1000);
-  });
-  try {
-    if (navigator.vibrate) {
-      const v = []; let last = 0;
-      pat.forEach(([step], i) => { if (i === 0) { v.push(18); last = 0; } else { v.push(Math.max(10, Math.round((step - last) * STEP * 1000) - 18), 18); last = step; } });
-      navigator.vibrate(v);
-    }
-  } catch (e) {}
-}
 
 /* ═══ INIT / ROUTING ═══ */
 let youtubeReady = false;
@@ -672,7 +577,7 @@ function openIntro(test) {
           <ul>
             <li>Use headphones for the clearest listening.</li>
             <li>The video plays on its own — it won't pause or wait for you.</li>
-            <li>Tap an answer to lock it in. Correct answers play a rhythm; chain them to build a streak.</li>
+            <li>Tap an answer to lock it in — you move to the next question straight away.</li>
             <li>Use Previous / Next to move between questions at your own pace.</li>
             <li>Finishing unlocks once the video has played all the way through.</li>
             <li>After finishing, download your score report as an HTML file.</li>
@@ -681,7 +586,7 @@ function openIntro(test) {
       </div>
     </div>`;
   $('introBackLink').addEventListener('click', () => goHome());
-  $('startBossBtn').addEventListener('click', () => { getCtx(); startPlayer(test); });
+  $('startBossBtn').addEventListener('click', () => { startPlayer(test); });
   const dl = $('introDlBtn'); if (dl) dl.addEventListener('click', () => downloadReport(test, rec));
   showScreen('intro', test.title, false);
 }
@@ -742,7 +647,7 @@ async function startPlayer(test) {
 
 function teardownPlayer() {
   sessionId++; // invalidates every in-flight callback from the previous session
-  clearTimeout(advanceTimer); clearTimeout(readyTimer); clearTimeout(startCheckTimer);
+  clearTimeout(readyTimer); clearTimeout(startCheckTimer);
   if (ytPlayer && typeof ytPlayer.destroy === 'function') { try { ytPlayer.destroy(); } catch (e) {} }
   ytPlayer = null;
   const host = $('ytHost'); if (host) host.innerHTML = '';
@@ -758,7 +663,7 @@ function showStartButton(mySession) {
   const btn = $('audioStartBtn');
   btn.style.display = 'inline-block';
   btn.onclick = () => {
-    btn.style.display = 'none'; hideAudioStatus(); getCtx(); acquireWake();
+    btn.style.display = 'none'; hideAudioStatus(); acquireWake();
     try { ytPlayer.playVideo(); } catch (e) {}
     clearTimeout(startCheckTimer);
     startCheckTimer = setTimeout(() => {
@@ -912,14 +817,12 @@ function renderQuestionPanel() {
       <span class="qpanel-counter">Question ${currentQIndex + 1} of ${total}</span>
       <span class="qpanel-right">
         <span class="qpanel-streak" id="streakLbl">${streak > 1 ? '🔥 ×' + streak : ''}</span>
-        <button class="sound-toggle" id="soundToggle" aria-label="Toggle rhythm sound">${soundOn ? '🔊' : '🔇'}</button>
         <span class="qpanel-mode-badge">${BOSS.label}</span>
       </span>
     </div>
     <div class="qpanel-dots">${dots}</div>
     <div class="qpanel-question">${escHtml(q.q)}</div>
     <div class="qpanel-options" id="qpanelOptions">${opts}</div>
-    <div class="rhythm-fb" id="rhythmFb"></div>
     <div class="qpanel-nav">
       <button class="qpanel-nav-btn prev" id="qpanelPrev" ${currentQIndex === 0 ? 'disabled' : ''}>← Previous</button>
       <button class="qpanel-nav-btn ${isLast ? 'finish' : 'next'}" id="qpanelNext" ${isLast && finishIsLocked() ? 'disabled' : ''}>${isLast ? 'Finish & see results' : 'Next →'}</button>
@@ -932,12 +835,10 @@ function renderQuestionPanel() {
   $('qpanelPrev').addEventListener('click', () => goToQuestion(currentQIndex - 1));
   $('qpanelNext').addEventListener('click', () => { if (isLast) tryFinish(); else goToQuestion(currentQIndex + 1); });
   $('qpanelExitLink').addEventListener('click', confirmLeavePlayer);
-  $('soundToggle').addEventListener('click', () => { soundOn = !soundOn; saveJSON('lst_sound', soundOn); $('soundToggle').textContent = soundOn ? '🔊' : '🔇'; if (soundOn) getCtx(); });
 }
 
 function goToQuestion(i) {
   if (i < 0 || i >= currentQuestions.length) return;
-  clearTimeout(advanceTimer);
   currentQIndex = i;
   renderQuestionPanel();
 }
@@ -945,19 +846,14 @@ function goToQuestion(i) {
 function chooseAnswer(oi) {
   const idx = currentQIndex;
   if (results[idx] !== undefined) return; // locked
-  getCtx();
   const q = currentQuestions[idx];
   const correct = oi === q.correct;
   selectedAnswers[idx] = oi;
   results[idx] = correct;
   if (correct) { streak++; bestStreak = Math.max(bestStreak, streak); } else streak = 0;
-  renderQuestionPanel();
-  playFeedback(correct);
-  if (idx < currentQuestions.length - 1) {
-    const sid = sessionId;
-    clearTimeout(advanceTimer);
-    advanceTimer = setTimeout(() => { if (sid === sessionId && currentQIndex === idx) goToQuestion(idx + 1); }, correct ? Math.max(900, (PATTERNS[Math.min(streak, 4)].slice(-1)[0][0] * STEP * 1000) + 450) : 650);
-  }
+  // jump to the next question immediately (no sound, no delay)
+  if (idx < currentQuestions.length - 1) goToQuestion(idx + 1);
+  else renderQuestionPanel();
 }
 
 document.addEventListener('keydown', e => {
@@ -1031,7 +927,7 @@ function renderResults(test, record) {
     </div>`;
   requestAnimationFrame(() => requestAnimationFrame(() => { const f = $('ringFill'); if (f) f.style.strokeDashoffset = offset; }));
   $('btnHome').addEventListener('click', () => goHome());
-  $('btnRetake').addEventListener('click', () => { getCtx(); startPlayer(test); });
+  $('btnRetake').addEventListener('click', () => { startPlayer(test); });
   $('btnDownload').addEventListener('click', () => downloadReport(test, record));
 }
 
