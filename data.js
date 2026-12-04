@@ -12,9 +12,9 @@ window.PUZZLE_DIRECTORY = {
       },
       "puzzles": [
 {
-  "id": "quote-232",
-  "num": 232,
-  "title": "Puzzle 232",
+  "id": "quote-233",
+  "num": 233,
+  "title": "Puzzle 233",
   "sub": "The goal was never to impress people…",
   "cols": 4,
   "rows": 5,
@@ -22,8 +22,23 @@ window.PUZZLE_DIRECTORY = {
     "quote": "The goal was never to impress people. The goal was to make the old me say damn.",
     "author": "Unknown",
     "contributor": "Kavinila M",
-    "dept": "CSE-2",
+    "dept": "CSE 2",
     "meaning": "Growth is not about showing off to others. It is about becoming better than who I was yesterday, and being proud of how far I have come."
+  }
+},
+{
+  "id": "quote-232",
+  "num": 232,
+  "title": "Puzzle 232",
+  "sub": "Most purpose is more burden than glory.",
+  "cols": 4,
+  "rows": 5,
+  "quoteData": {
+    "quote": "Most purpose is more burden than glory.",
+    "author": "Mobius",
+    "contributor": "Narendran",
+    "dept": "CSE 2",
+    "meaning": "Feeling weighed down doesn't mean you're on the wrong path—it usually means you're finally carrying something that actually matters."
   }
 },
 {
