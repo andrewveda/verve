@@ -1,4 +1,28 @@
 const TESTS = [
+  {
+  id: "jim-reeves-adios-amigo",
+  questId: "Quest 115",
+  category: "Jim Reeves",
+  difficulty: "Advanced",
+  title: "Jim Reeves - Adiós Amigo",
+  youtubeId: "ZAUYIHmBMcU",
+  durationHint: 150,
+  description: "Jim Reeves - Adiós Amigo. A heartfelt farewell.",
+  questions: [
+    { at: 0, tier: 1, q: "Adiós amigo, adiós my _____", options: ["friend", "brother", "compadre", "lover"], correct: 0 },
+    { at: 9, tier: 2, q: "The road we have travelled has come to an _____", options: ["end", "halt", "stop", "arrival"], correct: 0 },
+    { at: 18, tier: 2, q: "When two love the same love, one love has to _____", options: ["lose", "leave", "change", "wait"], correct: 0 },
+    { at: 27, tier: 2, q: "And it's you who she longs for, it's you she will _____", options: ["choose", "love", "miss", "remember"], correct: 0 },
+    { at: 43, tier: 1, q: "Adiós compadre, what must be must _____", options: ["be", "go", "stay", "come"], correct: 0 },
+    { at: 52, tier: 2, q: "Remember to name one _____ for me", options: ["muchacho", "amigo", "compadre", "mañana"], correct: 0 },
+    { at: 61, tier: 2, q: "I ride to the _____, where my life I must spend", options: ["Rio", "mountains", "village", "border"], correct: 0 },
+    { at: 72, tier: 1, q: "Adiós amigo, adiós my _____", options: ["friend", "brother", "compadre", "companion"], correct: 0 },
+    { at: 108, tier: 2, q: "Adiós compadre, let us shed no _____", options: ["tears", "fears", "doubts", "words"], correct: 0 },
+    { at: 117, tier: 2, q: "May all your mañanas bring _____ through the years", options: ["joy", "peace", "hope", "love"], correct: 0 },
+    { at: 126, tier: 2, q: "Away from these _____, my life I must spend", options: ["memories", "sorrows", "troubles", "dreams"], correct: 0 },
+    { at: 137, tier: 1, q: "Adiós amigo, adiós my _____", options: ["friend", "brother", "compadre", "companion"], correct: 0 }
+  ]
+},
 {
   id: "queen-bohemian-rhapsody",
   questId: "Quest 105",
