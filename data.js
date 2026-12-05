@@ -12,6 +12,36 @@ window.PUZZLE_DIRECTORY = {
       },
       "puzzles": [
 {
+"id": "quote-234",
+"num": 234,
+"title": "Puzzle 234",
+"sub": "To all ways there are side-tracks.",
+"cols": 4,
+"rows": 5,
+"quoteData": {
+"quote": "To all ways there are side-tracks.",
+"author": "Miyamoto Musashi",
+"contributor": "Narendran",
+"dept": "CSE 2",
+"meaning": "A side track isn't always a mistake. Sometimes, it teaches you something the main road never could."
+}
+},
+{
+"id": "quote-235",
+"num": 235,
+"title": "Puzzle 235",
+"sub": "Talent is something you make bloom…",
+"cols": 4,
+"rows": 5,
+"quoteData": {
+"quote": "Talent is something you make bloom; instinct is something you polish.",
+"author": "Oikawa",
+"contributor": "Kavitha",
+"dept": "CSE-2",
+"meaning": "Having natural talent is not enough. We must practise, work hard, and keep improving our abilities. Talent gives us a starting point, but dedication helps us grow."
+}
+},
+{
   "id": "quote-233",
   "num": 233,
   "title": "Puzzle 233",
