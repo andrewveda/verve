@@ -1,6 +1,21 @@
 [
   {
     "questId": "Video 2611",
+    "title": "How to Persuade Like David Ogilvy",
+    "video": "https://www.youtube.com/watch?v=jD8DfjHaeMs",
+    "category": "Macbeth",
+    "watchTarget": 12
+  },
+  {
+    "questId": "Video 2614",
+    "title": "Person of Interest - Explanation of Pi by Mr.Finch",
+    "video": "https://www.youtube.com/watch?v=yGmYCfWyVAM",
+    "category": "Macbeth",
+    "watchTarget": 12
+  },
+
+  {
+    "questId": "Video 2611",
     "title": "V for Vendetta - \"Symbols\" are given power by People !",
     "video": "https://www.youtube.com/watch?v=P56w0ZlLNPQ",
     "category": "Macbeth",
