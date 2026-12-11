@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Artist Nobody Sees</title>
+<script src="../../auth-guard.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efe0;--fg:#3a2a1e;--mut:#8a7660;--card:#fffaf0;--bd:#d9c9a3;--ac:#7a1f2b;--gold:#b08d3c;--ok:#4d6b3a;--bad:#9b2226;--fs:21px;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{overflow:hidden;overscroll-behavior:none;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 "Cormorant Garamond",Georgia,serif;height:calc(var(--vh,100dvh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;overflow:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:8}
+.top{flex:none;border-bottom:3px double var(--gold)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 10px}
+.t{font:700 22px "Cormorant Garamond",Georgia,serif;color:var(--ac)}
+.t small{display:block;font:italic 500 12px/1.1 "Cormorant Garamond",serif;color:var(--mut);max-width:42vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r{display:flex;align-items:center;gap:5px}#pn{font-size:14px;color:var(--mut);margin-right:2px}
+button{font:700 16px "Cormorant Garamond",Georgia,serif;min-height:44px;padding:0 12px;border-radius:4px;border:1px solid var(--gold);background:var(--card);color:var(--fg)}
+.top button{min-height:36px;min-width:38px;padding:0 8px}
+button.pri{background:var(--ac);color:#f6efe0;border-color:var(--ac)}
+button:disabled{opacity:.4}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.prog{height:3px;background:var(--bd)}.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
+#ps{flex:1;min-height:0;overflow:hidden;width:100%;max-width:680px;margin:0 auto;box-sizing:border-box}
+#tx{padding:12px 18px}#tx.exm{height:100%;box-sizing:border-box;padding:0}
+#tx h1{font:700 calc(var(--fs)*1.5)/1.15 "Cormorant Garamond",Georgia,serif;color:var(--ac);margin:0 0 .15em;text-align:center}
+#tx h1::after{content:"❦";display:block;font-size:.6em;color:var(--gold);margin-top:.1em}
+#tx h2{font:700 calc(var(--fs)*1.1)/1.2 "Cormorant Garamond",Georgia,serif;color:var(--ac);margin:0 0 .4em}
+#pt{font:500 calc(var(--fs)*1.08)/1.7 "Cormorant Garamond",Georgia,serif;margin:0;text-align:justify;hyphens:auto}
+#pt.v{white-space:pre-line;text-align:left}
+#pt.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){#pt.shake{animation:none}}
+.bl{display:inline-block;min-width:3.4em;border-bottom:2px solid var(--gold);text-align:center;line-height:1.1}
+.bl.cur{background:rgba(176,141,60,.2)}.bl.ok{color:var(--ok);border-bottom-color:var(--ok);font-weight:700}
+body.xp .top,body.xp .low,body.xp .dock{display:none}
+body.xp #ps{max-width:none}
+.cap{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:3;pointer-events:none;max-width:90%;text-align:center;background:rgba(255,250,240,.92);border:1px solid var(--gold);border-radius:3px;padding:4px 12px;font:italic 600 17px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--ac);transition:opacity .3s}.cap.done{opacity:.3}
+.ex{position:relative;height:100%;display:flex;align-items:center;justify-content:center}
+.pic{position:relative;line-height:0}
+#im{display:block;background:#efe5cf;-webkit-user-drag:none;user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.fl{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));gap:6px;z-index:9;opacity:.85}
+body.xp .fl{display:flex}
+.fl button{min-height:38px;background:rgba(255,250,240,.92)}.fl button.pri{background:var(--ac)}
+.low{flex:none;width:100%;max-width:680px;margin:0 auto;box-sizing:border-box;padding:0 10px}
+.box{background:var(--card);border:1px solid var(--gold);outline:1px solid var(--bd);outline-offset:2px;border-radius:3px;padding:6px 10px;margin-top:7px}
+.lb{display:flex;justify-content:space-between;align-items:center}
+.lb label{font:700 20px/1.1 "Cormorant Garamond",serif;color:var(--ac)}
+.dn{display:none;min-height:32px;padding:0 12px;font-size:14px}
+textarea{display:block;width:100%;box-sizing:border-box;height:46px;font:600 21px/26px Caveat,cursive;padding:0 10px;border:1px dashed var(--gold);border-radius:3px;color:var(--fg);resize:none;background-color:#fffdf6;background-image:repeating-linear-gradient(transparent,transparent 25px,var(--bd) 25px,var(--bd) 26px);background-attachment:local}
+#op{display:flex;gap:8px;align-items:center}
+#op .msg{flex:1;text-align:center;font:600 16px "Cormorant Garamond",serif;color:var(--mut);padding:8px 0}#op .msg.good{color:var(--ok)}
+.opt{flex:1;min-height:48px;font-size:19px;padding:0 6px}.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.clr{min-height:36px}
+#rs{min-height:26px;font-size:22px;line-height:26px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-bottom:4px}
+#rs:empty::before{content:"Tap how this page made you feel";font:italic 500 15px "Cormorant Garamond",serif;color:var(--mut)}
+.em{display:flex;gap:4px}.em button{flex:1;min-width:0;min-height:38px;padding:0;font-size:21px;line-height:1;background:var(--bg)}
+.em button:active{transform:scale(1.2)}.em .x{font-size:15px;color:var(--mut)}
+.lk #b1,.lk #rx{opacity:.4;pointer-events:none}
+.dock{flex:none;display:flex;gap:8px;padding:8px 10px;margin-top:7px;background:var(--card);border-top:3px double var(--gold)}
+.dock button{flex:1;min-height:48px}
+.ty .dock,.ty #op,.ty #rx{display:none}.ty .dn{display:block}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--ac);color:#f6efe0;padding:10px 16px;border-radius:4px;display:none;z-index:20;max-width:90%}
+</style></head><body>
+<div class="top"><div class="row"><span class="t">❦ The Artist Nobody Sees<small id="who"></small></span><span class="r"><b id="pn"></b><button id="fm" aria-label="Smaller text">A−</button><button id="fp" aria-label="Bigger text">A+</button></span></div><div class="prog"><i id="pr"></i></div></div>
+<div id="ps"><div id="tx"></div></div>
+<div class="low">
+<div class="box" id="op"></div>
+<div class="box" id="b1"><div class="lb"><label for="cm">✏️ My comments on this page</label><button class="dn">Done ✓</button></div><textarea id="cm" placeholder="Tap here and type your thoughts…"></textarea></div>
+<div class="box" id="rx"><div id="rs"></div><div class="em"></div></div>
+</div>
+<div class="dock"><button id="pv">← Back</button><button id="nx" class="pri" disabled>Next →</button></div>
+<div class="fl"><button id="fb" aria-label="Back">←</button><button id="fc">Clear</button><button id="fn" class="pri">Next →</button></div>
+<div id="toast"></div>
+<script>
+const QUEST_ID='Quest 118';
+const TITLE='The Artist Nobody Sees';
+const BY='by Kavitha';
+const BLANKS=3, MAX_WORDS=50, MIN_WORDS=42;
+
+/* ===== EXHIBITS: replace YOUR_USER / YOUR_REPO and file names =====
+   s=image link, t=title, g=grade, h=hours, n=note shown after the reader reacts,
+   hd=[col,row] (0-3) cell that holds your hardest spot (optional; cols left→right, rows top→bottom) */
+const RAW='https://raw.githubusercontent.com/kavitha403/blog/main/';
+const EX={
+ nezuko:{s:RAW+'Nezuko.jpeg',t:'Nezuko Kamado, Demon Slayer',g:'9th standard',h:6,n:'Where I struggled most: her eyes.',hd:[1,1]},
+ gojo:{s:RAW+'Gojo%20Satoru.jpeg',t:'Gojo Satoru, Jujutsu Kaisen',g:'11th standard',h:5,n:'Where I struggled most: the spiky hair.',hd:[1,0]},
+ senku:{s:RAW+'Senku.jpeg',t:'Senku Ishigami, Dr. Stone',g:'12th standard',h:4,n:'Where I struggled most: his unusual hair.',hd:[1,0]},
+ kakashi:{s:RAW+'Kakashi%20Hatake.jpeg',t:'Kakashi Hatake, Naruto',g:'12th standard',h:4,n:'Drawn side by side with my cousin.'},
+ cat:{s:RAW+'Cat%20and%20Butterfly.jpeg',t:'Cat and Butterfly',g:'10th standard',h:3,n:'Where I struggled most: the texture of the fur.',hd:[2,2]},
+ anya:{s:RAW+'Anya%20and%20Becky.jpeg',t:'Anya and Becky, Spy × Family',g:'12th standard',h:12,n:'Where I struggled most: choosing the colours. Made for a friend.',hd:[2,2]}
+};
+const P=[
+'@nezuko','@cat','@gojo','@kakashi','@senku','@anya',
+`Whenever someone looks at a drawing, the first thing they notice is its beauty. They admire the lines, shades, details and the final result. But have they ever wondered about the person who created it? Have they ever thought about how much time, patience and effort went into making that one picture? I believe that appreciating art should also mean recognising the artist behind it.`,
+`As someone who enjoys pencil drawing, I have realised that creating art is not as simple as it looks. A drawing may appear effortless when it is finished, but the process behind it is filled with decisions, corrections and repeated attempts. Every line needs attention, every shade needs patience, and sometimes even a tiny detail takes longer than expected.`,
+`There are moments when I become so involved in my drawing that I lose track of time. I carefully work on every part, trying to make it look the way I imagined. But things do not always go as planned. Sometimes, when I have completed nearly seventy per cent of my drawing, I suddenly notice that the entire picture is slightly tilted or positioned at the wrong angle. It could be a little too far to the right, left, up or down. At that moment, I realise that something I should have noticed earlier has gone wrong.`,
+`I do not usually start the entire drawing again. Instead, I erase the misplaced part and try to draw it correctly. If that does not work, I look for another way to fix it. This process teaches me that drawing is not only about creating something beautiful; it is also about patience, problem-solving and learning from mistakes. These are the little struggles that usually remain invisible to someone looking at the finished picture.`,
+`When people appreciate my drawings, I feel happy. Their kind words encourage me to continue creating. However, I sometimes wonder whether they understand what went into making that drawing. They see the finished picture, but they may not see the hours spent completing it, the countless times I erased a line or the small corrections I made along the way.`,
+`I have noticed that other artists can often understand these struggles better. They know that a single line may require several attempts and that a small mistake can take a lot of effort to correct. They understand the process because they have experienced it themselves. Others may simply see the final artwork and appreciate its appearance. There is nothing wrong with that appreciation, but there is another side of the creation that often goes unnoticed.`,
+`To me, art has no boundaries. I see art in the music that carries emotions through melodies, in writing that gives life to thoughts and imagination, in photography that captures unforgettable moments, and in dance that expresses feelings through movement. I see it in drawings and paintings, in handmade creations and even in the smallest things made with creativity and care. Every form of art has its own language and a unique way of connecting with people. Some creators express themselves through colours and strokes, while others use words, sounds, movements or images. A creation does not have to be perfect to be meaningful. What matters is the imagination, effort and emotions that someone puts into bringing an idea to life. Behind every form of art, there is a creator with a story, a process and experiences that may never be visible to the audience.`,
+`Perhaps that is why I feel that the artist deserves to be noticed just as much as the art. A beautiful creation may catch someone's attention, but the person behind it has a story that the creation cannot fully tell. The next time we admire someone's work, perhaps we should look a little beyond what we see. A few words of appreciation for the effort, patience and creativity behind it can mean a lot.`,
+`After all, the world may remember the masterpiece, but I hope it also remembers the person who made it.`,
+`~=The Artist Nobody Sees|The world admires the art, but who notices the artist?
+
+I sit before a blank page,
+With a thousand thoughts waiting to take shape.
+I wonder where my first line should begin,
+And whether my imagination will come to life.`,
+`~I draw each line with patience and care,
+Sometimes stopping to wonder if it belongs there.
+I erase, redraw and try once more,
+Searching for the picture I'm looking for.`,
+`~Sometimes, when my drawing is almost complete,
+I notice an angle that doesn't seem right.
+Seventy per cent done, yet something feels wrong,
+And I wonder how I missed it all along.`,
+`~I erase that part and begin again,
+Searching for a way to correct what went wrong.
+If one way fails, I find another,
+Refusing to give up on what I've started.`,
+`~I spend hours adding shades and details,
+Making tiny corrections along the way.
+But when someone finally sees my creation,
+They notice its beauty, not the journey behind it.`,
+`~They say, "Beautiful!" and I feel happy,
+Yet I wonder if they could ever see
+The countless erasures and hours spent,
+The patience hidden in every little detail.`,
+`~I may not create a masterpiece every time,
+And not every attempt turns out fine.
+But every drawing teaches me something new,
+And every mistake leads me somewhere new.`,
+`~Perhaps my greatest creation is not just what I draw,
+But the patience and feelings hidden behind it all.
+I hope someone looks beyond the art
+And notices the artist behind it.`,
+'@nezuko',
+`=1. Nezuko Kamado – Demon Slayer|I drew Nezuko Kamado from Demon Slayer when I was in 9th standard. I chose her simply because I found her character really cute. It took me nearly six hours to complete this drawing. The most challenging part was drawing her eyes and getting their shape and details right. I had to be patient and pay close attention to make them look as close to the original character as possible. Despite the challenges, I really enjoyed creating this artwork, and it remains a memorable drawing from my school days.`,
+'@nezuko',
+`=1. Nezuko Kamado – Demon Slayer|Whenever people see my drawing of Nezuko, they usually say, "Wow, so cute!" They look at it for a few seconds and move on. But I feel a little disappointed because her eyes, which took so much patience and nearly six hours of work, hardly receive any attention. Sometimes, I wonder whether they really looked at the drawing or just glanced at it. I wish they would take a little more time to notice the details instead of appreciating only its overall appearance.`,
+'@cat',
+`=2. Cat and Butterfly|I created this drawing when I was in 10th standard. It took me around three hours to complete. Interestingly, it was part of a fun drawing competition between my sister and me to see who could draw it more beautifully. The most challenging part was shading the cat's fur and bringing out its texture. It was a fun experience that made drawing even more enjoyable.`,
+'@cat',
+`=2. Cat and Butterfly|People often admire the cuteness of the cat and butterfly and say, "It's beautiful!" But hardly anyone notices the shading on the cat's fur. It took me three hours to complete, yet people sometimes spend less than a minute looking at it. Honestly, that feels frustrating. I wish someone would look closely at those little strokes and understand how much effort went into making the drawing look natural.`,
+'@gojo',
+`=3. Gojo Satoru – Jujutsu Kaisen|I drew Gojo Satoru from Jujutsu Kaisen when I was in 11th standard. I chose him because I found him incredibly cool and handsome, which inspired me to draw him. It took me nearly five hours to complete. The most challenging part was drawing his spiky hair and getting its shape right. It required patience and attention to detail, but I really enjoyed bringing one of my favourite characters to life.`,
+'@gojo',
+`=3. Gojo Satoru – Jujutsu Kaisen|When people see Gojo, they usually recognise him immediately and say, "Wow, Gojo!" But do they notice his spiky hair and the effort behind every single strand? I spent nearly five hours on this drawing, yet some people barely give it a few seconds. It feels disappointing when they recognise the character but overlook the work that went into drawing him. I wish they would appreciate the artist's effort as much as they admire the character.`,
+'@kakashi',
+`=4. Kakashi Hatake – Naruto|I created this pencil sketch of Kakashi Hatake from Naruto when I was in 12th standard. It took me nearly four hours to complete. The special thing about this drawing is that my cousin came up to me and suggested that we draw together, so we worked on our drawings side by side. It turned into a lovely experience, making this artwork memorable not just for the drawing itself but also for the time we spent creating it together.`,
+'@kakashi',
+`=4. Kakashi Hatake – Naruto|People usually recognise Kakashi and appreciate the drawing with a quick "Nice!" But after that, their attention quickly moves elsewhere. I sometimes feel frustrated because I wish they would look more closely at his hair, mask and eyes. Instead of simply identifying the character, I want them to notice the details that make the drawing special. A few seconds of attention sometimes feel too little for nearly four hours of work.`,
+'@senku',
+`=5. Senku Ishigami – Dr. Stone|I drew Senku Ishigami from Dr. Stone when I was in 12th standard. It took me nearly four hours to complete. I chose him because I really admire his character and his genius mind. The most challenging part was drawing his unusual spiky hair and getting its details right. It took patience and careful effort, but I enjoyed creating a character I admire so much.`,
+'@senku',
+`=5. Senku Ishigami – Dr. Stone|When people see Senku, they often notice his unusual hairstyle and say something about how cool he looks. But do they really observe the details of that complicated hairstyle? I spent nearly four hours on this drawing, and it feels disappointing when someone looks at it briefly and moves on. I wish they would take a moment to appreciate the patience behind every strand instead of just looking at the finished picture.`,
+'@anya',
+`=6. Anya and Becky – Spy × Family|I created this drawing of Anya and Becky from Spy × Family when I was in 12th standard. It took me nearly twelve hours to complete, and I made it especially for my friend. Unlike my usual pencil sketches, this artwork involved colouring, which was the most challenging part. Choosing the right colours and filling in every detail required a lot of patience. It was a time-consuming experience, but knowing that I was creating it for someone special made it even more meaningful.`,
+'@anya',
+`=6. Anya and Becky – Spy × Family|People usually notice the colours first and say, "I love how you've coloured it!" Their appreciation makes me happy, but sometimes it also leaves me disappointed. They hardly spend enough time looking at the drawing to notice the details in the colouring. It took me nearly twelve hours to complete, yet it might receive only a few seconds of attention. Honestly, that difference frustrates me. I wish people could understand that those colours are not just colours; they represent hours of patience, effort and care.`
+];
+const EDGE_FUNCTION_URL="https://yellow-lab-4999.andrewveda.workers.dev/functions/v1/logQuest";
+/* ===== END OF EDITABLE BLOCK ===== */
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const EM=['💯','🤗','🔥','👍','✨','🙁','😕','👎'],ROM=['I','II','III','IV','V','VI','VII','VIII'];
+const STOP=new Set('about above after again against also because been before being below between both could does doing down during each even every from further have having here hers herself himself into itself just more most much must myself once only other ours over same should some such than that their theirs them then there these they this those through under until very were what when where which while whom will with would your yours anyone someone something everything anything'.split(' '));
+const sents=t=>t.split(/(?<=[.?!]["”]?)\s+/).filter(Boolean);
+const pages=[];let xn=0;
+P.forEach(par=>{if(par[0]=='@'){pages.push({x:par.slice(1),n:++xn});return}
+ if(par[0]=='~'){let h='',t=par.slice(1);if(t[0]=='='){const k=t.indexOf('|');h=t.slice(1,k);t=t.slice(k+1)}pages.push({t,h,v:1});return}
+ let h='';if(par[0]=='='){const k=par.indexOf('|');h=par.slice(1,k);par=par.slice(k+1)}
+ let cur=[],w=0;const fl=()=>{if(cur.length){pages.push({t:cur.join(' '),h});h='';cur=[];w=0}};
+ sents(par).forEach(s=>{const n=s.split(/\s+/).length;if(cur.length&&w+n>MAX_WORDS)fl();cur.push(s);w+=n;if(w>=MIN_WORDS)fl()});fl()});
+const N=pages.length;
+
+/* ---- automatic cloze builder ---- */
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(a,r){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const uniq=a=>{const s=new Set();return a.filter(w=>{const k=w.toLowerCase();if(s.has(k))return false;s.add(k);return true})};
+const lc=w=>w[0]==w[0].toLowerCase(),noAp=w=>!/[’']/.test(w);
+const ALL=uniq((P.filter(p=>p[0]!='@').join(' ').match(/[A-Za-z]{4,}/g)||[]).filter(w=>!STOP.has(w.toLowerCase())));
+function build(i,att){
+ const text=pages[i].t,r=rng(i*977+att*131+7);
+ const W=[...text.matchAll(/[A-Za-z]+(?:[’'][A-Za-z]+)?/g)].map(m=>({w:m[0],i:m.index}));
+ let cur=0;const rg=sents(text).map(s=>{const a=text.indexOf(s,cur);cur=a+s.length;return[a,cur]});
+ W.forEach(x=>x.s=Math.max(0,rg.findIndex(([a,b])=>x.i>=a&&x.i<b)));
+ const ok=f=>W.filter(x=>noAp(x.w)&&!STOP.has(x.w.toLowerCase())&&f(x));
+ let c=ok(x=>x.w.length>=4&&lc(x.w));
+ if(c.length<BLANKS)c=ok(x=>x.w.length>=4);
+ if(c.length<BLANKS)c=ok(x=>x.w.length>=3);
+ const seen=new Set();c=c.filter(x=>{const k=x.w.toLowerCase();if(seen.has(k))return false;seen.add(k);return true});
+ const bs={};c.forEach(x=>(bs[x.s]=bs[x.s]||[]).push(x));
+ const keys=shuf(Object.keys(bs),r),pick=[];
+ for(let k=0;keys.length&&pick.length<Math.min(BLANKS,c.length)&&k<200;k++){
+  const arr=bs[keys[k%keys.length]].filter(x=>!pick.includes(x));
+  if(arr.length)pick.push(arr[Math.floor(r()*arr.length)])}
+ pick.sort((a,b)=>a.i-b.i);
+ return pick.map(x=>{
+  const lw=x.w.toLowerCase(),same=y=>noAp(y.w)&&y.w.length>=3&&y.w.toLowerCase()!=lw&&lc(y.w)==lc(x.w)&&!STOP.has(y.w.toLowerCase());
+  let pool=uniq(W.filter(y=>y.s==x.s&&same(y)).map(y=>y.w));
+  if(pool.length<2)pool=uniq([...pool,...W.filter(same).map(y=>y.w)]);
+  if(pool.length<2)pool=uniq([...pool,...ALL.filter(w=>w.toLowerCase()!=lw)]);
+  return{i:x.i,w:x.w,o:shuf([x.w,...shuf(pool,r).slice(0,2)],r)}})}
+
+/* ---- state ---- */
+let KEY='',S={pg:0,fs:21,C:{},R:{},D:{},M:{},K:{},cor:0,wr:0,T:0,sent:0},R={att:0,bl:[],k:0,lock:false},tt=0,playerName='Guest',playerDept='Unknown',elapsedSeconds=0,dr=null;
+const save=()=>{if(!KEY)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',2200)}
+const isX=()=>!!pages[S.pg].x;
+const M=()=>S.M[S.pg]||(S.M[S.pg]=Array(16).fill(0));
+const nMark=()=>(S.M[S.pg]||[]).filter(Boolean).length;
+function fit(){const ps=$('#ps'),tx=$('#tx');
+ if(isX()){const im=$('#im');if(im&&im.naturalWidth){const k=Math.min(ps.clientWidth/im.naturalWidth,ps.clientHeight/im.naturalHeight);im.style.width=im.naturalWidth*k+'px';im.style.height=im.naturalHeight*k+'px';sizeCv()}return}
+ let f=S.fs;for(;;){tx.style.setProperty('--fs',f+'px');if(tx.offsetHeight<=ps.clientHeight||f<=11)break;f--}return f}
+function textHTML(){const t=pages[S.pg].t;if(S.D[S.pg])return esc(t);
+ let h='',pos=0;R.bl.forEach((b,n)=>{h+=esc(t.slice(pos,b.i))+(n<R.k?`<span class="bl ok">${esc(b.w)}</span>`:`<span class="bl${n==R.k?' cur':''}"></span>`);pos=b.i+b.w.length});
+ return h+esc(t.slice(pos))}
+function drawText(){$('#pt').innerHTML=textHTML();fit()}
+function drawOpts(){const o=$('#op');
+ if(isX()){const n=nMark();o.innerHTML=`<div class="msg${n?' good':''}">${n?'✓ '+n+(n>1?' areas':' area')+' marked. Now add a comment or reaction.':'Drag over the drawing to mark what you admire most.'}</div><button class="clr"${n?'':' disabled'}>Clear</button>`;return}
+ if(S.D[S.pg]){o.innerHTML=`<div class="msg good">✓ All correct! Tap ${S.pg==N-1?'Finish':'Next'} after adding your comments.</div>`;return}
+ o.innerHTML=R.bl[R.k].o.map(w=>`<button class="opt" data-w="${esc(w)}">${esc(w)}</button>`).join('')}
+function drawRx(){$('#rs').textContent=(S.R[S.pg]||[]).join('')}
+function paintGrid(){const m=M();document.querySelectorAll('#gr i').forEach((c,k)=>c.classList.toggle('on',!!m[k]))}
+function sync(){const x=isX();document.body.classList.toggle('xp',x);
+ if(x){const h=!!S.D[S.pg];$('#fn').disabled=!h;const cp=$('.cap');if(cp)cp.classList.toggle('done',h);$('#fc').disabled=!h;return}
+ drawOpts();$('#nx').disabled=!S.D[S.pg]}
+function render(){const i=S.pg,p=pages[i],tx=$('#tx');R.lock=false;
+ if(p.x){const e=EX[p.x];tx.className='exm';
+  tx.innerHTML=`<div class="ex"><div class="cap">Select areas of this drawing that you love</div><div class="pic"><img id="im" src="${esc(e.s)}" alt="${esc(e.t)}" draggable="false"><canvas id="cv"></canvas></div></div>`;
+  const im=$('#im');im.onload=fit;im.onerror=()=>{im.style.width='min(80vw,360px)';im.style.height='60vh';sizeCv()}}
+ else{tx.className='';if(!S.D[i]){R.bl=build(i,R.att);R.k=0}
+  tx.innerHTML=(i==pages.findIndex(q=>!q.x)?`<h1>${esc(TITLE)}</h1>`:'')+(p.h?`<h2>${esc(p.h)}</h2>`:'')+'<p id="pt"'+(p.v?' class="v"':'')+'></p>';$('#cm').placeholder='Tap here and type your thoughts…';drawText()}
+ $('#cm').value=S.C[i]||'';
+ $('#pn').textContent=(i+1)+' / '+N;$('#pr').style.width=((i+1)/N*100)+'%';
+ $('#pv').disabled=i==0;$('#nx').textContent=i==N-1?'Finish ✓':'Next →';
+ drawRx();sync();fit();if(p.x)sizeCv()}
+function go(d){const j=S.pg+d;if(j<0||j>=N||R.lock)return;S.pg=j;R.att=0;save();render()}
+$('#pv').onclick=()=>go(-1);
+$('#nx').onclick=()=>{if(!S.D[S.pg])return;S.pg==N-1?finish():go(1)};
+function size(d){S.fs=Math.max(14,Math.min(34,S.fs+d));save();const f=fit();if(d>0&&f<S.fs)toast('Biggest that fits this page')}
+$('#fm').onclick=()=>size(-2);$('#fp').onclick=()=>size(2);
+
+/* ---- answering (essay pages) + clear (exhibit pages) ---- */
+$('#op').addEventListener('click',e=>{
+ if(e.target.closest('.clr')){S.M[S.pg]=Array(16).fill(0);S.D[S.pg]=0;save();paintGrid();sync();return}
+ const b=e.target.closest('.opt');if(!b||R.lock)return;
+ const bl=R.bl[R.k];
+ if(b.dataset.w===bl.w){S.cor++;R.k++;
+  if(R.k>=R.bl.length){S.D[S.pg]=1;save();drawText();sync();toast('Perfect run ✓');return}
+  save();drawText();drawOpts()}
+ else{S.wr++;R.lock=true;save();b.classList.add('bad');$('#pt').classList.add('shake');
+  setTimeout(()=>{R.att++;toast('Not quite.');render()},250)}});
+
+/* ---- freehand highlighter (the 4x4 grid is invisible and only used for scoring) ---- */
+let cur=null;
+function sizeCv(){const cv=$('#cv'),im=$('#im');if(!cv||!im)return;const d=devicePixelRatio||1;cv.width=Math.max(1,im.offsetWidth*d);cv.height=Math.max(1,im.offsetHeight*d);redraw()}
+function redraw(){const cv=$('#cv');if(!cv)return;const c=cv.getContext('2d'),w=cv.width,h=cv.height;c.clearRect(0,0,w,h);
+ c.lineCap=c.lineJoin='round';c.strokeStyle='rgba(214,170,50,.45)';c.lineWidth=Math.max(w,h)*.045;
+ (S.K[S.pg]||[]).forEach(s=>{c.beginPath();s.forEach(([x,y],i)=>i?c.lineTo(x*w,y*h):c.moveTo(x*w,y*h));if(s.length==1)c.lineTo(s[0][0]*w+.1,s[0][1]*h);c.stroke()})}
+function pt(e){const r=$('#cv').getBoundingClientRect();return[Math.min(.9999,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(.9999,Math.max(0,(e.clientY-r.top)/r.height))]}
+function addPt(p){const m=M(),l=cur[cur.length-1],n=l?Math.ceil(Math.hypot(p[0]-l[0],p[1]-l[1])*16):0;
+ for(let k=0;k<=n;k++){const t=n?k/n:1,x=l?l[0]+(p[0]-l[0])*t:p[0],y=l?l[1]+(p[1]-l[1])*t:p[1];m[Math.floor(y*4)*4+Math.floor(x*4)]=1}
+ cur.push(p);S.D[S.pg]=1;redraw();sync()}
+document.addEventListener('pointerdown',e=>{const cv=e.target.closest&&e.target.closest('#cv');if(!cv)return;
+ try{cv.setPointerCapture(e.pointerId)}catch(_){}
+ cur=[];(S.K[S.pg]=S.K[S.pg]||[]).push(cur);addPt(pt(e))});
+document.addEventListener('pointermove',e=>{if(!cur||!$('#cv'))return;const q=pt(e),l=cur[cur.length-1];if(Math.hypot(q[0]-l[0],q[1]-l[1])>.004)addPt(q)});
+const endDrag=()=>{if(cur){cur=null;save()}};
+addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
+addEventListener('resize',()=>setTimeout(sizeCv,50));
+$('#fb').onclick=()=>go(-1);$('#fn').onclick=()=>{if(S.D[S.pg])go(1)};
+$('#fc').onclick=()=>{S.K[S.pg]=[];S.M[S.pg]=Array(16).fill(0);S.D[S.pg]=0;save();redraw();sync()};
+
+/* ---- comments + emoji string ---- */
+const ct=$('#cm');
+ct.addEventListener('input',e=>{S.C[S.pg]=e.target.value;save();sync()});
+ct.addEventListener('focus',()=>{document.body.classList.add('ty');setTimeout(()=>{scrollTo(0,0);fit()},300)});
+ct.addEventListener('blur',()=>{document.body.classList.remove('ty');setTimeout(fit,100)});
+document.querySelector('.dn').addEventListener('pointerdown',e=>e.preventDefault());
+document.querySelector('.dn').onclick=()=>ct.blur();
+$('#rx .em').innerHTML=EM.map(e=>`<button data-e="${e}">${e}</button>`).join('')+'<button class="x" data-e="" aria-label="Remove last emoji">⌫</button>';
+$('#rx .em').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=S.R[S.pg]=S.R[S.pg]||[];
+ if(b.dataset.e){if(a.length<40)a.push(b.dataset.e)}else a.pop();save();drawRx();sync()});
+
+/* ---- viewport ---- */
+const vv=window.visualViewport;
+function vh(){document.documentElement.style.setProperty('--vh',(vv?vv.height:innerHeight)+'px');scrollTo(0,0);fit()}
+(vv||window).addEventListener('resize',vh);vh();
+
+/* ---- downloadable report ---- */
+function report(){
+ const rows=pages.map((p,i)=>{
+  const body=p.x?(()=>{const e=EX[p.x],ks=S.K[i]||[];return`<div class="pic"><img src="${esc(e.s)}" alt=""><svg viewBox="0 0 1 1" preserveAspectRatio="none">${ks.map(k=>`<polyline points="${k.concat(k.length==1?[[k[0][0]+.0001,k[0][1]]]:[]).map(q=>q.join(',')).join(' ')}"/>`).join('')}</svg></div><p class="t">${esc(e.t)} (${esc(e.g)}, ${e.h} hours)<br><i>Areas marked: ${(S.M[i]||[]).filter(Boolean).length} of 16</i></p>`})():`<p class="t">${p.h?`<b>${esc(p.h)}</b><br>`:''}${esc(p.t)}</p>`;
+  return`<section><h3>Page ${i+1}</h3>${body}${p.x?'':`<p class="c"><b>✏️ My comments:</b><br>${S.C[i]?esc(S.C[i]).replace(/\n/g,'<br>'):'<i>(none)</i>'}</p><p class="e"><b>Reaction:</b> <span>${esc((S.R[i]||[]).join('')||'—')}</span></p>`}</section>`}).join('');
+ return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(TITLE)} – ${esc(playerName)}</title>
+<style>
+body{font:18px/1.6 "Cormorant Garamond",Georgia,serif;max-width:720px;margin:0 auto;padding:20px;background:#f6efe0;color:#3a2a1e}
+h1{margin:0 0 4px;color:#7a1f2b}.meta{color:#8a7660;font-style:italic;margin-bottom:18px}
+section{background:#fffaf0;border:1px solid #b08d3c;border-radius:3px;padding:12px 16px;margin:12px 0}
+h3{margin:0 0 6px;font-size:14px;color:#7a1f2b}.t{margin:0 0 8px;white-space:pre-line}.c,.e{margin:6px 0}.e span{font-size:22px}
+.pic{position:relative;display:inline-block;line-height:0;border:5px double #b08d3c;padding:6px;background:#fffdf6}.pic img{display:block;max-width:100%;max-height:420px}
+.g{position:absolute;inset:6px;display:grid;grid:repeat(4,1fr)/repeat(4,1fr)}.pic svg{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px)}.pic polyline{fill:none;stroke:rgba(214,170,50,.45);stroke-width:.045;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+<h1>${esc(TITLE)}</h1>
+<div class="meta">${esc(BY)}<br>${esc(playerName)} · ${esc(playerDept)} · ${esc(QUEST_ID)}<br>
+Correct: ${S.cor} · Wrong: ${S.wr} · Time: ${Math.floor(elapsedSeconds/60)}m ${elapsedSeconds%60}s</div>
+${rows}
+</body></html>`}
+function downloadReport(){
+ const blob=new Blob([report()],{type:'text/html'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download=(QUEST_ID+'-'+playerName).replace(/[^\w\-]+/g,'_')+'.html';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+
+/* ---- send scores ---- */
+function finish(){
+ const marks=Object.values(S.M).reduce((a,m)=>a+m.filter(Boolean).length,0);
+ if(!S.sent){S.sent=1;save();
+  fetch(EDGE_FUNCTION_URL,{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({
+   student_name:playerName,department:playerDept,correct:S.cor,wrong:S.wr,time_spent:elapsedSeconds,quest_id:QUEST_ID,areas_marked:marks})}).catch(()=>{S.sent=0;save()});
+ toast('Quest complete! Score sent ✓ Downloading your work…')}
+ else toast('Quest complete ✓ Downloading your work…');
+ downloadReport();
+}
+function boot(){
+ if(window.GH){playerName=window.GH.name||window.GH.username||'Student';playerDept=window.GH.dept||'Department Unspecified'}
+ else{playerName=localStorage.getItem('questPlayerName')||'Test Student';playerDept=localStorage.getItem('questPlayerDept')||'CSE'}
+ $('#who').textContent=playerName+' · '+playerDept;
+ KEY='quest-'+QUEST_ID.replace(/\W/g,'')+'-'+playerName;
+ try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S={...S,...s}}catch(e){}
+ if(S.pg>=N)S.pg=0;
+ elapsedSeconds=S.T||0;render();
+ setInterval(()=>{if(document.visibilityState=='visible'){S.T=(S.T||0)+1;elapsedSeconds=S.T;if(S.T%5==0)save()}},1000);
+}
+const go0=()=>window.GH?boot():setTimeout(boot,500);
+document.readyState=='loading'?addEventListener('DOMContentLoaded',go0):go0();
+if(document.fonts)document.fonts.ready.then(fit);
+</script></body></html>
