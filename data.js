@@ -12,6 +12,36 @@ window.PUZZLE_DIRECTORY = {
       },
       "puzzles": [
 {
+  "id": "quote-236",
+  "num": 236,
+  "title": "Puzzle 236",
+  "sub": "Be who you are and say what you feel…",
+  "cols": 4,
+  "rows": 5,
+  "quoteData": {
+    "quote": "Be who you are and say what you feel, because those who mind don't matter and those who matter don't mind.",
+    "author": "Bernard M. Baruch",
+    "contributor": "Narendran",
+    "dept": "CSE-2",
+    "meaning": "Never lose yourself trying to become someone everyone else likes."
+  }
+},
+{
+  "id": "quote-237",
+  "num": 237,
+  "title": "Puzzle 237",
+  "sub": "A lesson without pain is meaningless.",
+  "cols": 4,
+  "rows": 5,
+  "quoteData": {
+    "quote": "A lesson without pain is meaningless.",
+    "author": "Edward Elric",
+    "contributor": "Kavitha",
+    "dept": "CSE-2",
+    "meaning": "Sometimes, difficult experiences teach us important lessons. We learn from our mistakes and become wiser through those experiences. Even our struggles can help us grow."
+  }
+},
+{
 "id": "quote-234",
 "num": 234,
 "title": "Puzzle 234",
