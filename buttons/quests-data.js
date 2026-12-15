@@ -697,7 +697,7 @@ const TESTS = [
   category: "Queen",
   difficulty: "Intermediate",
   title: "Queen - Don't Stop Me Now (Lyrics)",
-  youtubeId: "HgzGwKwLmgM",
+  youtubeId: "HdiILZVAk5A",
   durationHint: 209,
   description: "A lyric video for Queen's exuberant classic 'Don't Stop Me Now'.",
   questions: [
