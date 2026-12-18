@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>The Antonym Trail - Level 2 (Speaking)</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="../../auth-guard.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Space+Grotesk:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+:root{--paper:#fff6e6;--card:#fffdf6;--line:#ecdcb8;--ink:#241e3d;--soft:#746c93;--coral:#ff6a52;--gold:#f0a500;--gold2:#c8860a;--teal:#12a594;--rust:#d64545;--cheat:#dc2626;--sh:3px 3px 0 rgba(36,30,61,.14);--sh2:5px 5px 0 rgba(36,30,61,.14)}
+html,body{min-height:100%;overscroll-behavior-x:none}
+body{font-family:'Space Grotesk',sans-serif;background:var(--paper);color:var(--ink);min-height:100dvh;display:flex;flex-direction:column;align-items:center}
+.cheat-overlay{display:none;position:fixed;inset:0;background:rgba(220,38,38,.95);z-index:1000;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff}
+.cheat-overlay.show{display:flex}.cheat-overlay h2{font-family:Fraunces,serif;font-size:2rem;margin-bottom:12px}.cheat-overlay p{margin-bottom:24px;max-width:400px;line-height:1.5}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-120px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:.85rem;font-weight:600;z-index:500;transition:transform .3s;box-shadow:var(--sh);max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}.toast.cheat{background:var(--cheat)}
+.note-box{background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:12px;font-size:.75rem;color:var(--cheat);text-align:left;line-height:1.45}
+.note-box.info{background:#f0fbf9;border-color:#b6e8e0;color:#0b6b5f}.note-box strong{display:block;margin-bottom:3px;font-size:.8rem}
+.screen{display:none;flex-direction:column;align-items:center;width:100%;min-height:100dvh}.screen.active{display:flex}
+.col{display:flex;flex-direction:column;width:100%;max-width:500px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 18px calc(env(safe-area-inset-bottom) + 18px);gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 20px;border:2px solid var(--ink);border-radius:14px;font-size:1rem;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:var(--sh2);background:var(--card);color:var(--ink);touch-action:manipulation}
+.btn:active{transform:translate(3px,3px);box-shadow:none}.btn-p{background:var(--coral);color:#fff}.btn-t{background:var(--teal);color:#fff}
+.btn-g{background:transparent;box-shadow:none;border-style:dashed;font-size:.85rem;padding:9px}.btn:disabled{opacity:.5}
+#nameFormScreen{justify-content:center;padding:24px 18px}
+.gate{width:100%;max-width:420px;background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:28px 22px;box-shadow:7px 7px 0 rgba(36,30,61,.16);display:flex;flex-direction:column;gap:13px;text-align:center}
+.eyebrow{font-size:.75rem;color:var(--soft);font-weight:600}.hero{font-family:Fraunces,serif;font-weight:900;font-size:2.2rem;line-height:1.05}
+.sub{font-size:.9rem;color:var(--soft);line-height:1.5}
+.chip{background:#fffdf7;border:2px solid var(--line);border-radius:12px;padding:12px;text-align:left;font-size:.85rem;display:flex;align-items:center;gap:12px}
+.chip img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--ink)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand-name{font-family:Fraunces,serif;font-weight:800;font-size:1.05rem}.brand-name em{font-style:normal;color:var(--coral)}.brand-sub{display:block;font-size:.68rem;color:var(--soft);font-weight:600}
+.ribbon{display:flex;gap:4px}.seg{flex:1;height:6px;border-radius:4px;background:var(--line)}.seg.on{background:var(--gold)}
+.ibtn{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--card);cursor:pointer;font-size:1.05rem;box-shadow:var(--sh)}
+.pill{display:flex;align-items:center;height:40px;padding:0 14px;border:2px solid var(--ink);border-radius:99px;background:var(--card);box-shadow:var(--sh);font-weight:700;font-size:.9rem}
+.strip{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:9px 14px;box-shadow:var(--sh);display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--soft);font-weight:600}
+.strip b{color:var(--ink);margin:0 3px}
+.cc{display:flex;gap:4px;background:#fef2f2;color:var(--cheat);padding:4px 10px;border-radius:20px;font-size:.75rem;font-weight:700;border:1px solid #fecaca}.cc.active{background:var(--cheat);color:#fff;animation:shake .5s}
+.mount{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:20px 16px 14px 22px;box-shadow:var(--sh2);display:flex;flex-direction:column;gap:14px;border-left:8px solid var(--gold)}
+.cap{font-size:.68rem;font-weight:700;color:var(--soft)}
+.si{font-family:Fraunces,serif;font-size:1.08rem;line-height:1.65;padding:6px 8px 12px;border-bottom:1.5px dashed var(--line);cursor:pointer;border-radius:8px}
+.si:last-child{border-bottom:none}.si.active{background:#fff3cf;outline:2px solid var(--gold)}
+.si b{display:inline-block;min-width:64px;padding:1px 8px;border-bottom:2.5px dashed #cdbf98;font-weight:700;color:var(--soft);text-align:center}
+.si.filled b{border-bottom:2.5px solid var(--teal);color:var(--teal)}.si.error{animation:shake .35s}.si.correct{animation:pop .4s}
+.hint{text-align:center;font-size:.72rem;color:var(--soft);font-style:italic}
+.mic{width:100%;padding:16px;border:2px solid var(--ink);border-radius:16px;background:var(--teal);color:#fff;font:700 1.05rem inherit;font-family:inherit;box-shadow:var(--sh2);cursor:pointer}
+.mic.listen{background:var(--rust);animation:pulse 1s infinite}.mic:disabled{opacity:.5}
+#heard{min-height:22px;text-align:center;font-size:.85rem;line-height:1.4;color:var(--soft)}#heard.ok{color:var(--teal);font-weight:700}#heard.bad{color:var(--rust);font-weight:600}
+.tray{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;min-height:50px}
+.tile{padding:10px 18px;border-radius:12px;background:#fff;border:2px solid var(--ink);cursor:pointer;box-shadow:var(--sh);font-family:Fraunces,serif;font-weight:600}
+.tile.selected{background:var(--ink);color:#fff}.tile.solved{opacity:0;pointer-events:none}
+#noteCard{display:none;background:#fdf4de;border:2px solid var(--gold2);border-radius:16px;padding:16px;box-shadow:var(--sh);transform:rotate(-.6deg)}#noteCard.show{display:block}
+.nk{font-family:Caveat,cursive;font-weight:700;font-size:1.05rem;color:var(--gold2)}.nt{font-family:Fraunces,serif;font-weight:700;margin:3px 0}
+.nb{font-family:Caveat,cursive;font-size:1.28rem;line-height:1.35;margin-bottom:8px}#noteLink{font-size:.78rem;font-weight:700;color:var(--gold2)}#noteCard .btn{margin-top:12px}
+.recap{width:100%;max-width:480px;background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:26px 20px;box-shadow:7px 7px 0 rgba(36,30,61,.16)}
+.rt{font-family:Fraunces,serif;font-weight:900;font-size:1.7rem;text-align:center}.rs{text-align:center;font-size:.82rem;color:var(--soft);margin-bottom:16px}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+.rst{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center}.rst b{display:block;font-family:Fraunces,serif;font-size:1.4rem}.rst span{font-size:.66rem;color:var(--soft);font-weight:600}
+.cr{background:#fef2f2;border:1px solid #fecaca;border-radius:14px;padding:12px;margin-bottom:14px;font-size:.8rem;color:var(--soft)}.cr h4{color:var(--cheat);margin-bottom:6px}.cr ul{list-style:none}
+.h5{font-family:Fraunces,serif;font-weight:700;margin:12px 0 6px}
+.list{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto}
+.clip{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;font-size:.78rem}.clip audio{width:100%;height:34px;margin:4px 0}.clip a{color:#5c34b3;font-weight:700}
+.sh{border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;font-size:.82rem}.sh a{color:#5c34b3;font-weight:700;font-size:.74rem}
+.rows{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{45%{transform:scale(1.02)}}@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(214,69,69,.25)}}
+</style>
+<base target="_blank">
+</head>
+<body oncontextmenu="return false;">
+<div class="cheat-overlay" id="cheatOverlay"><h2>&#9888; Security Alert</h2><p id="cheatMessage"></p><button class="btn" style="background:#fff;color:var(--cheat);width:auto" onclick="resumeTest()">I Understand &mdash; Resume</button></div>
+<div class="toast" id="toast"></div>
+
+<div class="screen active" id="nameFormScreen"><div class="gate">
+  <div><div class="eyebrow">The Antonym Trail &middot; Level 2 of 3 &middot; Speaking</div><div class="hero">Wisdom Lines</div></div>
+  <div class="sub">Read each sentence aloud with the right opposite word filled in.</div>
+  <div class="chip"><img id="candidateAvatar" src="https://via.placeholder.com/150" alt=""><div><strong id="candidateName">Loading User...</strong><br><span id="candidateDept" style="color:var(--soft);font-size:.75rem">Verifying GitHub Auth...</span></div></div>
+  <div class="note-box info"><strong>&#127908; Speaking mode</strong><span id="voiceStatus"></span> Your browser's speech service may send audio to Google (or your browser's provider) to turn it into text. Your recordings stay on your device &mdash; you can download them at the end. Only your score and the text the app heard are logged.</div>
+  <div class="note-box"><strong>&#128274; Secure Test Environment</strong>Switching tabs or minimizing the window will be recorded.</div>
+  <button class="btn btn-p" id="startBtn" onclick="startQuiz()" disabled>Start level 2</button>
+</div></div>
+
+<div class="screen" id="quizScreen"><div class="col">
+  <div class="top"><div><span class="brand-name">The Antonym <em>Trail</em></span><span class="brand-sub">Level 2 &middot; Wisdom Lines</span></div>
+    <div style="display:flex;gap:8px"><button class="ibtn" id="soundBtn">&#128266;</button><div class="pill" id="timer">00:00</div></div></div>
+  <div class="ribbon" id="ribbon"></div>
+  <div class="strip"><span>&#128205;<b id="roundTracker">1 of X</b></span><div class="cc" id="cheatCounter">&#128737;<span id="cheatCount">0</span></div><span>&#128293;<b id="streakCounter">0</b></span><span id="gemsCounter">&#128142;<b>0</b></span></div>
+  <div class="mount"><div class="cap">Wisdom Lines &mdash; fill the blank in your head, then read the whole sentence</div><div id="itemsWrap"></div></div>
+  <div id="voiceUI">
+    <button class="mic" id="micBtn" onclick="micClick()"></button>
+    <div id="heard"></div>
+    <div style="display:flex;gap:8px;margin-top:6px"><button class="btn btn-g" id="hearBtn" style="display:none" onclick="hearIt()">&#128264; Listen &amp; repeat</button><button class="btn btn-g" onclick="noVoice()">Can't speak now &mdash; use taps</button></div>
+  </div>
+  <div class="hint" id="tapHint">Word bank: tap a word, then tap its blank (tapping earns 1 gem; speaking earns 2).</div>
+  <div class="tray" id="tray"></div>
+  <div id="noteCard"><div class="nk" id="noteKicker"></div><div class="nt" id="noteTitle"></div><div class="nb" id="noteBlurb"></div><a id="noteLink" href="#">Look it up &rarr;</a><button class="btn btn-t" id="noteContinueBtn">Keep going</button></div>
+</div></div>
+
+<div class="screen" id="endScreen"><div class="col" style="justify-content:center"><div class="recap">
+  <div class="rt">Level 2 complete &#127881;</div><div class="rs" id="endSub"></div>
+  <div class="rg"><div class="rst"><b id="endCorrect">0</b><span>correct</span></div><div class="rst"><b id="endWrong" style="color:var(--rust)">0</b><span>wrong</span></div><div class="rst"><b id="endGems" style="color:var(--gold2)">0</b><span>gems</span></div><div class="rst"><b id="endTime">00:00</b><span>time</span></div><div class="rst"><b id="endVoice">0</b><span>spoken</span></div><div class="rst"><b id="endTap">0</b><span>tapped</span></div></div>
+  <div class="cr"><h4>Security report</h4><ul id="cheatList"></ul></div>
+  <div class="h5">&#127911; Your recordings</div><div class="list" id="clips"></div>
+  <div class="h5">Where these lines came from</div><div class="list" id="shelf"></div>
+  <div class="rows"><button class="btn btn-p" id="dlAll">&#11015; Download all recordings</button><button class="btn btn-t" id="shareBtn">Copy my results</button><button class="btn btn-g" onclick="location.reload()">&#8635; Play again</button></div>
+</div></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let playerName="Guest",playerDept="Unknown";
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const inApp=/FBAN|FBAV|Instagram|Snapchat|MicroMessenger|; wv\)/i.test(navigator.userAgent);
+let voiceOK=!!SR&&!inApp,recOK=false,stream=null,mime='',guard=false;
+
+/* ===== AUTH ===== */
+function ready(){$('candidateName').textContent=playerName;$('candidateDept').textContent='Department: '+playerDept;$('startBtn').disabled=false;
+  $('voiceStatus').textContent=voiceOK?' Voice is ready.':(inApp?' This in-app browser blocks the microphone &mdash; open the link in Chrome to speak. Tap mode will be used.':' Voice is not supported in this browser &mdash; tap mode will be used. (Chrome or Edge recommended.)');
+  if(!voiceOK)$('voiceStatus').innerHTML=$('voiceStatus').textContent;}
+window.addEventListener('DOMContentLoaded',()=>{
+  if(window.GH){playerName=GH.name||GH.username||"Student";playerDept=GH.dept||"Department Unspecified";if(GH.avatar)$('candidateAvatar').src=GH.avatar;ready();}
+  else setTimeout(()=>{try{playerName=localStorage.getItem("questPlayerName")||"Test Student";playerDept=localStorage.getItem("questPlayerDept")||"CSE";}catch(e){playerName="Test Student";playerDept="CSE";}ready();},500);
+});
+
+/* ===== CONFIG ===== */
+const LEVEL_NUM=2,LEVEL_TITLE="Wisdom Lines",QUEST_ID="Quest 22";
+const EDGE_FUNCTION_URL="https://yellow-lab-4999.andrewveda.workers.dev/functions/v1/logQuest";
+
+/* ===== SOUND (only ever played while the recognizer is stopped) ===== */
+let isMuted=false,actx=null;
+function tone(f,d,t){if(isMuted)return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type=t||"sine";o.frequency.value=f;g.gain.setValueAtTime(.12,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d);}catch(e){}}
+const correctSound=()=>{tone(660,.12,"triangle");setTimeout(()=>tone(880,.16,"triangle"),90)},wrongSound=()=>tone(180,.22,"sawtooth");
+$('soundBtn').onclick=()=>{isMuted=!isMuted;$('soundBtn').textContent=isMuted?"\uD83D\uDD07":"\uD83D\uDD0A"};
+const CC=['#ff6a52','#f0a500','#7a4fe0','#12a594'];
+const littleConfetti=()=>window.confetti&&confetti({particleCount:60,spread:65,origin:{y:.65},colors:CC});
+function bigConfetti(){if(!window.confetti)return;const e=Date.now()+1600;(function f(){confetti({particleCount:5,angle:60,spread:60,origin:{x:0},colors:CC});confetti({particleCount:5,angle:120,spread:60,origin:{x:1},colors:CC});if(Date.now()<e)requestAnimationFrame(f)})();}
+
+/* ===== ANTI-CHEAT (suspended while the mic prompt / recognizer is active) ===== */
+let cheatEvents=[],cheatCount=0,isPaused=false,testSubmitted=false,startTime,timerInterval,elapsedSeconds=0,ri=0;
+function initAntiCheat(){
+  const mob=/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent),live=()=>!testSubmitted&&startTime;
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&live()&&!guard){recordCheat('Tab switched / window minimized','tab');showCheatOverlay('You switched tabs or minimized the window. This has been recorded.');}});
+  addEventListener('blur',()=>{if(live()&&!isPaused&&!mob&&!guard)recordCheat('Window lost focus','focus');});
+  document.addEventListener('contextmenu',e=>{e.preventDefault();if(live()){recordCheat('Right-click attempted','rightclick');showToast('Right-click is disabled',true);}});
+  document.addEventListener('keydown',e=>{if(!live())return;
+    if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&'IJC'.includes(e.key))||(e.ctrlKey&&e.key==='u')){e.preventDefault();recordCheat('DevTools shortcut: '+e.key,'devtools');showToast('Developer tools are blocked',true);}
+    else if(e.ctrlKey&&'spacvx'.includes(e.key)){e.preventDefault();recordCheat('System shortcut: Ctrl+'+e.key,'shortcut');}});
+  ['copy','paste','cut'].forEach(n=>document.addEventListener(n,e=>{if(live()){e.preventDefault();recordCheat(n+' attempted',n);}}));
+  if(!mob)setInterval(()=>{if(testSubmitted||!startTime||isPaused||guard)return;const s=performance.now();debugger;if(performance.now()-s>100){recordCheat('Console/Debugger accessed','console');showCheatOverlay('Console access detected. This incident has been logged.');}},3000);
+  document.addEventListener('keyup',e=>{if(e.key==='PrintScreen'&&live()){recordCheat('Screenshot attempted','screenshot');showToast('Screenshots are monitored',true);}});
+}
+function recordCheat(d,t){cheatCount++;cheatEvents.push({type:t,description:d,timestamp:new Date().toISOString(),question:ri+1});updateCheat();}
+function updateCheat(){$('cheatCount').textContent=cheatCount;if(cheatCount){const b=$('cheatCounter');b.classList.add('active');setTimeout(()=>b.classList.remove('active'),500);}}
+function showCheatOverlay(m){isPaused=true;$('cheatMessage').textContent=m;$('cheatOverlay').classList.add('show');}
+function resumeTest(){isPaused=false;$('cheatOverlay').classList.remove('show');showToast('Test resumed. Further violations will be flagged.');}
+function showToast(m,c){const t=$('toast');t.textContent=m;t.className='toast'+(c?' cheat':'');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200);}
+
+/* ===== DATA: {i:[[sentence,answer]...], n:[kicker,title,blurb,query]} ===== */
+const ROUNDS=[
+{i:[["If you want to stagnate, ___ to comfort, and if you want to succeed, rebel against your limits.","conform"],["If you want to stagnate, conform to comfort, and if you want to succeed, ___ against your limits.","rebel"]],n:["lines like this live in:","Atlas Shrugged &amp; Illusions","Two very different novels that agree on one thing: comfort is where ambition goes to die.","Atlas Shrugged Ayn Rand"]},
+{i:[["In ___ they sought war, and in war they prepared for peace.","peace"],["In peace they sought ___, and in war they prepared for peace.","war"],["In peace they sought war, and in ___ they prepared for peace.","war"],["In peace they sought war, and in war they prepared for ___.","peace"]],n:["the old soldier's logic:","Vegetius, De Re Militari","A 4th-century Roman manual that basically invented \"hope for the best, prepare for the worst.\"","Vegetius De Re Militari"]},
+{i:[["True poverty is not having ___, but wanting more.","little"],["True poverty is not having little, but wanting ___.","more"]],n:["a Stoic's take on money:","Seneca, Letters from a Stoic","2,000-year-old letters that read like they were written for your group chat about burnout.","Seneca Letters from a Stoic"]},
+{i:[["In the absence of ___, chaos is inevitable.","discipline"],["In the absence of discipline, ___ is inevitable.","chaos"]],n:["strategy 101:","Sun Tzu, The Art of War","Less about battlefields than about not losing before you've even started.","Sun Tzu The Art of War"]},
+{i:[["The ___ student outran the indolent genius.","diligent"],["The diligent student outran the ___ genius.","indolent"]],n:["a very old moral:","Aesop's Fables","The tortoise-and-hare energy is 2,600 years old and it still lands.","Aesop's Fables"]},
+{i:[["The ___ sees the glass half full. The pessimist sees it half empty. The opportunist drinks it while they're arguing.","optimist"],["The optimist sees the glass half full. The ___ sees it half empty. The opportunist drinks it while they're arguing.","pessimist"]],n:["perspective shift:","The Optimist and Pessimist","A classic idiom highlighting how different mindsets frame the exact same situation.","optimist pessimist glass half full"]},
+{i:[["His ___ in business was matched only by his fatuousness in love.","wisdom"],["His wisdom in business was matched only by his ___ in love.","fatuousness"]],n:["a dual nature:","Wisdom and Fatuousness","Competence in one area of life doesn't guarantee common sense in another.","wisdom vs fatuousness"]},
+{i:[["The path forward looks ___ initially but becomes lucid with persistence.","obscure"],["The path forward looks obscure initially but becomes ___ with persistence.","lucid"]],n:["an emperor's journal:","Marcus Aurelius, Meditations","Private notes a Roman emperor wrote to himself &mdash; and still hits harder than most self-help.","Marcus Aurelius Meditations"]},
+{i:[["Motivation is often ___, arriving in bursts and vanishing by morning; discipline is what must become permanent.","transient"],["Motivation is often transient, arriving in bursts and vanishing by morning; discipline is what must become ___.","permanent"]],n:["habit science:","James Clear, Atomic Habits","The book everyone quotes about systems beating goals &mdash; for good reason.","Atomic Habits James Clear"]},
+{i:[["Every world-class performer was once a ___ in skill, not masterful in it &mdash; proof that mastery is built, not born.","novice"],["Every world-class performer was once a novice in skill, not ___ in it &mdash; proof that mastery is built, not born.","masterful"]],n:["the research on talent:","Anders Ericsson, Peak","The scientist behind the \"10,000 hours\" idea, explaining what deliberate practice looks like.","Peak Anders Ericsson"]}
+];
+const SHELF=[["Atlas Shrugged","Ayn Rand"],["Illusions","Richard Bach"],["De Re Militari","Vegetius"],["Letters from a Stoic","Seneca"],["The Art of War","Sun Tzu"],["Aesop's Fables","Aesop"],["Meditations","Marcus Aurelius"],["Atomic Habits","James Clear"],["Peak","Anders Ericsson"]];
+
+/* ===== MATCHING ===== */
+const HOM={piece:'peace',wore:'war',pieces:'peace'};
+const norm=s=>s.toLowerCase().replace(/&mdash;|[\u2014\u2013-]/g,' ').replace(/[^a-z0-9' ]/g,' ').replace(/'/g,'').split(/\s+/).filter(Boolean).map(w=>HOM[w]||w);
+function lev(a,b){const d=[];for(let i=0;i<=a.length;i++)d[i]=[i];for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length];}
+const same=(a,b)=>a===b||(a.length>6&&b.length>6&&lev(a,b)<=1);
+function score(it,heard){
+  const E=norm(it.full),H=norm(heard),T=norm(it.answer)[0],pool=[...H];let m=0;
+  E.forEach(w=>{const i=pool.findIndex(x=>same(x,w));if(i>-1){pool.splice(i,1);m++;}});
+  return{f:m/E.length,t:H.filter(w=>same(w,T)).length>=E.filter(w=>w===T).length};
+}
+
+/* ===== STATE ===== */
+let cur=[],selectedTile=null,rec=null,busy=false,listening=false,clips=[],tries=0,hearN=0;
+let stats={correct:0,wrong:0,gems:0,streak:0,bestStreak:0,voice:0,tap:0,unclear:0,fellBack:false,misses:[]};
+const itemsWrap=$('itemsWrap'),trayEl=$('tray');
+
+/* ===== START ===== */
+async function startQuiz(){
+  guard=true;
+  if(voiceOK&&navigator.mediaDevices&&window.MediaRecorder){
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:true});recOK=true;mime=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(m=>MediaRecorder.isTypeSupported(m))||'';}
+    catch(e){voiceOK=false;showToast('Microphone blocked \u2014 using tap mode');}
+  }
+  setTimeout(()=>guard=false,2000);
+  $('nameFormScreen').classList.remove('active');$('quizScreen').classList.add('active');
+  ri=0;elapsedSeconds=0;cheatEvents=[];cheatCount=0;testSubmitted=false;startTime=Date.now();
+  updateCheat();updateStrip();
+  timerInterval=setInterval(()=>{if(isPaused)return;elapsedSeconds=Math.floor((Date.now()-startTime)/1000);$('timer').innerText=fmt(elapsedSeconds);},1000);
+  initAntiCheat();loadRound();
+}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+
+/* ===== ROUND ===== */
+function loadRound(){
+  const R=ROUNDS[ri];selectedTile=null;tries=0;
+  $('noteCard').classList.remove('show');
+  $('roundTracker').textContent=`${ri+1} of ${ROUNDS.length}`;
+  $('ribbon').innerHTML=ROUNDS.map((_,i)=>`<div class="seg${i<=ri?' on':''}"></div>`).join('');
+  itemsWrap.innerHTML="";trayEl.innerHTML="";$('heard').textContent="";$('heard').className="";
+  cur=R.i.map(([text,answer])=>({text,answer,full:text.replace("___",answer),miss:0,done:false})).sort(()=>Math.random()-.5);
+  R.i.map(x=>x[1]).sort(()=>Math.random()-.5).forEach(a=>{const t=document.createElement('div');t.className='tile';t.textContent=a;t.onclick=()=>{if(isPaused||busy)return;document.querySelectorAll('.tile').forEach(x=>x.classList.remove('selected'));selectedTile={el:t,text:a};t.classList.add('selected');};trayEl.appendChild(t);});
+  cur.forEach(it=>{const d=document.createElement('div');d.className='si';d.innerHTML=it.text.replace("___","<b>____</b>");d.onclick=()=>placeTile(it);it.el=d;itemsWrap.appendChild(d);});
+  markActive();syncUI();
+}
+const active=()=>cur.find(i=>!i.done);
+function markActive(){cur.forEach(i=>i.el.classList.remove('active'));const a=active();if(a&&voiceOK)a.el.classList.add('active');$('hearBtn').style.display=a&&a.miss>=2&&window.speechSynthesis?'flex':'none';}
+function syncUI(){$('voiceUI').style.display=voiceOK?'block':'none';setMic();$('tapHint').textContent=voiceOK?'Stuck? Tap a word, then tap its blank (tapping earns 1 gem; speaking earns 2).':'Tap a word, then tap the blank it belongs in.';}
+function setMic(){const m=$('micBtn');m.classList.toggle('listen',listening);m.disabled=busy&&!listening;m.textContent=listening?'\uD83D\uDD34 Listening\u2026 tap to stop':'\uD83C\uDFA4 Tap, then read the highlighted sentence aloud';}
+function updateStrip(){$('gemsCounter').innerHTML=`&#128142;<b>${stats.gems}</b>`;$('streakCounter').textContent=stats.streak;}
+function say(h,c){const e=$('heard');e.innerHTML=h;e.className=c||'';}
+
+/* ===== SPEAKING ===== */
+function micClick(){if(listening&&rec){try{rec.stop()}catch(e){}return;}listen();}
+function listen(){
+  const it=active();if(!it||busy||isPaused||!voiceOK)return;
+  busy=true;listening=true;setMic();say('Listening\u2026');
+  const r=rec=new SR();r.lang='en-IN';r.maxAlternatives=5;r.interimResults=false;r.continuous=false;
+  let alts=[],err='',mr=null,chunks=[];guard=true;
+  if(recOK&&stream){try{mr=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);mr.start();}catch(e){mr=null;}}
+  r.onresult=e=>{alts=[...e.results[0]].map(a=>a.transcript);};
+  r.onerror=e=>{err=e.error||'error';if(err==='audio-capture')recOK=false;};
+  const finish=()=>{const blob=chunks.length?new Blob(chunks,{type:mime||'audio/webm'}):null;listening=false;busy=false;setTimeout(()=>guard=false,1500);judge(it,alts,err,blob);};
+  r.onend=()=>{if(mr&&mr.state!=='inactive'){mr.onstop=finish;try{mr.stop()}catch(e){finish()}}else finish();};
+  try{r.start();}catch(e){listening=false;busy=false;guard=false;say("Couldn't start the microphone. Try again or use taps.",'bad');setMic();}
+}
+function judge(it,alts,err,blob){
+  setMic();
+  if(err==='not-allowed'||err==='service-not-allowed'){voiceOK=false;stats.fellBack=true;showToast('Microphone not allowed \u2014 using tap mode');markActive();syncUI();return;}
+  let best={f:0,t:false,h:alts[0]||''};
+  alts.forEach(a=>{const s=score(it,a);if((s.t?1:0)+s.f>(best.t?1:0)+best.f)best={...s,h:a};});
+  const n=clips.length+1,label=`Round${ri+1}_Try${++tries}`;
+  let res;
+  if(!alts.length||best.f<.4){res='unclear';}
+  else if(best.t&&best.f>=.7){res='pass';}
+  else if(!best.t&&best.f>=.6){res='wrong';}
+  else res='almost';
+  if(blob)clips.push({label:label+'_'+res,blob,url:URL.createObjectURL(blob),heard:best.h,res});
+  if(res==='pass'){fill(it,'voice');say('I heard: \u201C'+esc(best.h)+'\u201D \u2713','ok');return;}
+  it.miss++;
+  if(res==='wrong'){
+    stats.misses.push({round:ri+1,expected:it.answer,heard:best.h});
+    wrongSound();stats.wrong++;stats.gems=Math.max(0,stats.gems-1);stats.streak=0;updateStrip();
+    it.el.classList.add('error');setTimeout(()=>it.el.classList.remove('error'),350);
+    say('I heard: \u201C'+esc(best.h)+'\u201D \u2014 that word doesn\'t fit. Look at the opposite idea and try again.','bad');
+  }else{
+    stats.unclear++;
+    say(res==='almost'?'I heard: \u201C'+esc(best.h)+'\u201D \u2014 almost! Read the <b>whole</b> sentence clearly.':(err==='audio-capture'?"Recording isn't available on this device, but speaking still works. Tap the mic again.":"Couldn't catch that \u2014 no penalty. Speak a little closer and try again."),'bad');
+    if(it.miss>=2)say($('heard').innerHTML+' Or use the word bank below.','bad');
+  }
+  markActive();
+}
+function hearIt(){const it=active();if(!it||!window.speechSynthesis||busy)return;
+  const u=new SpeechSynthesisUtterance(it.full.replace(/&mdash;/g,','));u.lang='en-IN';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u);say('Listen, then tap the mic and repeat it.');}
+function noVoice(){voiceOK=false;stats.fellBack=true;if(rec&&listening){try{rec.abort()}catch(e){}}markActive();syncUI();showToast('Tap mode on (this is noted in your log)');}
+
+/* ===== PLACING ===== */
+function placeTile(it){
+  if(isPaused||busy||!selectedTile||it.done)return;
+  if(selectedTile.text===it.answer){fill(it,'tap');}
+  else{wrongSound();stats.wrong++;stats.gems=Math.max(0,stats.gems-1);stats.streak=0;updateStrip();it.el.classList.add('error');setTimeout(()=>it.el.classList.remove('error'),350);selectedTile.el.classList.remove('selected');selectedTile=null;}
+}
+function fill(it,mode){
+  correctSound();littleConfetti();
+  stats.correct++;stats.streak++;stats.bestStreak=Math.max(stats.bestStreak,stats.streak);
+  stats.gems+=mode==='voice'?2:1;mode==='voice'?stats.voice++:stats.tap++;updateStrip();
+  const g=$('gemsCounter');g.style.transform='scale(1.25)';setTimeout(()=>g.style.transform='',300);
+  it.done=true;it.el.innerHTML=it.text.replace("___",`<b>${it.answer}</b>`);it.el.classList.add('correct','filled');
+  const t=[...trayEl.children].find(x=>!x.classList.contains('solved')&&x.textContent===it.answer);if(t)t.classList.add('solved');
+  document.querySelectorAll('.tile').forEach(x=>x.classList.remove('selected'));selectedTile=null;
+  markActive();
+  if(!active())setTimeout(finishRound,900);
+}
+function finishRound(){
+  const n=ROUNDS[ri].n,last=ri===ROUNDS.length-1;
+  $('noteKicker').textContent="\u270E "+n[0];$('noteTitle').innerHTML=n[1];$('noteBlurb').innerHTML=n[2];
+  $('noteLink').href="https://www.google.com/search?q="+encodeURIComponent(n[3]);
+  const b=$('noteContinueBtn');b.textContent=last?"See my results":"Keep going";
+  $('noteCard').classList.add('show');
+  b.onclick=()=>{$('noteCard').classList.remove('show');if(last)showEnd();else{ri++;loadRound();}};
+}
+
+/* ===== END ===== */
+const ext=b=>b.type.includes('mp4')?'m4a':'webm';
+const fname=c=>`${playerName.replace(/[^a-zA-Z0-9]/g,'_')}_${QUEST_ID.replace(/\s/g,'')}_${c.label}.${ext(c.blob)}`;
+function showEnd(){
+  clearInterval(timerInterval);testSubmitted=true;elapsedSeconds=Math.floor((Date.now()-startTime)/1000);bigConfetti();
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  $('quizScreen').classList.remove('active');$('endScreen').classList.add('active');
+  $('endSub').textContent=`${playerName} \u00B7 ${playerDept}`;
+  $('endCorrect').textContent=stats.correct;$('endWrong').textContent=stats.wrong;$('endGems').textContent=stats.gems;$('endTime').textContent=fmt(elapsedSeconds);$('endVoice').textContent=stats.voice;$('endTap').textContent=stats.tap;
+  $('cheatList').innerHTML=cheatEvents.length?cheatEvents.map(e=>`<li>\u26A0 ${esc(e.description)} (Q${e.question})</li>`).join(''):'<li style="color:#10b981">\u2713 No suspicious activity detected</li>';
+  $('clips').innerHTML=clips.length?'':'<div class="clip">No recordings were captured on this device.</div>';
+  clips.forEach(c=>{const d=document.createElement('div');d.className='clip';d.innerHTML=`<b>${c.label}</b> &middot; ${c.res}<br><i>\u201C${esc(c.heard||'\u2014')}\u201D</i><audio controls src="${c.url}"></audio><a href="${c.url}" download="${fname(c)}">Download</a>`;$('clips').appendChild(d);});
+  $('dlAll').style.display=clips.length?'flex':'none';
+  $('shelf').innerHTML=SHELF.map(b=>`<div class="sh"><b>${b[0]}</b> &middot; ${b[1]} &middot; <a href="https://www.google.com/search?q=${encodeURIComponent(b[0]+' '+b[1])}">Look it up &rarr;</a></div>`).join('');
+  fetch(EDGE_FUNCTION_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+    student_name:playerName,department:playerDept,correct:stats.correct,wrong:stats.wrong,time_spent:elapsedSeconds,quest_id:QUEST_ID,cheat_count:cheatCount,cheat_events:cheatEvents,
+    mode:"speaking",voice_correct:stats.voice,tap_correct:stats.tap,unclear_retries:stats.unclear,fell_back_to_tap:stats.fellBack,recordings:clips.length,heard_misses:stats.misses})}).catch(()=>{});
+}
+$('dlAll').onclick=()=>clips.forEach((c,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=c.url;a.download=fname(c);document.body.appendChild(a);a.click();a.remove();},i*500));
+$('shareBtn').onclick=async()=>{const t=`I finished The Antonym Trail, Level ${LEVEL_NUM} (speaking): ${stats.correct} correct, ${stats.voice} spoken, ${stats.gems} gems, best streak ${stats.bestStreak}. \uD83D\uDD25`;
+  try{if(navigator.share){await navigator.share({text:t});return;}await navigator.clipboard.writeText(t);showToast("Copied to clipboard!");}catch(e){showToast("Couldn't share \u2014 copy it manually");}};
+</script>
+</body>
+</html>
