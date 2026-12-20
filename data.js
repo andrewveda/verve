@@ -12,6 +12,21 @@ window.PUZZLE_DIRECTORY = {
       },
       "puzzles": [
 {
+  "id": "quote-238",
+  "num": 238,
+  "title": "Puzzle 238",
+  "sub": "No matter how deep the night…",
+  "cols": 4,
+  "rows": 5,
+  "quoteData": {
+    "quote": "No matter how deep the night, it always turns to day eventually.",
+    "author": "Brook",
+    "contributor": "Kavitha",
+    "dept": "CSE-2",
+    "meaning": "No matter how difficult life gets, hope will always return. Just as night turns into day, struggles will eventually pass."
+  }
+},
+{
   "id": "quote-236",
   "num": 236,
   "title": "Puzzle 236",
