@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Day 1: Proof beats adjectives</title>
+<script src="../../auth-guard.js"></script>
+</head>
+<body>
+<script>
+window.DAY={n:1,title:"Introduce yourself",
+cold:"An interviewer says, “Tell me about yourself.” Answer as you would today. No preparation.",
+principle:"Proof beats adjectives",
+why:"Every candidate can say “hardworking”. It costs nothing and cannot be checked. Something you did can be questioned, so it is believed more readily. Build your introduction around it in three moves.",
+parts:[["Present","Who you are now: name, course, what you do."],["Proof","One thing you made, fixed or organised, and what changed."],["Purpose","The role you want, linked to that proof."]],
+weak:"Myself Karthik. I am hardworking, sincere and a quick learner. I want to work in your esteemed company.",
+strong:"I’m Karthik, a final-year CSE student. I built an app that cut our hostel’s complaint handling from four days to one. I’m looking for a developer role where I can build tools people use daily.",
+diff:"Delete the name from each. The weak one could belong to anyone. The strong one can only be Karthik.",
+/* [question, CORRECT, wrong..., why] */
+qs:[
+["Which sentence is proof?","I ran the registration desk for 300 visitors.","I am a born leader.","I love teamwork.","It is an action that someone could verify."],
+["“I’m Divya, a second-year MCA student.” Which move is this?","Present","Proof","Purpose","It says who she is now."],
+["“I’d like a testing role, where my eye for bugs helps.” Which move?","Purpose","Present","Proof","It names the role and links it to a strength."],
+["The fastest test for a weak line:","Could any classmate say it word for word?","Does it use long words?","Does it sound formal?","A line anyone can say tells nothing about you."],
+["Turn “I am creative” into proof.","I designed the posters that doubled our event sign-ups.","I am very creative and innovative.","Creativity is my biggest passion.","Replace the label with the act and its effect."],
+["You have no project with numbers. Best proof?","I taught two classmates recursion before our exam.","I will have achievements soon.","I am sincere in everything.","Small and true still counts."],
+["A team built the app. You should say:","We built the app; I wrote the login module.","I built the whole app.","They built it and I was there.","Own your part honestly; expect follow-up questions."],
+["Which order is easiest to follow?","Present, Proof, Purpose","Purpose, family, school marks","Proof, hobbies, hometown","The listener learns who, then why to believe you, then what you want."],
+["Which closing uses the principle?","I’d like to bring that debugging habit to your support team.","Please give me one chance.","That is all about me.","It connects evidence to their need."],
+["The interviewer asks, “How did you cut that time?” This means:","Your proof made them curious.","They think you are lying.","Your introduction failed.","Good proof invites questions, so know your details."]],
+build:[["Present","I’m …, a … student who …"],["Proof","I built / fixed / organised …, which …"],["Purpose","I’m looking for a … role where …"]],
+check:["I said it without reading.","My proof is true and I can explain it.","I ended on the role I want."],
+teach:"Teach it back: explain to a friend why proof works better than adjectives.",
+mission:"Today, catch one adjective you use about yourself and replace it with something you did."};
+</script>
+<script src="quest.js"></script>
+</body>
+</html>
