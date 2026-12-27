@@ -4,8 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Self-Introduction Coach</title>
-<script src="../../auth-guard.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:16px/1.6 'Atkinson Hyperlegible',system-ui,sans-serif;background:#f4f6f5;color:#17211f}
@@ -49,7 +47,7 @@ const advice=t=>RULES.filter(r=>r[0].test(t)).map(r=>r[1]).join(" ");
 /* [title, coach talk, example, fields:[key,label,placeholder,min words]] */
 const STEPS=[
 ["Your starting point","Before I teach you anything, answer “Tell me about yourself” as you would today. We will compare at the end.","",
- [["before","Your answer today","Just write what you would say",10]]],
+ [["name","Your name","Full name",1],["dept","Your department","e.g. CSE",1],["before","Your answer today","Just write what you would say",10]]],
 ["Find your material","You have more to say than you think. Proof can come from a class project, a fest, a part-time job, helping family at work or teaching a friend.","Not “I’m responsible”. Instead: “I collected and tracked fees for 60 students for our industrial visit.”",
  [["m1","Something you built or made","A project, poster, model, app …",5],["m2","A problem you solved","What went wrong, and what you did",8],["m3","A time people relied on you","What were you trusted with?",5]]],
 ["Present: who you are","One sentence: name, course, and your direction. Your marks and hometown can wait.","I’m Meena, a final-year IT student focused on web development.",
@@ -59,11 +57,11 @@ const STEPS=[
 ["Purpose: why you are here","Name the role and join it to your proof. For a real interview, add one specific fact about the company that you have checked.","I’m looking for a web developer role where I can keep turning slow manual work into simple tools.",
  [["purpose","Your closing","I’m looking for a … role where I can …",10],["company","Why this company (optional)","I’m interested in your … because …",0]]]];
 
-function top(n){return `<div class="track">${[0,1,2,3,4,5,6,7].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div>`}
+function bar(n){return `<div class="track">${[0,1,2,3,4,5,6,7].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div>`}
 function nav(n,label){return `<div>${n?'<button onclick="move(-1)">Back</button>':""}${label?`<button class="go" onclick="forward()">${label}</button>`:""}</div><p class="fb" id="msg" aria-live="polite"></p>`}
 function move(d){S.step+=d;keep();render()}
-function type(k,el){S.v[k]=el.value;keep();const f=$("#f_"+k);if(f)f.textContent=`${wc(el.value)} words. ${advice(el.value)}`;if(k==="script")audit()}
-const box=(k,l,p)=>`<label for="${k}">${l}</label><textarea id="${k}" placeholder="${esc(p)}" oninput="type('${k}',this)">${esc(S.v[k])}</textarea><p class="fb" id="f_${k}"></p>`;
+function typed(k,el){S.v[k]=el.value;keep();const f=$("#f_"+k);if(f)f.textContent=`${wc(el.value)} words. ${advice(el.value)}`;if(k==="script")audit()}
+const box=(k,l,p)=>`<label for="${k}">${l}</label><textarea id="${k}" placeholder="${esc(p)}" oninput="typed('${k}',this)">${esc(S.v[k])}</textarea><p class="fb" id="f_${k}"></p>`;
 function forward(){
  const s=STEPS[S.step];
  if(s){const bad=s[3].find(f=>wc(v(f[0]))<f[3]);if(bad)return $("#msg").textContent=`“${bad[1]}” needs at least ${bad[3]} words.`}
@@ -80,7 +78,7 @@ function audit(){$("#audit").innerHTML=checks().map(c=>`<li class="${c[0]?"y":"n
 let clock;
 function timer(){clearInterval(clock);let s=0;clock=setInterval(()=>{const el=$("#tm");if(!el)return clearInterval(clock);el.textContent=++s+" s. Tap to restart"},1000)}
 function render(){
- clearInterval(clock);const n=S.step,s=STEPS[n];let h=top(n);
+ clearInterval(clock);const n=S.step,s=STEPS[n];let h=bar(n);
  if(s)h+=`<h1>${s[0]}</h1><div class="coach"><b>Coach:</b> ${s[1]}</div>${s[2]?`<div class="ex">${s[2]}</div>`:""}${s[3].map(f=>box(f[0],f[1],f[2])).join("")}${nav(n,"Continue")}`;
  else if(n===5){if(!S.v.script)S.v.script=draft();
   h+=`<h1>Write your script</h1><div class="coach"><b>Coach:</b> Here are your parts joined up. Now rewrite it as you speak. Add links such as “For example” and “That is why”.</div>${box("script","Your self-introduction","")}<ul id="audit"></ul>${nav(n,"My script is ready")}`}
@@ -96,7 +94,7 @@ function record(){
  if(S.sent)return;S.sent=true;keep();
  try{const c=JSON.parse(localStorage.getItem("placementCourse"))||{};c[1]=c[1]||{date:new Date().toDateString()};localStorage.setItem("placementCourse",JSON.stringify(c))}catch(e){}
  const g=window.GH||{};
- fetch("https://yellow-lab-4999.andrewveda.workers.dev/functions/v1/logQuest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({student_name:g.name||g.username||"Student",department:g.dept||"Unspecified",quest_id:"Self-Introduction Coach",application:v("script"),reflection:v("before")})}).catch(()=>{});
+ fetch("https://yellow-lab-4999.andrewveda.workers.dev/functions/v1/logQuest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({student_name:g.name||g.username||v("name")||"Student",department:g.dept||v("dept")||"Unspecified",quest_id:"Self-Introduction Coach",application:v("script"),reflection:v("before")})}).catch(()=>{});
 }
 render();
 </script>
