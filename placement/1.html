@@ -1,102 +1,85 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Self-Introduction Coach</title>
+<script src="../../auth-guard.js"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font:16px/1.6 'Atkinson Hyperlegible',system-ui,sans-serif;background:#f4f6f5;color:#17211f}
-main{max-width:660px;margin:auto;padding:18px 16px calc(32px + env(safe-area-inset-bottom))}
-h1,h2{font-family:Newsreader,Georgia,serif;line-height:1.2;margin:12px 0 8px}p{margin:8px 0}
-.track{display:flex;gap:4px}.track i{flex:1;height:6px;border-radius:3px;background:#d5ddda}.track i.on{background:#0f6b5c}
-.coach{background:#17211f;color:#fff;border-radius:14px;padding:16px;margin:12px 0}.coach b{color:#ffd166}
-.ex{background:#fff;border-left:5px solid #0f6b5c;padding:12px;margin:10px 0}
-label{display:block;font-weight:700;margin:14px 0 4px}label.ck{font-weight:400;margin:8px 0}
-textarea,input[type=text]{font:inherit;width:100%;padding:11px;border:2px solid #d5ddda;border-radius:10px;background:#fff;color:inherit}
-textarea{min-height:76px;resize:vertical}
-.fb{font-size:.9rem;color:#8a5a00;min-height:1.2em}
-button{font:inherit;padding:12px 16px;border-radius:10px;border:2px solid #17211f;background:#fff;color:#17211f;cursor:pointer;margin:8px 6px 0 0}
-button.go{background:#17211f;color:#fff;font-weight:700}
-li{list-style:none;margin:4px 0}.y{color:#0f6b5c}.n{color:#a12f2f}
-:focus-visible{outline:3px solid #d99a12}
-</style>
-</head>
-<body>
-<main id="app"></main>
+*{box-sizing:border-box;margin:0;padding:0}body{font:16px/1.6 system-ui,sans-serif;background:#f4f6f5;color:#17211f}
+main{max-width:620px;margin:auto;padding:18px 16px calc(32px + env(safe-area-inset-bottom))}h1{font:600 1.7rem/1.25 Georgia,serif;margin:16px 0 8px}p{margin:8px 0}
+.bar{height:8px;background:#d5ddda;border-radius:4px}.bar i{display:block;height:100%;background:#0f6b5c;border-radius:4px;transition:width .4s}
+button{font:inherit;padding:12px 14px;border-radius:12px;border:2px solid #d5ddda;background:#fff;color:inherit;cursor:pointer}
+.o{display:block;width:100%;text-align:left;margin-top:10px}.ok{border-color:#0f6b5c;background:#e3f2ee}.no{border-color:#b83a3a;background:#f9e9e9}
+.go{display:block;width:100%;background:#17211f;border-color:#17211f;color:#fff;font-weight:700;margin-top:18px}
+input[type=text],textarea{font:inherit;width:100%;padding:11px;border:2px solid #d5ddda;border-radius:10px;margin-top:4px}textarea{min-height:170px}
+label{display:block;margin-top:10px}.box{background:#fff;border-left:5px solid #0f6b5c;padding:14px;margin:12px 0;border-radius:0 10px 10px 0}
+.fb{font-size:.92rem;margin-top:6px}:focus-visible{outline:3px solid #d99a12}
+</style></head><body><main id="app"></main>
 <script>
-const KEY="selfIntroCoach";
-let S={step:0,v:{}};
+/* choices: [sentence, comment]; the FIRST choice is the correct one. styles: [label, pattern, comment] */
+const PARTS=[
+{t:"Your opening",q:"The panel says “Tell me about yourself.” Which opening works best?",
+c:[["I’m Meena, a final-year IT student focused on web development.","Name, stage and direction in one breath."],["Myself Meena, coming from a middle-class family.","“Myself” is incorrect here, and family is not what was asked."],["As my résumé says, I am Meena.","They have the résumé. Give them a direction."]],
+s:[["Direct","I’m [name], a final-year [course] student focused on [area].","Safe for almost any interview."],["Curious","I’m [name], a [course] student who enjoys building [things you build].","Good for technical rounds."],["Growing","I’m [name], a [course] student who has spent this year learning [skill].","Useful if you have few achievements."]]},
+{t:"Your proof",q:"Which one makes you believe the student?",
+c:[["Sign-ups kept getting lost, so I built an online form and every entry was recorded.","A problem, an action and a change."],["I am hardworking and a very quick learner.","Labels cannot be checked."],["We did a nice project and everyone liked it.","What did this student do?"]],
+s:[["I built something","I built [thing] using [tools], which helps [who] to [benefit].","Be ready to explain each tool."],["I solved a problem","The problem was [problem]. I [what you did], and [what changed].","The clearest shape if unsure."],["People relied on me","I was responsible for [task]. I [what you did], and [result].","Organising and team work count."]]},
+{t:"Your second strength",q:"Proof used web skills. Which second line adds the most?",
+c:[["I also teach classmates before exams, so I can explain ideas simply.","A new strength, shown by action."],["I also know web development very well.","It repeats the first point and proves nothing."],["I also like movies and music.","It does not help the role."]],
+s:[["Helping others","I have taught [who] [topic], so I can explain things clearly.","Shows communication."],["Learning","I completed [course] and used it to [what you made].","The use matters more than the certificate."],["Club or job","As [role] at [place], I [what you did].","A title needs an action."]]},
+{t:"Your closing",q:"Which ending would you remember?",
+c:[["I’m looking for a developer role where I can build tools like this. Thank you.","It joins your goal to your proof."],["That’s all about me, sir.","It stops without a purpose."],["Please give me one chance in your esteemed company.","Pleading and flattery give no reason to hire."]],
+s:[["Role","I’m looking for a [role] position where I can use [skill]. Thank you.","Clear and confident."],["Company","I’m interested in your company because of [something you checked], and I’d like to join as a [role].","Check your fact first."],["Fresher","I want to learn [skill] on real projects, and I can already contribute [strength].","Eager and useful."]]}];
+const RULES=[[/\bmyself\b/i,"say “I’m”, not “Myself”"],[/hard[- ]?working|sincere|quick learner|passionate/i,"swap the label for an action"],[/esteemed/i,"drop the flattery"],[/\[|\]/,"remove the [brackets]"]];
+const KEY="introCoach2",$=s=>document.querySelector(s),wc=s=>s.trim().split(/\s+/).filter(Boolean).length;
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let S={n:0,name:"",dept:"",before:"",p:[{},{},{},{}],script:"",plan:"",sent:0},order,clock;
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const $=s=>document.querySelector(s);
-const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const wc=s=>(s||"").trim().split(/\s+/).filter(Boolean).length;
-const v=k=>(S.v[k]||"").trim();
-
-/* phrase the coach listens for, and its advice */
-const RULES=[
-[/\bmyself\b/i,"Start with “I’m …” instead of “Myself …”."],
-[/hard[- ]?working|sincere|dedicated|quick learner|team player|passionate/i,"That is a label. What did you do that shows it?"],
-[/esteemed|reputed (company|organi[sz]ation)/i,"Name one real thing about the company instead of praising it."],
-[/i am having|i'm having/i,"Say “I have”."],
-[/\b(basically|actually|like,)\b/i,"Cut the filler word."],
-[/father|mother|parents|siblings/i,"Leave family out unless the interviewer asks."]];
-const advice=t=>RULES.filter(r=>r[0].test(t)).map(r=>r[1]).join(" ");
-
-/* [title, coach talk, example, fields:[key,label,placeholder,min words]] */
-const STEPS=[
-["Your starting point","Before I teach you anything, answer “Tell me about yourself” as you would today. We will compare at the end.","",
- [["name","Your name","Full name",1],["dept","Your department","e.g. CSE",1],["before","Your answer today","Just write what you would say",10]]],
-["Find your material","You have more to say than you think. Proof can come from a class project, a fest, a part-time job, helping family at work or teaching a friend.","Not “I’m responsible”. Instead: “I collected and tracked fees for 60 students for our industrial visit.”",
- [["m1","Something you built or made","A project, poster, model, app …",5],["m2","A problem you solved","What went wrong, and what you did",8],["m3","A time people relied on you","What were you trusted with?",5]]],
-["Present: who you are","One sentence: name, course, and your direction. Your marks and hometown can wait.","I’m Meena, a final-year IT student focused on web development.",
- [["present","Your opening sentence","I’m …, a … student focused on …",8]]],
-["Proof: why believe you","This is the heart. Pick your strongest material. Say the problem, what <b>you</b> did, and what changed. Add a number only if it is true.","Our club lost track of event sign-ups. I built an online form and sheet, and check-in time fell from 20 minutes to 5.",
- [["proof","Your main proof","The problem was … I … As a result …",25],["second","A second, shorter proof of a different skill","I also …",10]]],
-["Purpose: why you are here","Name the role and join it to your proof. For a real interview, add one specific fact about the company that you have checked.","I’m looking for a web developer role where I can keep turning slow manual work into simple tools.",
- [["purpose","Your closing","I’m looking for a … role where I can …",10],["company","Why this company (optional)","I’m interested in your … because …",0]]]];
-
-function bar(n){return `<div class="track">${[0,1,2,3,4,5,6,7].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div>`}
-function nav(n,label){return `<div>${n?'<button onclick="move(-1)">Back</button>':""}${label?`<button class="go" onclick="forward()">${label}</button>`:""}</div><p class="fb" id="msg" aria-live="polite"></p>`}
-function move(d){S.step+=d;keep();render()}
-function typed(k,el){S.v[k]=el.value;keep();const f=$("#f_"+k);if(f)f.textContent=`${wc(el.value)} words. ${advice(el.value)}`;if(k==="script")audit()}
-const box=(k,l,p)=>`<label for="${k}">${l}</label><textarea id="${k}" placeholder="${esc(p)}" oninput="typed('${k}',this)">${esc(S.v[k])}</textarea><p class="fb" id="f_${k}"></p>`;
+/* screens: 0 start, 1-8 choose/build pairs, 9 script, 10 rehearse, 11 done */
+function show(h,label){clearInterval(clock);$("#app").innerHTML=`<div class="bar"><i style="width:${8+S.n*92/11}%"></i></div>${h}${label?`<button class="go" id="go" onclick="forward()">${label}</button>`:""}${S.n>0&&S.n<11?'<button class="o" onclick="back()">Back</button>':""}<p class="fb" id="msg" aria-live="polite"></p>`;scrollTo(0,0)}
+const field=(k,l)=>`<label>${l}<input type="text" id="${k}" value="${esc(S[k])}" oninput="S.${k}=this.value;keep()"></label>`;
+function draw(){
+ const n=S.n;
+ if(!n)return show(`<h1>Build your introduction</h1><p>Four sentences, one at a time. First spot the strong one, then make it yours.</p>${field("name","Your name")}${field("dept","Your department")}${field("before","First, how would you introduce yourself today?")}`,"Start sentence 1");
+ if(n<9){const i=(n-1)>>1,P=PARTS[i];
+  if(n%2){order=P.c.map((c,k)=>k).sort(()=>Math.random()-.5);
+   return show(`<p>Sentence ${i+1} of 4</p><h1>${P.q}</h1>${order.map(k=>`<button class="o ch" onclick="answer(${i},${k},this)">${P.c[k][0]}</button><p class="fb" id="c${k}"></p>`).join("")}`)}
+  const d=S.p[i];
+  show(`<h1>${P.t}: make it yours</h1><p>Which one is true for you?</p>${P.s.map((s,k)=>`<button class="o ${d.s===k?"ok":""}" onclick="pickStyle(${i},${k})">${s[0]}</button>`).join("")}<div id="build"></div>`,"Lock in this sentence");
+  if(d.s!==undefined)build(i);return}
+ if(n===9){const joined=S.p.map(d=>d.text).join(" ");if(S.from!==joined){S.from=S.script=joined;keep()}
+  show(`<h1>Your words, joined up</h1><p>Read it aloud. Change anything that does not sound like you.</p><textarea id="scr" aria-label="Your script" oninput="edited(this.value)">${esc(S.script)}</textarea><p class="fb" id="check"></p>`,"This sounds like me");return edited(S.script)}
+ if(n===10)return show(`<h1>Rehearse it</h1><div class="box">${esc(S.script)}</div><button class="o" id="tm" onclick="startTimer()">Say it without reading. Start timer</button><h1>If I freeze, then I will…</h1>${["pause, breathe and go to my proof.","look up and restart that one sentence.","say my role goal and finish calmly."].map(t=>`<button class="o ${S.plan===t?"ok":""}" onclick="S.plan='${t}';keep();draw()">${t}</button>`).join("")}`,"I said it aloud");
+ show(`<h1>You wrote it yourself</h1><p>Before:</p><div class="box">${esc(S.before)}</div><p>Now:</p><div class="box">${esc(S.script)}</div><p><b>Your plan:</b> If I freeze, I will ${S.plan}</p><button class="go" onclick="download()">Download my introduction</button><button class="o" onclick="back()">Rehearse again</button>`);record();
+}
+function answer(i,k,el){
+ $("#c"+k).textContent=PARTS[i].c[k][1];
+ if(k){el.classList.add("no");el.disabled=true;return}
+ el.classList.add("ok");document.querySelectorAll(".ch").forEach(b=>b.disabled=true);
+ order.forEach(j=>$("#c"+j).textContent=PARTS[i].c[j][1]);
+ $("#msg").insertAdjacentHTML("beforebegin",'<button class="go" onclick="forward()">Now write mine</button>');
+}
+function pickStyle(i,k){if(S.p[i].s!==k)S.p[i]={s:k,b:[]};keep();draw()}
+const parts=i=>PARTS[i].s[S.p[i].s][1].split(/\[(.*?)\]/);
+function build(i){
+ $("#build").innerHTML=`<p class="fb">Coach: ${PARTS[i].s[S.p[i].s][2]}</p>${parts(i).filter((x,j)=>j%2).map((h,j)=>`<label>${h}<input type="text" value="${esc(S.p[i].b[j]??(h==="name"?S.name:""))}" oninput="blank(${i},${j},this.value)"></label>`).join("")}<div class="box" id="live"></div>`;
+ document.querySelectorAll("#build input").forEach((el,j)=>S.p[i].b[j]=el.value);blank(i,0,S.p[i].b[0]);
+}
+function blank(i,j,val){const d=S.p[i];d.b[j]=val;d.text=parts(i).map((x,k)=>k%2?(d.b[(k-1)/2]||"").trim()||"["+x+"]":x).join("");$("#live").textContent=d.text;keep()}
+const problems=t=>RULES.filter(r=>r[0].test(t)).map(r=>r[1]);
+function edited(t){S.script=t;keep();const p=problems(t);$("#check").textContent=`${wc(t)} words. ${p.length?"Fix: "+p.join(", ")+".":"Looks clean."}`}
 function forward(){
- const s=STEPS[S.step];
- if(s){const bad=s[3].find(f=>wc(v(f[0]))<f[3]);if(bad)return $("#msg").textContent=`“${bad[1]}” needs at least ${bad[3]} words.`}
- if(S.step===5&&!checks().every(c=>c[0]))return $("#msg").textContent="Turn every line in the checklist green first.";
- if(S.step===6&&[...document.querySelectorAll("[type=checkbox]")].some(c=>!c.checked))return $("#msg").textContent="Practise until you can tick all four.";
- move(1);
+ const n=S.n,no=m=>$("#msg").textContent=m;
+ if(!n&&(!S.name.trim()||!S.dept.trim()||wc(S.before)<5))return no("Add your name, department and at least 5 words.");
+ if(n&&n<9&&n%2===0){const t=S.p[n/2-1].text;if(!t)return no("Choose the one that fits you.");if(problems(t).length)return no("Fix: "+problems(t).join(", ")+".")}
+ if(n===9&&(problems(S.script).length||wc(S.script)<30))return no("Fix the notes above and keep at least 30 words.");
+ if(n===10&&!S.plan)return no("Choose your freeze plan.");
+ S.n++;keep();draw();
 }
-const draft=()=>["present","proof","second","purpose","company"].map(v).filter(Boolean).join(" ");
-function checks(){
- const t=v("script"),n=wc(t),sent=t.split(/[.!?]+/).filter(x=>x.trim());
- return [[n>=80&&n<=170,`80 to 170 words (now ${n})`],[!advice(t),advice(t)||"No empty labels or common slips"],[/\bI (\w+ )?(built|made|led|solved|created|designed|organi[sz]ed|managed|taught|fixed|wrote|collected|tracked|developed|tested|ran|helped)\b/i.test(t),"Says what you did (I built, I led, I solved …)"],[/role|position|career|looking for/i.test(t),"Names the role you want"],[n>0&&n/(sent.length||1)<=24,"Sentences short enough to say in one breath"]];
-}
-function audit(){$("#audit").innerHTML=checks().map(c=>`<li class="${c[0]?"y":"n"}">${c[0]?"✓":"✗"} ${esc(c[1])}</li>`).join("")}
-let clock;
-function timer(){clearInterval(clock);let s=0;clock=setInterval(()=>{const el=$("#tm");if(!el)return clearInterval(clock);el.textContent=++s+" s. Tap to restart"},1000)}
-function render(){
- clearInterval(clock);const n=S.step,s=STEPS[n];let h=bar(n);
- if(s)h+=`<h1>${s[0]}</h1><div class="coach"><b>Coach:</b> ${s[1]}</div>${s[2]?`<div class="ex">${s[2]}</div>`:""}${s[3].map(f=>box(f[0],f[1],f[2])).join("")}${nav(n,"Continue")}`;
- else if(n===5){if(!S.v.script)S.v.script=draft();
-  h+=`<h1>Write your script</h1><div class="coach"><b>Coach:</b> Here are your parts joined up. Now rewrite it as you speak. Add links such as “For example” and “That is why”.</div>${box("script","Your self-introduction","")}<ul id="audit"></ul>${nav(n,"My script is ready")}`}
- else if(n===6)h+=`<h1>Make it sound like you</h1><div class="coach"><b>Coach:</b> Remember three keywords, not every line. Say it three times: once reading, once with keywords, once looking at a camera or mirror.</div><div class="ex">${esc(v("script"))}</div><button id="tm" onclick="timer()">Start timer (aim for 45 to 75 seconds)</button>${["My pace was calm, with pauses","I looked up, not at the screen","I finished without restarting","It sounds like me"].map(c=>`<label class="ck"><input type="checkbox"> ${c}</label>`).join("")}${nav(n,"Face the follow-ups")}`;
- else{h+=`<h1>Your introduction is ready</h1><div class="ex">${esc(v("script"))}</div><p><b>Where you started:</b> ${esc(v("before"))}</p>
-  <h2>Prepare these follow-ups</h2><div class="coach"><p>1. You said: “${esc(v("proof").split(/[.!?]/)[0])}”. What was the hardest part?</p><p>2. What did you do yourself, and what did others do?</p><p>3. Tell me more about “${esc(v("second").split(/[.!?]/)[0])}”.</p><p>4. What would you do differently now?</p></div>
-  <h2>Adapt it</h2><p><b>30 seconds:</b> opening, main proof, closing. <b>Technical round:</b> name your tools in the proof. <b>HR round:</b> stress how you worked with people.</p>
-  <button class="go" onclick="download()">Download my script</button><button onclick="move(-2)">Edit it</button>`;record()}
- $("#app").innerHTML=h;if(n===5)audit();scrollTo(0,0);
-}
-function download(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([`MY SELF-INTRODUCTION\n\n${v("script")}\n\n30 SECONDS\n${[v("present"),v("proof"),v("purpose")].join(" ")}`],{type:"text/plain"}));a.download="my-self-introduction.txt";a.click()}
-function record(){
- if(S.sent)return;S.sent=true;keep();
+function back(){S.n--;keep();draw()}
+function startTimer(){clearInterval(clock);let s=0;clock=setInterval(()=>$("#tm").textContent=++s+" seconds. Tap to restart",1000)}
+function download(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([S.script+"\n\nIf I freeze, I will "+S.plan],{type:"text/plain"}));a.download="my-introduction.txt";a.click()}
+function record(){if(S.sent)return;S.sent=1;keep();
  try{const c=JSON.parse(localStorage.getItem("placementCourse"))||{};c[1]=c[1]||{date:new Date().toDateString()};localStorage.setItem("placementCourse",JSON.stringify(c))}catch(e){}
- const g=window.GH||{};
- fetch("https://yellow-lab-4999.andrewveda.workers.dev/functions/v1/logQuest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({student_name:g.name||g.username||v("name")||"Student",department:g.dept||v("dept")||"Unspecified",quest_id:"Self-Introduction Coach",application:v("script"),reflection:v("before")})}).catch(()=>{});
-}
-render();
-</script>
-</body>
-</html>
+ const g=window.GH||{};fetch("https://yellow-lab-4999.andrewveda.workers.dev/functions/v1/logQuest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({student_name:g.name||S.name,department:g.dept||S.dept,quest_id:"Self-Introduction Coach",application:S.script,reflection:S.before})}).catch(()=>{})}
+draw();
+</script></body></html>
