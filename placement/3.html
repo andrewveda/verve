@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Day 3: STAR</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font:16px/1.6 system-ui,sans-serif;background:#f4f6f5;color:#17211f}
+main{max-width:620px;margin:auto;padding:18px 16px calc(32px + env(safe-area-inset-bottom))}h1{font:600 1.7rem/1.25 Georgia,serif;margin:16px 0 8px}p{margin:8px 0}
+.bar{height:8px;background:#d5ddda;border-radius:4px}.bar i{display:block;height:100%;background:#0f6b5c;border-radius:4px;transition:width .4s}
+button{font:inherit;padding:12px 14px;border-radius:12px;border:2px solid #d5ddda;background:#fff;color:inherit;cursor:pointer}
+.o{display:block;width:100%;text-align:left;margin-top:10px}.ok{border-color:#0f6b5c;background:#e3f2ee}.no{border-color:#b83a3a;background:#f9e9e9}
+.go{display:block;width:100%;background:#17211f;border-color:#17211f;color:#fff;font-weight:700;margin-top:18px}
+input[type=text],textarea{font:inherit;width:100%;padding:11px;border:2px solid #d5ddda;border-radius:10px;margin-top:4px}textarea{min-height:170px}
+label{display:block;margin-top:10px}.box{background:#fff;border-left:5px solid #0f6b5c;padding:14px;margin:12px 0;border-radius:0 10px 10px 0}
+.fb{font-size:.92rem;margin-top:6px}:focus-visible{outline:3px solid #d99a12}
+</style></head><body><main id="app"></main>
+<script>
+/* choices: [sentence, comment]; the FIRST choice is the correct one. styles: [label, pattern, comment] */
+const PARTS=[{"t": "Situation", "q": "“Tell me about a problem you faced.” Which start sets the scene best?", "c": [["Two days before our project review, our app stopped saving data.", "Time, place and stakes in one sentence."], ["In first year I joined college, and then many things happened.", "Too far back. Start near the problem."], ["I am very good at handling problems.", "A claim, not a scene."]], "s": [["Project", "During [project or class], [what went wrong].", "One sentence is enough."], ["Event", "While organising [event], [what went wrong].", "Name the pressure."]]}, {"t": "Task", "q": "Which sentence shows what was YOUR job?", "c": [["My job was to find the fault before the review.", "Your responsibility and the goal."], ["Everyone was worried about it.", "A feeling, not a task."], ["The team had to do something.", "Your role is invisible."]], "s": [["Assigned", "My job was to [goal] before [deadline].", "Say what you owned."], ["Volunteered", "I volunteered to [goal].", "Use only if you did."]]}, {"t": "Action", "q": "This is the heart. Which answer shows real action?", "c": [["I checked each step, found a wrong database setting and corrected it.", "Steps that only someone who did it would know."], ["We worked very hard and somehow managed it.", "“We” and “somehow” hide what you did."], ["I gave my full dedication and effort.", "Effort is not an action."]], "s": [["Fixed it", "First I [step one]. Then I [step two].", "Give your own steps, in order."], ["Led it", "I [how you divided the work], and I personally [your part].", "Keep your part clear."]]}, {"t": "Result", "q": "Which ending proves the action worked?", "c": [["The app saved data again, and we presented on time. Now I test early.", "Outcome, then what you learned."], ["Finally everything was fine.", "What changed?"], ["Our sir was very happy with me, I think.", "A guess is weak evidence."]], "s": [["Success", "As a result, [what changed]. I learned to [habit].", "Add a number only if true."], ["Partial", "We could not [goal fully], but [what you saved]. Now I [change].", "An honest result can still impress."]]}];
+const RULES=[[/\bmyself\b/i,"say “I’m”, not “Myself”"],[/hard[- ]?working|sincere|quick learner|passionate/i,"swap the label for an action"],[/esteemed/i,"drop the flattery"],[/\[|\]/,"remove the [brackets]"]];
+const KEY="placementDay3",$=s=>document.querySelector(s),wc=s=>s.trim().split(/\s+/).filter(Boolean).length;
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let S={n:0,name:"",dept:"",before:"",p:[{},{},{},{}],script:"",plan:"",sent:0},order,clock;
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* screens: 0 start, 1-8 choose/build pairs, 9 script, 10 rehearse, 11 done */
+function show(h,label){clearInterval(clock);$("#app").innerHTML=`<div class="bar"><i style="width:${8+S.n*92/11}%"></i></div>${h}${label?`<button class="go" id="go" onclick="forward()">${label}</button>`:""}${S.n>0&&S.n<11?'<button class="o" onclick="back()">Back</button>':""}<p class="fb" id="msg" aria-live="polite"></p>`;scrollTo(0,0)}
+const field=(k,l)=>`<label>${l}<input type="text" id="${k}" value="${esc(S[k])}" oninput="S.${k}=this.value;keep()"></label>`;
+function draw(){
+ const n=S.n;
+ if(!n)return show(`<h1>Day 3: STAR, your action matters most</h1><p>One true story in four moves: Situation, Task, Action, Result. Spend the most words on your Action.</p>${field("name","Your name")}${field("dept","Your department")}${field("before","Before we start: tell me about a problem you faced.")}`,"Start with the Situation");
+ if(n<9){const i=(n-1)>>1,P=PARTS[i];
+  if(n%2){order=P.c.map((c,k)=>k).sort(()=>Math.random()-.5);
+   return show(`<p>Step ${i+1} of 4</p><h1>${P.q}</h1>${order.map(k=>`<button class="o ch" onclick="answer(${i},${k},this)">${P.c[k][0]}</button><p class="fb" id="c${k}"></p>`).join("")}`)}
+  const d=S.p[i];
+  show(`<h1>${P.t}: make it yours</h1><p>Which one is true for you?</p>${P.s.map((s,k)=>`<button class="o ${d.s===k?"ok":""}" onclick="pickStyle(${i},${k})">${s[0]}</button>`).join("")}<div id="build"></div>`,"Lock in this step");
+  if(d.s!==undefined)build(i);return}
+ if(n===9){const joined=S.p.map(d=>d.text).join(" ");if(S.from!==joined){S.from=S.script=joined;keep()}
+  show(`<h1>Your STAR story</h1><p>Read it aloud. Change anything that does not sound like you.</p><textarea id="scr" aria-label="Your story" oninput="edited(this.value)">${esc(S.script)}</textarea><p class="fb" id="check"></p>`,"This sounds like me");return edited(S.script)}
+ if(n===10)return show(`<h1>Rehearse it</h1><div class="box">${esc(S.script)}</div><button class="o" id="tm" onclick="startTimer()">Say it without reading. Start timer</button><h1>If I freeze, then I will…</h1>${["pause, breathe and go straight to what I did.","look up and restart that one sentence.","give the result and stop."].map(t=>`<button class="o ${S.plan===t?"ok":""}" onclick="S.plan='${t}';keep();draw()">${t}</button>`).join("")}`,"I said it aloud");
+ show(`<h1>Day 3 complete</h1><p>Before:</p><div class="box">${esc(S.before)}</div><p>Now:</p><div class="box">${esc(S.script)}</div><p><b>Your plan:</b> If I freeze, I will ${S.plan}</p><button class="go" onclick="download()">Download my story</button><button class="o" onclick="back()">Rehearse again</button>`);record();
+}
+function answer(i,k,el){
+ $("#c"+k).textContent=PARTS[i].c[k][1];
+ if(k){el.classList.add("no");el.disabled=true;return}
+ el.classList.add("ok");document.querySelectorAll(".ch").forEach(b=>b.disabled=true);
+ order.forEach(j=>$("#c"+j).textContent=PARTS[i].c[j][1]);
+ $("#msg").insertAdjacentHTML("beforebegin",'<button class="go" onclick="forward()">Now write mine</button>');
+}
+function pickStyle(i,k){if(S.p[i].s!==k)S.p[i]={s:k,b:[]};keep();draw()}
+const parts=i=>PARTS[i].s[S.p[i].s][1].split(/\[(.*?)\]/);
+function build(i){
+ $("#build").innerHTML=`<p class="fb">Coach: ${PARTS[i].s[S.p[i].s][2]}</p>${parts(i).filter((x,j)=>j%2).map((h,j)=>`<label>${h}<input type="text" value="${esc(S.p[i].b[j]??(h==="name"?S.name:""))}" oninput="blank(${i},${j},this.value)"></label>`).join("")}<div class="box" id="live"></div>`;
+ document.querySelectorAll("#build input").forEach((el,j)=>S.p[i].b[j]=el.value);blank(i,0,S.p[i].b[0]);
+}
+function blank(i,j,val){const d=S.p[i];d.b[j]=val;d.text=parts(i).map((x,k)=>k%2?(d.b[(k-1)/2]||"").trim()||"["+x+"]":x).join("");$("#live").textContent=d.text;keep()}
+const problems=t=>RULES.filter(r=>r[0].test(t)).map(r=>r[1]);
+function edited(t){S.script=t;keep();const p=problems(t);$("#check").textContent=`${wc(t)} words. ${p.length?"Fix: "+p.join(", ")+".":"Looks clean."}`}
+function forward(){
+ const n=S.n,no=m=>$("#msg").textContent=m;
+ if(!n&&(!S.name.trim()||!S.dept.trim()||wc(S.before)<5))return no("Add your name, department and at least 5 words.");
+ if(n&&n<9&&n%2===0){const t=S.p[n/2-1].text;if(!t)return no("Choose the one that fits you.");if(problems(t).length)return no("Fix: "+problems(t).join(", ")+".")}
+ if(n===9&&(problems(S.script).length||wc(S.script)<30))return no("Fix the notes above and keep at least 30 words.");
+ if(n===10&&!S.plan)return no("Choose your freeze plan.");
+ S.n++;keep();draw();
+}
+function back(){S.n--;keep();draw()}
+function startTimer(){clearInterval(clock);let s=0;clock=setInterval(()=>$("#tm").textContent=++s+" seconds. Tap to restart",1000)}
+function download(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([S.script+"\n\nIf I freeze, I will "+S.plan],{type:"text/plain"}));a.download="day-3-star-story.txt";a.click()}
+function record(){if(S.sent)return;S.sent=1;keep();
+ try{const c=JSON.parse(localStorage.getItem("placementCourse"))||{};c[3]=c[3]||{date:new Date().toDateString()};localStorage.setItem("placementCourse",JSON.stringify(c))}catch(e){}
+ const g=window.GH||{};fetch("https://yellow-lab-4999.andrewveda.workers.dev/functions/v1/logQuest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({student_name:g.name||S.name,department:g.dept||S.dept,quest_id:"Placement Ready Day 3",application:S.script,reflection:S.before})}).catch(()=>{})}
+draw();
+</script></body></html>
