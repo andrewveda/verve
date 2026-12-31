@@ -2,7 +2,7 @@
 // Each answer's first line carries 'why' (phrasing) and 'science' (behavioural principle) for the whole answer.
 const QuestDatabase = {
   "day_01": {
-    questID: "Quest 124",
+    questID: "Day 1",
     title: "Introduction and profile",
     subtitle: "The panel opens with Arun's introduction",
     conversation: [
