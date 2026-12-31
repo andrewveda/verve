@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Interview practice: week 1</title>
+<script src="https://andrewveda.com/auth-guard.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#eef1ec;--card:#fff;--ink:#1f2a22;--muted:#5e6b61;--forest:#2f5233;--line:#cbd5c9;--mark:#e8eecb;--note:#f7f3e6;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--paper:#141a16;--card:#1d251f;--ink:#e8eee8;--muted:#a3b1a6;--forest:#9cc59f;--line:#35443a;--mark:#37452a;--note:#2a2a20;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:640px;margin:auto;padding:16px}h1,h2{font-family:Fraunces,serif;line-height:1.2;color:var(--forest);margin:8px 0}
+button{font:600 .95rem Inter,sans-serif;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+button.main{background:var(--forest);color:var(--paper);border-color:var(--forest)}button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.day{display:block;width:100%;text-align:left;margin:8px 0}.day small{display:block;color:var(--muted);font-weight:400}
+.panel{font:600 1.3rem/1.4 Fraunces,serif;border-left:5px solid var(--forest);padding-left:14px;margin:18px 0}
+.answer{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px}
+.answer p{margin:0;padding:7px 8px;cursor:pointer;border-radius:6px}.answer p.on{outline:2px solid var(--forest)}
+mark{background:var(--mark);color:inherit}details{background:var(--note);border-radius:8px;padding:10px 12px;margin:8px 0}summary{font-weight:600;cursor:pointer}
+textarea{width:100%;font:16px Inter,sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+audio{width:100%}.muted{color:var(--muted);font-size:.9rem}
+</style></head><body><main id="app">Loading…</main>
+<script src="data.js"></script>
+<script>
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let player='Test Student',dept='Department unspecified',S=null,rec=null,progress={};
+const key=()=>'interviewWeek1:'+player;
+const save=()=>{try{localStorage.setItem(key(),JSON.stringify(progress))}catch(e){}};
+const stop=()=>{window.speechSynthesis&&speechSynthesis.cancel();if(rec&&rec.state==='recording'){rec.onstop=()=>rec.stream.getTracks().forEach(t=>t.stop());rec.stop()}rec=null};
+function say(list,candidate){
+ if(!window.speechSynthesis)return;speechSynthesis.cancel();
+ list.forEach(([text,el])=>{const u=new SpeechSynthesisUtterance(text);u.lang='en-IN';u.rate=.92;u.pitch=candidate?1:.8;
+  if(el){u.onstart=()=>el.classList.add('on');u.onend=u.onerror=()=>el.classList.remove('on')}speechSynthesis.speak(u)});
+}
+const mark=l=>l.targets.reduce((h,t)=>h.replace(new RegExp('(?<![\\w<])'+esc(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\w>])'),'<mark>$&</mark>'),esc(l.text));
+function home(){
+ stop();S=null;
+ app.innerHTML='<h1>Arun’s interview</h1><p>Seven days, one continuous interview. Answer each question yourself first, then study Arun’s answer and make it true for you.</p><p class="muted">'+esc(player)+', '+esc(dept)+'</p>';
+ Object.entries(QuestDatabase).forEach(([id,d],i,all)=>{const b=document.createElement('button');b.className='day';
+  b.disabled=i>0&&!progress[all[i-1][0]];
+  b.innerHTML=esc(d.questID+': '+d.title)+(progress[id]?' ✓':'')+'<small>'+esc(d.subtitle)+'</small>';b.onclick=()=>start(id);app.appendChild(b)});
+}
+function start(id){
+ const turns=[];QuestDatabase[id].conversation.forEach(l=>l.speaker==='candidate'?turns[turns.length-1].a.push(l):turns.push({q:l,a:[]}));
+ S={id,turns,i:0,t0:Date.now(),audio:{},text:{},seen:{},away:[],noMic:false};show();
+}
+function show(){
+ stop();const {turns,i}=S,t=turns[i],d=QuestDatabase[S.id];scrollTo(0,0);
+ app.innerHTML=`<button id="home">All days</button><h2>${esc(d.questID+': '+d.title)}</h2><div class="muted">Question ${i+1} of ${turns.length}</div>
+ <div class="panel">${esc(t.q.text)}</div>
+ <div class="row"><button id="ask">Hear the question</button><button id="mic">Record my answer</button></div><div id="play"></div>
+ <textarea id="mine" rows="4" aria-label="My own answer" placeholder="Write your own true answer (optional)">${esc(S.text[i]||'')}</textarea>
+ <div class="row"><button class="main" id="reveal">Show Arun’s answer</button></div><div id="model"></div>
+ <div class="row"><button id="prev" ${i?'':'disabled'}>Previous</button><button class="main" id="next">${i===turns.length-1?'Finish day':'Next question'}</button></div>`;
+ const $=x=>document.getElementById(x);
+ $('home').onclick=home;$('ask').onclick=()=>say([[t.q.text]]);
+ $('mine').oninput=e=>S.text[i]=e.target.value;
+ const player_=()=>{if(S.audio[i])$('play').innerHTML='<audio controls src="'+S.audio[i]+'"></audio>'};player_();
+ $('mic').onclick=async()=>{
+  if(rec&&rec.state==='recording'){rec.stop();return}
+  speechSynthesis&&speechSynthesis.cancel();
+  try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+   if(S===null||S.i!==i){stream.getTracks().forEach(x=>x.stop());return}
+   const chunks=[],r=new MediaRecorder(stream);rec=r;r.ondataavailable=e=>chunks.push(e.data);
+   r.onstop=()=>{stream.getTracks().forEach(x=>x.stop());S.audio[i]=URL.createObjectURL(new Blob(chunks,{type:r.mimeType}));$('mic').textContent='Record again';player_()};
+   r.start();$('mic').textContent='Stop recording';
+  }catch(e){S.noMic=true;$('play').textContent='The microphone is not available. Allow access in your browser, or say your answer aloud and continue.'}
+ };
+ const reveal=()=>{S.seen[i]=1;const m=$('model');
+  m.innerHTML='<div class="row"><button id="all">Hear the whole answer</button></div><div class="answer">'+t.a.map(l=>'<p tabindex="0">'+mark(l)+'</p>').join('')+'</div><details><summary>Why this wording</summary>'+esc(t.a[0].why)+'</details><details><summary>Behavioural science</summary>'+esc(t.a[0].science)+'</details>';
+  const ps=[...m.querySelectorAll('p')];ps.forEach((p,k)=>{p.onclick=()=>say([[t.a[k].text,p]],true);p.onkeydown=e=>{if(e.key==='Enter')p.click()}});
+  $('all').onclick=()=>say(t.a.map((l,k)=>[l.text,ps[k]]),true);$('reveal').disabled=true};
+ $('reveal').onclick=reveal;if(S.seen[i])reveal();
+ $('prev').onclick=()=>{S.i--;show()};
+ $('next').onclick=()=>{if(!S.seen[i])return alert('Open Arun’s answer before moving on.');if(S.i<turns.length-1){S.i++;show()}else finish()};
+}
+function finish(){
+ const n=Object.keys(S.audio).length;
+ if(n<3&&!S.noMic)return alert('Record at least three answers. You have recorded '+n+'.');
+ stop();const d=QuestDatabase[S.id],secs=Math.round((Date.now()-S.t0)/1000),mine=S.turns.map((t,i)=>S.text[i]?t.q.text+' '+S.text[i]:'').filter(Boolean),done=S;
+ if(!progress[S.id]){progress[S.id]=1;save();
+  fetch('https://yellow-lab-4999.andrewveda.workers.dev/functions/v1/logQuest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({student_name:player,department:dept,correct:S.turns.length,wrong:0,time_spent:secs,quest_id:'Interview '+d.questID,cheat_count:S.away.length,cheat_events:S.away,application:mine.join(' | ')})}).catch(()=>{})}
+ S=null;const body='<h2>'+esc(d.questID)+' complete</h2><p>'+esc(player)+', '+esc(dept)+'</p><p>Answers recorded: '+n+'<br>Time: '+Math.floor(secs/60)+' min '+secs%60+' s'+(d.questID==='Day 7'?'<br>Times you left the page: '+done.away.length:'')+'</p>'+mine.map(x=>'<p>'+esc(x)+'</p>').join('');
+ app.innerHTML=body+'<div class="row"><button class="main" id="dl">Download my report</button><button id="home">All days</button></div>';
+ document.getElementById('home').onclick=home;
+ document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html><meta charset="UTF-8"><title>Interview report</title>'+body],{type:'text/html'}));a.download=(player+'_'+d.questID).replace(/[^a-z0-9]/gi,'_')+'.html';a.click()};
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S&&S.id==='day_07')S.away.push({description:'Left the page',timestamp:new Date().toISOString(),question:S.i+1})});
+setTimeout(()=>{const g=window.GH;try{player=(g&&(g.name||g.username))||localStorage.getItem('questPlayerName')||player;dept=(g&&g.dept)||localStorage.getItem('questPlayerDept')||dept;progress=JSON.parse(localStorage.getItem(key()))||{}}catch(e){}
+ if(typeof QuestDatabase==='undefined'){app.textContent='The interview could not load. Keep data.js in the same folder as this page.';return}home()},500);
+</script></body></html>
