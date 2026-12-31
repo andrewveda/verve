@@ -12,6 +12,21 @@ window.PUZZLE_DIRECTORY = {
       },
       "puzzles": [
 {
+  "id": "quote-239",
+  "num": 239,
+  "title": "Puzzle 239",
+  "sub": "Your head deserves the crown if your…",
+  "cols": 4,
+  "rows": 5,
+  "quoteData": {
+    "quote": "Your head deserves the crown if your feet are on the ground.",
+    "author": "Unknown",
+    "contributor": "Kavinila M",
+    "dept": "CSE 2",
+    "meaning": "We should aim high and achieve great things, but never lose our humility. Even when we become successful, we should stay grounded, respect others and never let success make us arrogant."
+  }
+},
+{
   "id": "quote-238",
   "num": 238,
   "title": "Puzzle 238",
