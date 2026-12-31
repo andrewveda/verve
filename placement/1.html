@@ -41,7 +41,7 @@ const P=[["Identity", [["Good morning. I am Arun, a final-year Computer Science 
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const Q=[["Why did you choose MySQL?", "How did your login module check a password?", "What would you improve in your project?"], ["How did you collect the requirements?", "What did you do when two organisers disagreed?", "Write a simple SQL query to count registrations."], ["How does your light sensor work?", "Why did you choose Arduino?", "What went wrong during testing?"], ["How did you decide what to test?", "What did you automate, and why?", "How did you report a serious error?"]];
 const TITLE="Self-Introduction";
-let player="Test Student",dept="CSE",cur=0,gems=0,secs=0,t0=0,muted=false,paused=false,done=false,cheats=[],mine=[],pick=[];
+let player="Test Student",dept="CSE",cur=0,gems=0,secs=0,t0=0,muted=true,paused=false,done=false,cheats=[],mine=[],pick=[];
 const yay=new Audio('https://andrewveda.github.io/SRM-VEC-English-PWA/sounds/crowd.mp3');yay.volume=.35;
 const snd=()=>{if(muted)return;try{yay.currentTime=0;yay.play().catch(()=>{})}catch(e){}};
 const boom=n=>{try{confetti({particleCount:n,spread:80,origin:{y:.6},colors:['#2f5233','#6f8f5a','#c9a227','#b5651d']})}catch(e){}};
