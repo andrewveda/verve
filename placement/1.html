@@ -6,50 +6,90 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Space+Mono:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-:root{--paper:#f3ead4;--card:#fffbf2;--line:#e3d5b0;--ink:#2d2620;--muted:#8c7c62;--forest:#2f5233;--moss:#6f8f5a;--clay:#b5651d;--rust:#a4392c;--cheat:#dc2626}
-body{font-family:Inter,sans-serif;background:var(--paper);color:var(--ink);min-height:100dvh;background-image:radial-gradient(ellipse 70% 50% at 12% 8%,rgba(111,143,90,.14),transparent 60%),radial-gradient(ellipse 60% 45% at 92% 88%,rgba(181,101,29,.1),transparent 60%)}
+:root{--paper:#f3ead4;--card:#fffbf2;--line:#e3d5b0;--ink:#2d2620;--muted:#8c7c62;--forest:#2f5233;--moss:#6f8f5a;--rust:#a4392c;--cheat:#dc2626}
+body{font-family:Inter,sans-serif;background:var(--paper);color:var(--ink);min-height:100dvh}
 .screen{display:none}.screen.active{display:block}
 .col{max-width:520px;margin:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-.card,.mount{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 14px;box-shadow:0 10px 26px rgba(45,38,32,.12);display:flex;flex-direction:column;gap:12px}
-h1,h2{font-family:Fraunces,serif;color:var(--forest);line-height:1.1}h1{font-size:1.2rem}h2{font-size:1.95rem;text-align:center}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 14px;box-shadow:0 10px 26px rgba(45,38,32,.12);display:flex;flex-direction:column;gap:12px}
+h1,h2{font-family:Fraunces,serif;color:var(--forest);line-height:1.15}h1{font-size:1.3rem}h2{font-size:1.95rem;text-align:center}
 .mono{font:700 .65rem 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center}
 .btn{width:100%;padding:15px;border:1.5px solid var(--line);border-radius:14px;font:700 1rem Inter,sans-serif;text-transform:uppercase;background:var(--card);color:var(--ink);cursor:pointer}
 .btn-primary{border:0;background:linear-gradient(135deg,var(--forest),var(--moss));color:#fff}.btn:disabled{opacity:.6}
 .strip{display:flex;justify-content:space-between;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:9px 14px;font:700 .75rem 'Space Mono',monospace;color:var(--muted)}
 .learn{background:#f1f7ee;border:1.5px solid #cfe2c4;border-radius:14px;padding:12px 14px;font-size:.8rem}.learn p{margin:5px 0}
 .notice{background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:12px;font-size:.75rem;color:var(--cheat)}
-.item{font:1rem/1.55 Fraunces,serif;text-align:center;padding-bottom:10px;border-bottom:1px dashed var(--line);cursor:pointer}
-.item b{display:inline-block;min-width:80px;border-bottom:2.5px dashed #c9b98d;color:var(--forest)}.error{animation:shake .35s}
+.line{display:block;background:var(--b);border-left:6px solid var(--c);padding:10px;border-radius:8px;font-size:.95rem;line-height:1.6}
+.line b{border-bottom:2.5px dashed var(--c)}
+.pick{width:100%;text-align:left;background:var(--b);border:2px solid var(--c);border-radius:14px;padding:12px;font:.9rem/1.55 Inter,sans-serif;color:var(--ink);cursor:pointer}
+.c0{--c:#1d4ed8;--b:#eaf0ff}.c1{--c:#a21caf;--b:#fbeafd}.c2{--c:#b45309;--b:#fff2dc}.c3{--c:#047857;--b:#e3f6ee}
 .tray{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
-.tile{text-align:left;line-height:1.45;padding:9px 16px;border-radius:12px;background:#fffdf7;border:1.5px solid #bfe0c8;font:600 .95rem Fraunces,serif;color:var(--forest);cursor:pointer}.tile.selected{background:var(--forest);color:#fff}
-#msg{min-height:64px;text-align:center;font-weight:600;font-size:.85rem;color:var(--forest)}#msg.bad{color:var(--rust)}
+.tile{padding:9px 16px;border-radius:12px;background:#fffdf7;border:1.5px solid #bfe0c8;font:600 .95rem Fraunces,serif;color:var(--forest);cursor:pointer}.tile.selected{background:var(--forest);color:#fff}
+#msg{min-height:44px;text-align:center;font-weight:600;color:var(--forest)}#msg.bad{color:var(--rust)}
 textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px;font:16px Inter,sans-serif;background:#fffdf7;user-select:text;-webkit-user-select:text}
-label{font-size:.75rem;font-weight:700;color:var(--clay)}
+label{font-weight:700;color:var(--forest)}
+.error{animation:shake .35s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .toast{position:fixed;top:12px;left:50%;transform:translate(-50%,-160px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-size:.85rem;z-index:40;transition:.3s;max-width:90vw}.toast.show{transform:translate(-50%,0)}
 .overlay{display:none;position:fixed;inset:0;background:rgba(220,38,38,.95);z-index:50;color:#fff;padding:24px;text-align:center;flex-direction:column;justify-content:center;align-items:center;gap:16px}.overlay.show{display:flex}
-@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.c0{--c:#1d4ed8;--b:#eaf0ff}.c1{--c:#a21caf;--b:#fbeafd}.c2{--c:#b45309;--b:#fff2dc}.c3{--c:#047857;--b:#e3f6ee}
-.tile[class*=" c"]{background:var(--b);border:2px solid var(--c);border-left-width:9px;color:var(--ink)}.tile.selected[class*=" c"]{background:var(--c);color:#fff}
-.key{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.key span,.line{background:var(--b);border-left:6px solid var(--c);padding:3px 8px;border-radius:6px;font-size:.8rem}.line{display:block;margin:6px 0;font-size:1rem}
 </style></head><body>
 <div class="overlay" id="over"><h3>⚠ Security Alert</h3><p id="overMsg"></p><button class="btn" id="resume">I Understand — Resume Test</button></div><div class="toast" id="toast"></div>
-<div class="screen active" id="gate"><div class="col"><div class="card"><h2 id="hero"></h2><div class="mono">🎯 SRM Valliammai Engineering College</div><div class="learn" id="list"></div><div id="who" style="text-align:center">Loading user...</div><div class="notice"><b>🔒 Secure Test Environment</b><br>Switching tabs, minimising the window, pasting or copying will be recorded in your final assessment.</div><button class="btn btn-primary" id="start" disabled>📣 Start Learning</button></div></div></div>
-<div class="screen" id="quiz"><div class="col"><div style="display:flex;justify-content:space-between;align-items:center"><div><h1>Self-Introduction</h1><div class="mono" id="round"></div></div><button class="btn" id="mute" style="width:auto;padding:8px">🔊</button></div><div class="strip"><span>📍 <b id="prog"></b></span><span>🛡 <b id="cheats">0</b></span><span>💎 <b id="gems">0</b></span></div><div class="key"><span class="c0">Arun</span><span class="c1">Divya</span><span class="c2">Karthik</span><span class="c3">Minerva</span></div><div class="mono">Choose any colour. If you mix colours, edit the sentences so they tell one story.</div><div class="mount" id="drop"></div><div id="msg"></div><label for="mine">Now make it true for you</label><textarea id="mine" rows="6" maxlength="600"></textarea><button class="btn btn-primary" id="next">Next</button><button class="btn" id="back">Back</button></div></div>
+
+<div class="screen active" id="gate"><div class="col"><div class="card"><h2>Self-Introduction</h2><div class="mono">🎯 SRM Valliammai Engineering College</div>
+<div class="learn"><b>Write in your observation notebook</b><br><b>Your introduction has six parts</b><p><b>Identity:</b> greeting, name, course and college.</p><p><b>Interest:</b> what you enjoy, and why.</p><p><b>Experience:</b> Situation, Task, Action, Result (STAR).</p><p><b>Self-learning:</b> courses or practice, with true numbers and your reason.</p><p><b>Activities:</b> sport, arts, NSS or clubs, and the quality each one proves.</p><p><b>Aspiration:</b> the role you want and what you bring.</p><p><b>Aim:</b> under 90 seconds. <b>Every number and activity must be true</b>, because the panel may ask you about it.</p></div>
+<div id="who" style="text-align:center">Loading user...</div><div class="notice"><b>🔒 Secure Test Environment</b><br>Switching tabs, minimising the window, pasting or copying will be recorded in your final assessment.</div><button class="btn btn-primary" id="start" disabled>📣 Start Learning</button></div></div></div>
+
+<div class="screen" id="match"><div class="col"><div style="display:flex;justify-content:space-between;align-items:center"><h1 id="mtitle"></h1><button class="btn" id="mute" style="width:auto;padding:8px">🔇</button></div><div class="strip"><span id="mprog"></span><span id="mtry"></span><span>🛡 <b id="cheats">0</b></span><span>💎 <b id="gems">0</b></span></div><div class="mono">Grammar check: tap a word, then tap its sentence</div><div class="card" id="drop"></div><div class="tray" id="tray"></div><div id="msg" role="status"></div></div></div>
+
+<div class="screen" id="choose"><div class="col"><h1>Choose one introduction as your template</h1><div class="col" id="cards" style="padding:0"></div></div></div>
+
+<div class="screen" id="write"><div class="col"><h1>Now make it true for you</h1><div class="card" id="boxes"></div><button class="btn btn-primary" id="finish">See my introduction</button><button class="btn" id="again">Choose another template</button></div></div>
+
 <div class="screen" id="end"><div class="col"><div class="card"><h2>Your Introduction 📣</h2><div id="result"></div><button class="btn" id="tm">⏱ Practise aloud: start timer</button><button class="btn btn-primary" id="dl">💾 Download My Report (HTML)</button><button class="btn" onclick="location.reload()">↻ Play Again</button></div></div></div>
 <script>
-const P=[["Identity", [["Good morning. I am Arun, a final-year Computer Science and Engineering student at SRM Valliammai Engineering College.", "Calm, complete and courteous."], ["Good morning. I am Divya, currently pursuing my B.E. in Artificial Intelligence and Data Science at SRM Valliammai Engineering College.", "Calm, complete and courteous."], ["Good morning. I am Karthik, a final-year Electronics and Communication Engineering student at SRM Valliammai Engineering College.", "Calm, complete and courteous."], ["Good morning. I am Minerva, a final-year Cyber Security student at SRM Valliammai Engineering College.", "Calm, complete and courteous."]]], ["Interest", [["What excites me most is backend development, where a well-designed database can make everyday work simpler.", "Shows interest and why it matters."], ["What draws me most is business analysis: understanding what people need and turning it into a clear plan.", "Connects people and technology."], ["My real interest lies in embedded systems, where a small circuit can solve a practical problem.", "Curiosity with a purpose."], ["I am especially drawn to software testing, because people trust software only when it works reliably.", "Shows you care about the user."]]], ["Experience (STAR)", [["That interest led me to a problem in our hostel, where students could not track their complaints. For my academic project, I set out to organise the process. I developed the login module in Java, designed a MySQL database and used Git to manage our code. As a result, students could follow each complaint in one place.", "A clear problem and your own action.", ["That interest led me to a problem in our hostel, where students could not track their complaints.", "For my academic project, I set out to organise the process.", "I developed the login module in Java, designed a MySQL database and used Git to manage our code.", "As a result, students could follow each complaint in one place."]], ["I put this into practice in our academic project, where our department needed a simpler way to register students for events. My responsibility was to gather the requirements. I interviewed the organisers, drew the screens in Figma and prepared sample reports using SQL and Excel. The team built from one agreed plan, and I learnt to confirm every requirement.", "Leadership shown through action.", ["I put this into practice in our academic project, where our department needed a simpler way to register students for events.", "My responsibility was to gather the requirements.", "I interviewed the organisers, drew the screens in Figma and prepared sample reports using SQL and Excel.", "The team built from one agreed plan, and I learnt to confirm every requirement."]], ["I explored this in our mini project, which aimed to reduce the power wasted by street lights. My responsibility was the control circuit. I programmed an Arduino board in Embedded C, connected a light sensor and tested each stage. The model switched the lamp correctly during our review.", "Honest, practical and specific.", ["I explored this in our mini project, which aimed to reduce the power wasted by street lights.", "My responsibility was the control circuit.", "I programmed an Arduino board in Embedded C, connected a light sensor and tested each stage.", "The model switched the lamp correctly during our review."]], ["I applied this to a library application that my classmates had built. My task was to test it before the review. I wrote test cases, automated the login tests using Selenium with Python and checked records with SQL. My team corrected the reported errors in time.", "Care, method and teamwork.", ["I applied this to a library application that my classmates had built.", "My task was to test it before the review.", "I wrote test cases, automated the login tests using Selenium with Python and checked records with SQL.", "My team corrected the reported errors in time."]]]], ["Self-learning", [["Wanting to go deeper, I completed NPTEL courses in Database Management Systems and Programming in Java, which helped me design that system with more confidence.", "Name the courses and say how you used them."], ["To strengthen this skill, I completed NPTEL courses in Database Management Systems and Software Project Management, which taught me to plan around users and deadlines.", "Name the courses and say how you used them."], ["Wanting to understand the hardware better, I completed NPTEL courses in Embedded System Design and Microcontrollers, and then practised on my own Arduino kit.", "Name the courses and say how you used them."], ["To test more systematically, I completed NPTEL courses in Software Testing and Python Programming, and applied those methods to my test cases.", "Name the courses and say how you used them."]]], ["Activities", [["Outside academics, I have played chess for our college for three years. Regular practice has taught me patience and perseverance.", "Proves grit: long commitment."], ["Beyond academics, I have volunteered with the NSS for two years, completing over one hundred hours of service. It has taught me commitment and teamwork.", "Proves dedication and teamwork."], ["Outside the classroom, I have trained in athletics for three years. Completing each season, even after setbacks, has taught me discipline and resilience.", "Proves resilience and completion."], ["Alongside my studies, I have learnt Bharatanatyam for eight years. Balancing both has taught me dedication and time management.", "Proves commitment and planning."]]], ["Aspiration", [["I would now like to bring my Java and database skills, along with this persistence, to your team as a software developer. Thank you.", "Links the whole story to their team."], ["I am now eager to bring these skills to your organisation as a business analyst and help solve client problems. Thank you.", "Offers value, not just a wish."], ["I now look forward to applying my embedded programming skills and this discipline as a graduate engineer trainee in your organisation. Thank you.", "Confident and grounded."], ["I would now value the opportunity to bring this care for quality to your organisation as a test engineer. Thank you.", "Ends on what they gain."]]]];
+const NAMES=['Arun','Divya','Karthik','Minerva'];
+/* Each part: title, then [sentence, phrase to blank] for the four students */
+const P=[
+["Identity",[
+["Good morning. I am Arun, a final-year Computer Science and Engineering student at SRM Valliammai Engineering College.",", |a"],
+["Good morning. I am Divya, currently pursuing my B.E. in Artificial Intelligence and Data Science at SRM Valliammai Engineering College.","pursuing"],
+["Good morning. I am Karthik, a final-year Electronics and Communication Engineering student at SRM Valliammai Engineering College.","student |at"],
+["Good morning. I am Minerva, a final-year Cyber Security student at SRM Valliammai Engineering College.","am"]]],
+["Interest",[
+["What excites me most is backend development, where a well-designed database can make everyday work simpler.","excites"],
+["What draws me most is business analysis: understanding what people need and turning it into a clear plan.","need"],
+["My real interest lies in embedded systems, where a small circuit can solve a practical problem.","lies"],
+["I am especially drawn to software testing, because people trust software only when it works reliably.","works"]]],
+["Experience (STAR)",[
+["That interest led me to a problem in our hostel, where students could not track their complaints. For my academic project, I set out to organise the process. I developed the login module in Java, designed a MySQL database and used Git to manage our code. As a result, students could follow each complaint in one place.","could not"],
+["I put this into practice in our academic project, where our department needed a simpler way to register students for events. My responsibility was to gather the requirements. I interviewed the organisers, drew the screens in Figma and prepared sample reports using SQL and Excel. The team built from one agreed plan, and I learnt to confirm every requirement.","needed"],
+["I explored this in our mini project, which aimed to reduce the power wasted by street lights. My responsibility was the control circuit. I programmed an Arduino board in Embedded C, connected a light sensor and tested each stage. The model switched the lamp correctly during our review.","wasted"],
+["I applied this to a library application that my classmates had built. My task was to test it before the review. I wrote test cases, automated the login tests using Selenium with Python and checked records with SQL. My team corrected the reported errors in time.","had built"]]],
+["Self-learning",[
+["Wanting to go deeper, I completed NPTEL courses in Database Management Systems and Programming in Java, which helped me design that system with more confidence.","helped"],
+["To strengthen this skill, I completed NPTEL courses in Database Management Systems and Software Project Management, which taught me to plan around users and deadlines.","To strengthen"],
+["Wanting to understand the hardware better, I completed NPTEL courses in Embedded System Design and Microcontrollers, and then practised on my own Arduino kit.","Wanting"],
+["To test more systematically, I completed NPTEL courses in Software Testing and Python Programming, and applied those methods to my test cases.","applied"]]],
+["Activities",[
+["Outside academics, I have played chess for our college for three years. Regular practice has taught me patience and perseverance.","have played"],
+["Beyond academics, I have volunteered with the NSS for two years, completing over one hundred hours of service. It has taught me commitment and teamwork.","completing"],
+["Outside the classroom, I have trained in athletics for three years. Completing each season, even after setbacks, has taught me discipline and resilience.","has taught"],
+["Alongside my studies, I have learnt Bharatanatyam for eight years. Balancing both has taught me dedication and time management.","for"]]],
+["Aspiration",[
+["I would now like to bring my Java and database skills, along with this persistence, to your team as a software developer. Thank you.","would now like"],
+["I am now eager to bring these skills to your organisation as a business analyst and help solve client problems. Thank you.","to bring"],
+["I now look forward to applying my embedded programming skills and this discipline as a graduate engineer trainee in your organisation. Thank you.","applying"],
+["I would now value the opportunity to bring this care for quality to your organisation as a test engineer. Thank you.","as"]]]];
+const Q=[["Why did you choose MySQL?","How did your login module check a password?","What would you improve in your project?"],["How did you collect the requirements?","What did you do when two organisers disagreed?","Write a simple SQL query to count registrations."],["How does your light sensor work?","Why did you choose Arduino?","What went wrong during testing?"],["How did you decide what to test?","What did you automate, and why?","How did you report a serious error?"]];
+
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const Q=[["Why did you choose MySQL?", "How did your login module check a password?", "What would you improve in your project?"], ["How did you collect the requirements?", "What did you do when two organisers disagreed?", "Write a simple SQL query to count registrations."], ["How does your light sensor work?", "Why did you choose Arduino?", "What went wrong during testing?"], ["How did you decide what to test?", "What did you automate, and why?", "How did you report a serious error?"]];
-const TITLE="Self-Introduction";
-let player="Test Student",dept="CSE",cur=0,gems=0,secs=0,t0=0,muted=true,paused=false,done=false,cheats=[],mine=[],pick=[];
+let player="Test Student",dept="CSE",cur=0,tries=1,slip=false,sel=null,lock=false,wrong=0,gems=0,secs=0,t0=0,k=0,muted=true,paused=false,done=false,cheats=[],mine=[];
 const yay=new Audio('https://andrewveda.github.io/SRM-VEC-English-PWA/sounds/crowd.mp3');yay.volume=.35;
-const snd=()=>{if(muted)return;try{yay.currentTime=0;yay.play().catch(()=>{})}catch(e){}};
-const boom=n=>{try{confetti({particleCount:n,spread:80,origin:{y:.6},colors:['#2f5233','#6f8f5a','#c9a227','#b5651d']})}catch(e){}};
+const snd=()=>{if(!muted){yay.currentTime=0;yay.play().catch(()=>{})}};
+const boom=n=>{try{confetti({particleCount:n,spread:80,origin:{y:.6}})}catch(e){}};
 const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));scrollTo(0,0)};
 let th;function toast(m){$('toast').textContent=m;$('toast').classList.add('show');clearTimeout(th);th=setTimeout(()=>$('toast').classList.remove('show'),2600)}
-$('hero').textContent=TITLE;
-$('list').innerHTML="<b>Write in your observation notebook </b> <br> <b>Your introduction has six parts</b><p><b>Identity:</b> greeting, name, course and college.</p><p><b>Interest:</b> what you enjoy, and why.</p><p><b>Experience:</b> Situation, Task, Action, Result (STAR).</p><p><b>Self-learning:</b> courses or practice, with true numbers and your reason.</p><p><b>Activities:</b> sport, arts, NSS or clubs, and the quality each one proves.</p><p><b>Aspiration:</b> the role you want and what you bring.</p><p><b>Aim:</b> under 90 seconds. <b>Every number and activity must be true</b>, because the panel may ask you about it.</p>";
 setTimeout(()=>{const g=window.GH;try{player=g?(g.name||g.username||"Student"):localStorage.getItem("questPlayerName")||player;dept=g?(g.dept||"Department Unspecified"):localStorage.getItem("questPlayerDept")||dept}catch(e){}$('who').innerHTML='<b>'+esc(player)+'</b><br>Department: '+esc(dept);$('start').disabled=false},500);
+
+/* Security */
 const live=()=>t0&&!done;
 function rec(d){if(!live())return;cheats.push({description:d,timestamp:new Date().toISOString(),question:cur+1});$('cheats').textContent=cheats.length}
 function alarm(m){paused=true;$('overMsg').textContent=m;$('over').classList.add('show')}
@@ -57,33 +97,65 @@ $('resume').onclick=()=>{paused=false;$('over').classList.remove('show')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&live()){rec('Tab switched / window minimized');alarm('You switched tabs or minimized the window. This has been recorded.')}});
 const mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 addEventListener('blur',()=>{if(!paused&&!mob)rec('Window lost focus')});
-['contextmenu','copy','paste','cut'].forEach(k=>document.addEventListener(k,e=>{if(live()){e.preventDefault();rec(k+' attempted');toast('This action is disabled')}}));
+['contextmenu','copy','paste','cut'].forEach(n=>document.addEventListener(n,e=>{if(live()){e.preventDefault();rec(n+' attempted');toast('This action is disabled')}}));
 document.addEventListener('keydown',e=>{if(live()&&(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&/^[ijc]$/i.test(e.key))||(e.ctrlKey&&/^[uspacvx]$/i.test(e.key)))){e.preventDefault();rec('Blocked shortcut: '+e.key);toast('Shortcut blocked')}});
 document.addEventListener('keyup',e=>{if(e.key==='PrintScreen')rec('Screenshot attempted')});
 if(!mob)setInterval(()=>{if(!live()||paused)return;const s=performance.now();debugger;if(performance.now()-s>100){rec('Console/Debugger accessed');alarm('Console access detected. This incident has been logged.')}},3000);
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
-$('start').onclick=()=>{t0=Date.now();show('quiz');load()};
+
+/* Step 1: fill the blanks. A page with any mistake repeats at once. */
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const ans=s=>s.includes('|')?s.split('|'):['',s];
+const say=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'bad':''};
 function load(){
- const p=P[cur];$('prog').textContent=(cur+1)+' of 6';$('round').textContent=p[0];$('mine').value=mine[cur]||'';
- $('drop').innerHTML='';$('msg').textContent='';scrollTo(0,0);
- p[1].forEach((s,k)=>{const b=document.createElement('button');b.className='tile c'+k+(pick[cur]===k?' selected':'');if(s[2])b.innerHTML=s[2].map((t,i)=>'<p><b>'+['Situation','Task','Action','Result'][i]+':</b> '+esc(t)+'</p>').join('');else b.textContent=s[0];b.onclick=()=>{pick[cur]=k;mine[cur]=s[0];load();snd()};$('drop').appendChild(b)});
- if(pick[cur]!==undefined)$('msg').textContent='💡 '+p[1][pick[cur]][1]+(cur&&pick[cur]!==pick[0]?' ⚠ This is from a different story to your opening. Edit it so your course, project, tools and role agree.':'');
- $('next').textContent=cur===5?'See my introduction ✓':'Next';$('back').style.display=cur?'':'none';
+  slip=false;sel=null;lock=false;say('');scrollTo(0,0);
+  $('mtitle').textContent=P[cur][0];$('mprog').textContent='📍 '+(cur+1)+' of 6';$('mtry').textContent='Try '+tries;
+  $('drop').innerHTML='';$('tray').innerHTML='';
+  mix([0,1,2,3]).forEach(n=>{const [text,k2]=P[cur][1][n],[pre,key]=ans(k2),r=document.createElement('div');r.className='line c'+n;r.innerHTML=esc(text).replace(pre+key,pre+'<b>______</b>');r.onclick=()=>place(r,key);$('drop').appendChild(r)});
+  mix(P[cur][1]).forEach(([,k2])=>{const key=ans(k2)[1];const t=document.createElement('button');t.className='tile';t.textContent=key;t.onclick=()=>{if(lock)return;document.querySelectorAll('.tile').forEach(x=>x.classList.remove('selected'));t.classList.add('selected');sel=t};$('tray').appendChild(t)});
 }
-$('mine').oninput=()=>mine[cur]=$('mine').value;
-$('back').onclick=()=>{cur--;load()};
-$('next').onclick=()=>{
- const t=(mine[cur]||'').trim();
- if(pick[cur]===undefined)return toast('Tap a sentence first');
- if(t.split(/\s+/).length<3)return toast('Write a complete sentence');
- if([0,2,3,4].includes(cur)&&P[cur][1].some(s=>s[0]===t))return toast('Change the details so it is true for you');
- if(cur===0&&!/SRM Valliammai/i.test(t))return toast('Keep your college name in this sentence');
- gems=Math.max(gems,cur+1);$('gems').textContent=gems;
- if(++cur<6)return load();
- done=true;secs=Math.floor((Date.now()-t0)/1000);snd();boom(180);show('end');$('result').innerHTML=summary()+(new Set(pick).size>1?'<div class="notice"><b>You mixed stories.</b> Read it through. Does each sentence follow from the one before? Use Back to edit.</div><button class="btn" onclick="done=false;cur=5;show(\'quiz\');load()">Back to edit</button>':'')+'<div class="learn"><b>The panel may ask you next. Answer each aloud.</b>'+Q[pick[2]].map(q=>'<p>• '+q+'</p>').join('')+'</div><div class="learn"><b>Story check before you download</b>'+['My interest, project and target role match.','I can explain every tool I named.','I hold a certificate or proof for every claim.'].map(c=>'<p><label><input type="checkbox" class="chk"> '+c+'</label></p>').join('')+'</div>';
- fetch("https://yellow-lab-4999.andrewveda.workers.dev/functions/v1/logQuest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({student_name:player,department:dept,correct:6,wrong:0,time_spent:secs,quest_id:"Quest 123",cheat_count:cheats.length,cheat_events:cheats,application:mine.join(' ')})}).catch(()=>{});
+function place(r,key){
+  if(lock||paused||r.dataset.done)return;
+  if(!sel)return say('Tap a word first.',true);
+  if(sel.textContent!==key){
+    slip=true;wrong++;r.classList.add('error');setTimeout(()=>r.classList.remove('error'),350);
+    sel.classList.remove('selected');sel=null;return say('Not this one. Finish the page, then try it again.',true);
+  }
+  r.querySelector('b').textContent=key;r.dataset.done=1;sel.remove();sel=null;say('Correct!');
+  if($('tray').children.length)return;
+  lock=true;
+  if(slip){tries++;say('Get all four right first time. Same page again!',true);return setTimeout(load,1400)}
+  $('gems').textContent=++gems;snd();boom(90);say('All four right!');
+  setTimeout(()=>{tries=1;if(++cur<6)return load();choose()},1400);
+}
+$('start').onclick=()=>{t0=Date.now();show('match');load()};
+
+/* Step 2: choose a template */
+function choose(){
+  cur=5;show('choose');$('cards').innerHTML='';
+  NAMES.forEach((name,n)=>{const c=document.createElement('button');c.className='pick c'+n;c.innerHTML='<b>'+name+'</b><br>'+P.map(p=>esc(p[1][n][0])).join(' ');c.onclick=()=>{k=n;write()};$('cards').appendChild(c)});
+}
+/* Step 3: write */
+function write(){
+  show('write');
+  $('boxes').innerHTML=P.map((p,i)=>'<label for="w'+i+'">'+p[0]+'</label><span class="line c'+k+'">'+esc(p[1][k][0])+'</span><textarea id="w'+i+'" rows="'+(i===2?6:3)+'" maxlength="600"></textarea>').join('');
+  P.forEach((p,i)=>{$('w'+i).value=mine[i]||'';$('w'+i).oninput=()=>mine[i]=$('w'+i).value});
+}
+$('again').onclick=choose;
+
+/* Results */
+const summary=()=>'<p><b>'+mine.join(' ').trim().split(/\s+/).length+' words</b> (aim for 130 to 170)</p><p><b>'+esc(player)+'</b> · '+esc(dept)+'</p><div>'+mine.map(t=>'<span class="line c'+k+'">'+esc(t)+'</span>').join('')+'</div><p>Gems '+gems+' · Wrong '+wrong+' · Time '+Math.floor(secs/60)+'m '+secs%60+'s</p><div class="notice"><b>Security Report</b><br>'+(cheats.length?cheats.map(c=>'⚠ '+esc(c.description)+' (part '+c.question+')').join('<br>'):'✓ No suspicious activity detected')+'</div>';
+$('finish').onclick=()=>{
+  for(let i=0;i<6;i++){
+    const t=(mine[i]||'').trim(),at=P[i][0]+': ';
+    if(t.split(/\s+/).length<3)return toast(at+'write a complete sentence');
+    if([0,2,3,4].includes(i)&&P[i][1].some(s=>s[0]===t))return toast(at+'change the details so it is true for you');
+    if(i===0&&!/SRM Valliammai/i.test(t))return toast(at+'keep your college name');
+  }
+  done=true;secs=Math.floor((Date.now()-t0)/1000);snd();boom(180);show('end');
+  $('result').innerHTML=summary()+'<div class="learn"><b>The panel may ask you next. Answer each aloud.</b>'+Q[k].map(q=>'<p>• '+q+'</p>').join('')+'</div><div class="learn"><b>Story check before you download</b>'+['My interest, project and target role match.','I can explain every tool I named.','I hold a certificate or proof for every claim.'].map(c=>'<p><label><input type="checkbox" class="chk"> '+c+'</label></p>').join('')+'</div>';
+  fetch("https://yellow-lab-4999.andrewveda.workers.dev/functions/v1/logQuest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({student_name:player,department:dept,correct:6,wrong,time_spent:secs,quest_id:"Quest 123",cheat_count:cheats.length,cheat_events:cheats,application:mine.join(' ')})}).catch(()=>{});
 };
-const summary=()=>'<p><b>'+mine.join(' ').trim().split(/\s+/).length+' words</b> (aim for 130 to 170)</p><p><b>'+esc(player)+'</b> · '+esc(dept)+'</p><div>'+mine.map((t,i)=>'<span class="line c'+pick[i]+'">'+esc(t)+'</span>').join('')+'</div><p>Gems '+gems+' · Time '+Math.floor(secs/60)+'m '+secs%60+'s</p><div class="notice"><b>Security Report</b><br>'+(cheats.length?cheats.map(c=>'⚠ '+esc(c.description)+' (page '+c.question+')').join('<br>'):'✓ No suspicious activity detected')+'</div>';
 let tick;$('tm').onclick=()=>{clearInterval(tick);let n=0;tick=setInterval(()=>$('tm').textContent=++n+' s (aim for 70 to 90). Tap to restart',1000)};
-$('dl').onclick=()=>{if([...document.querySelectorAll('.chk')].some(c=>!c.checked))return toast('Tick all three story checks first');const h='<!DOCTYPE html><meta charset="UTF-8"><title>'+esc(player)+' - '+TITLE+'</title><style>'+document.querySelector('style').textContent+'</style><div class="col"><div class="card"><div class="mono">SRM Valliammai Engineering College · Department of English</div><h2>'+TITLE+'</h2>'+summary()+'</div></div>';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));a.download=player.replace(/[^a-z0-9]/gi,'_')+'_Self_Introduction.html';document.body.appendChild(a);a.click();a.remove()};
+$('dl').onclick=()=>{if([...document.querySelectorAll('.chk')].some(c=>!c.checked))return toast('Tick all three story checks first');const h='<!DOCTYPE html><meta charset="UTF-8"><title>'+esc(player)+' - Self-Introduction</title><style>'+document.querySelector('style').textContent+'</style><div class="col"><div class="card"><div class="mono">SRM Valliammai Engineering College · Department of English</div><h2>Self-Introduction</h2>'+summary()+'</div></div>';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));a.download=player.replace(/[^a-z0-9]/gi,'_')+'_Self_Introduction.html';document.body.appendChild(a);a.click();a.remove()};
 </script></body></html>
