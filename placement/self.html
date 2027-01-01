@@ -143,7 +143,7 @@ function show(){
  const me=run,l=S.list[S.i],note=l.who==='note',side=note?'narrator':l.who==='candidate'?'right':'left';
  $('count').textContent=(S.i+1)+' / '+S.list.length;$('bar').style.width=S.i/S.list.length*100+'%';
  const row=document.createElement('div');row.className='row '+side;
- row.innerHTML=note?'<div><div class="name">'+esc(l.label)+'</div><div class="bubble"></div></div>':'<div class="avatar">'+(side==='left'?'👔':'🎓')+'</div><div class="col"><div class="name">'+(side==='left'?'Interview panel':esc(S.speaker))+'</div><div class="bubble"></div></div>';
+ row.innerHTML=note?'<div><div class="name">'+esc(l.label)+'</div><div class="bubble"></div></div>':'<div class="avatar">'+(side==='left'?'👽':'🎓')+'</div><div class="col"><div class="name">'+(side==='left'?'Interview panel':esc(S.speaker))+'</div><div class="bubble"></div></div>';
  $('chat').appendChild(row);
  const bub=row.querySelector('.bubble');
  const fresh=(l.targets||[]).filter(w=>w!==l.last);
