@@ -82,7 +82,65 @@ Outside academics, I volunteer regularly with NSS on rural outreach initiatives.
 My key strengths are field adaptability, clear communication with stakeholders, and consistent follow-through.|adaptability stakeholders follow-through
 
 My career goal is to design and implement water-efficient agricultural systems that directly help farmers.|implement water-efficient agricultural
-I am very interested in the Graduate Field Engineer Trainee role at Netafim because of your global leadership in precision drip irrigation, and I hope to contribute grounded field research and dedicated on-site support to your projects.|leadership precision dedicated`]
+I am very interested in the Graduate Field Engineer Trainee role at Netafim because of your global leadership in precision drip irrigation, and I hope to contribute grounded field research and dedicated on-site support to your projects.|leadership precision dedicated`],
+
+ ,
+
+["Information Technology","Accenture — Associate Software Engineer",`
+Good morning. I'm Hermione, a final-year B.Tech. Information Technology student at SRM Valliammai Engineering College.|final-year Information Technology
+
+My primary area of interest is full-stack web development and cloud computing.|full-stack web cloud
+My technical skills include JavaScript, React, Node.js, SQL, and basic AWS.|JavaScript React AWS
+For my main project, I built a library booking portal where I added server-side checks to stop two students from reserving the same book copy.|portal server-side reserving
+I have also completed an NPTEL certification in Cloud Computing.|completed certification Cloud
+
+Outside academics, I maintain the website for our department club and help juniors debug their first web projects.|maintain website debug
+My key strengths are quick learning, careful testing, and clear documentation.|learning testing documentation
+
+My goal is to grow into a solution architect who designs secure, user-friendly applications.|architect secure user-friendly
+I am keen on the Associate Software Engineer role at Accenture because of your work across many industries and technologies, and I hope to contribute dependable code while learning from client projects.|industries dependable client`],
+
+["Medical Electronics","GE HealthCare — Graduate Engineer Trainee",`
+Good afternoon. I'm Molly, a final-year B.E. Medical Electronics Engineering student at SRM Valliammai Engineering College.|final-year Medical Electronics
+
+My core area of interest is biomedical instrumentation and patient monitoring devices.|biomedical instrumentation monitoring
+I am skilled in biosignal acquisition, analog circuit design, Arduino, and MATLAB.|biosignal analog MATLAB
+For my main project, I built a heart rate and temperature monitoring prototype and added filtering to reduce motion noise in the readings.|prototype filtering noise
+I have also completed a hospital internship, where I observed biomedical engineers calibrating and maintaining equipment.|internship calibrating equipment
+
+On campus, I helped organize a health screening camp with our department volunteers.|organize screening volunteers
+My key strengths are precision, patience, and clear communication with non-technical users.|precision patience communication
+
+My career goal is to build safe, affordable medical devices that clinicians can trust.|safe affordable clinicians
+I am very interested in the Graduate Engineer Trainee role at GE HealthCare because of your leadership in medical imaging and monitoring technology, and I hope to contribute careful testing and quality documentation to your team.|imaging quality documentation`],
+
+["Electrical and Electronics Engineering","Schneider Electric — Graduate Engineer Trainee",`
+Hello, I'm Luna, a final-year B.E. Electrical and Electronics Engineering student at SRM Valliammai Engineering College.|Electrical Electronics Engineering
+
+My main area of interest is renewable energy and energy management systems.|renewable energy management
+I work comfortably with MATLAB Simulink, AutoCAD Electrical, power electronics basics, and load calculations.|Simulink AutoCAD load
+For my final-year project, I built a small solar charge controller that protects the battery from overcharging and deep discharge.|solar overcharging discharge
+I have also completed in-plant training at a substation and an NPTEL certification in Power Electronics.|substation certification Power
+
+Beyond coursework, I conducted a campus energy audit with classmates and suggested ways to cut idle lighting loads.|audit idle lighting
+My key strengths are analytical thinking, safety awareness, and dependable teamwork.|analytical safety dependable
+
+My goal is to become an energy engineer who makes buildings and industries more efficient.|energy buildings efficient
+I am excited about the Graduate Engineer Trainee role at Schneider Electric because of your focus on electrification and sustainability, and I hope to contribute sound fundamentals and practical analysis to your projects.|electrification sustainability fundamentals`],
+
+["Civil Engineering","AECOM — Graduate Civil Engineer",`
+Good morning. I'm Bellatrix, a final-year B.E. Civil Engineering student at SRM Valliammai Engineering College.|final-year Civil Engineering
+
+My primary area of interest is structural design and sustainable urban infrastructure.|structural sustainable infrastructure
+My technical skills include AutoCAD, STAAD.Pro, total station surveying, and quantity estimation.|STAAD.Pro surveying estimation
+For my main project, I designed a stormwater drainage layout for a flood-prone street, using level surveys and local rainfall data.|drainage flood-prone rainfall
+I also completed a one-month internship at a building site, where I checked reinforcement placement against drawings.|internship reinforcement drawings
+
+Outside academics, I volunteer with NSS and helped coordinate a clean-up drive near a local lake.|volunteer coordinate lake
+My key strengths are careful planning, site awareness, and clear communication with workers and engineers.|planning awareness communication
+
+I aspire to design resilient infrastructure that keeps cities safe during heavy monsoons.|resilient cities monsoons
+I am drawn to the Graduate Civil Engineer role at AECOM because of your global infrastructure and water projects, and I hope to contribute accurate drawings and diligent design support to your teams.|water accurate diligent`]
 ];
 
 const QuestDatabase=Object.fromEntries(INTROS.map(([dept,title,body],i)=>{
