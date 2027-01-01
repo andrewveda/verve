@@ -42,7 +42,7 @@ My career goal is to design reliable, real-time firmware for connected hardware.
 I am very interested in the Embedded Software Engineer role at Qualcomm because of your leadership in wireless and edge-device architectures, and I hope to contribute disciplined testing and firmware development to your engineering group.|wireless architectures disciplined`],
 
 ["Electrical and Instrumentation","Siemens — Graduate Trainee Engineer",`
-Good morning. I'm Horace, a final-year B.E. Electrical and Instrumentation Engineering student at SRM Valliammai Engineering College.|Electrical Electronics Engineering
+Good morning. I'm Horace, a final-year B.E. Electrical and Instrumentation Engineering student at SRM Valliammai Engineering College.|Electrical Instrumentation Engineering
 
 My primary area of interest is power distribution and industrial automation.|distribution industrial automation
 My technical skills include PLC basics, MATLAB, circuit protection analysis, and reading electrical schematics.|protection analysis schematics
