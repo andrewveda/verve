@@ -83,7 +83,7 @@ function dashboard(){
  armed=false;run++;clearInterval(clock);history.replaceState({},'',location.pathname);scrollTo(0,0);
  const done=store('completedInterview')||[];
  app.innerHTML='<div class="page center"><p class="eyebrow">SRM Valliammai Engineering College</p><h1>Interview Quest Library</h1><p class="sub">'+esc(name)+' '+esc(dept)+'</p><div id="grid"></div></div>';
- Object.keys(db).forEach(k=>{const b=document.createElement('button');b.className='card';b.innerHTML=(done.includes(k)?'<span class="done">✓ Completed</span>':'')+'<span class="eyebrow">'+esc(db[k].questID)+'</span><span class="title">'+esc(db[k].title)+'</span><span class="sub">'+esc(db[k].subtitle)+'</span>';b.onclick=()=>{history.pushState({},'','?quest='+k);start(k)};$('grid').appendChild(b)});
+ Object.keys(db).forEach(k=>{const b=document.createElement('button');b.className='card';b.innerHTML=(done.includes(k)?'<span class="done">✓ Completed</span>':'')+'<span class="title">'+esc(db[k].title)+'</span>';b.onclick=()=>{history.pushState({},'','?quest='+k);start(k)};$('grid').appendChild(b)});
  sync();
 }
 async function sync(){
@@ -96,8 +96,7 @@ async function sync(){
 function start(key){
  armed=false;run++;clearInterval(clock);
  S={key,speaker:speakerOf(key),list:steps(key),i:0,correct:0,wrong:0,gems:0,t0:Date.now()};
- app.innerHTML='<div class="bar" id="bar"></div><div class="strip"><button class="pill" id="home">← Library</button><span class="pill" id="gems">💎 0</span><span class="pill" id="count"></span></div><div class="page" style="padding-top:4.5rem" id="chat"></div><button class="btn" id="next">Continue</button>';
- $('home').onclick=dashboard;
+ app.innerHTML='<div class="bar" id="bar"></div><div class="strip"><span class="pill" id="gems">💎 0</span><span class="pill" id="count"></span></div><div class="page" style="padding-top:4.5rem" id="chat"></div><button class="btn" id="next">Continue</button>';
  $('next').onclick=()=>{$('next').style.display='none';S.i++;show()};
  howToPlay(()=>{S.t0=Date.now();arm();show()});
 }
@@ -108,8 +107,8 @@ function abort(){
  if(!armed)return;
  armed=false;run++;scrollTo(0,0);
  const key=S.key;
- app.innerHTML='<div class="page"><div class="score"><h1>Test ended</h1><p>You left the test window or tried to open developer tools. Your score has not been sent.</p><button class="btn" id="again">Start again</button><br><button class="btn" id="lib">Library</button></div></div>';
- $('again').onclick=()=>start(key);$('lib').onclick=dashboard;
+ app.innerHTML='<div class="page"><div class="score"><h1>Test ended</h1><p>You left the test window or tried to open developer tools. Your score has not been sent.</p><button class="btn" id="again">Start again</button><br></div></div>';
+ $('again').onclick=()=>start(key);
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)abort()});
 window.addEventListener('blur',abort);
@@ -127,20 +126,14 @@ document.addEventListener('contextmenu',e=>{if(armed)e.preventDefault()});
 function howToPlay(begin){
  const v=document.createElement('div');v.className='veil';
  v.innerHTML=`<div class="pop" role="dialog" aria-modal="true" aria-labelledby="how">
- <h2 id="how">Prepare to make your first impression</h2>
- <p>A clear, confident introduction can set the tone for your placement interview. Use this exercise to learn how a strong one is built, so that you can shape your own.</p>
- <h3>How it works</h3>
+ <h2 id="how">Your first impression starts here</h2>
+ <p>Every confident interview begins with a strong introduction. Build yours, one sentence at a time.</p>
  <ol>
-  <li>Read each sentence carefully as it appears.</li>
-  <li>Select the word that completes the blank. Continue if there is none.</li>
-  <li>A correct answer earns a gem. An incorrect answer costs one, and you will attempt the sentence again.</li>
+  <li>Read each sentence in full.</li>
+  <li>Pick the missing word. The blank moves when you retry.</li>
+  <li>New technical terms? Keep going. These unfamiliar words you encounter here will strengthen your vocabulary and prepare you for the verbal ability sections of placement aptitude tests.</li>
  </ol>
- <h3>Learning beyond your discipline</h3>
- <p>Some technical terms from other departments may be unfamiliar to you. This is expected. Repetition is an important part of learning, and each attempt will help you become more comfortable with the language.</p>
- <h3>Sharpen your concentration</h3>
- <p>When a sentence returns, the blank will appear in a different place. Read the whole sentence again. This attention to detail is essential for the linguistic rounds in some quantitative aptitude tests.</p>
- <h3>This test is actively monitored</h3>
- <p>Stay on this screen until you finish. Minimising the window, switching tabs or apps, or opening the developer console will end the test, and your score will not be sent.</p>
+ <p style="margin-top:1rem"><strong>This test is actively monitored.</strong> Stay on this screen until you finish.</p>
  <button class="btn" id="begin">Begin practice</button></div>`;
  app.appendChild(v);$('begin').focus();
  $('begin').onclick=()=>{v.remove();begin()};
@@ -201,8 +194,8 @@ async function finish(){
  let saved=false;for(let t=0;t<3&&!saved;t++)saved=await send(sub);
  if(!saved)store('pendingInterview',[...(store('pendingInterview')||[]),sub]);
  if(me!==run)return;scrollTo(0,0);
- app.innerHTML='<div class="page"><div class="score"><p class="eyebrow">'+esc(db[R.key].questID)+' complete</p><h1>'+(R.wrong?'Well done.':'Perfect.')+'</h1><p>'+esc(name)+' '+esc(dept)+'</p><p>✓ '+R.correct+' correct, ✗ '+R.wrong+' wrong, 💎 '+R.gems+'</p><p id="status">'+(saved?'✓ Results saved':'⚠ Could not reach server <button class="pill" id="retry">Retry</button>')+'</p><button class="btn" id="nq">Next: '+esc(db[nk].title)+'</button><br><button class="btn" id="pdf">Download report</button><br><button class="btn" id="lib">Library</button></div></div>';
- $('nq').onclick=()=>{history.pushState({},'','?quest='+nk);start(nk)};$('lib').onclick=dashboard;
+ app.innerHTML='<div class="page"><div class="score"><p class="eyebrow">'+esc(db[R.key].questID)+' complete</p><h1>'+(R.wrong?'Well done.':'Perfect.')+'</h1><p>'+esc(name)+' '+esc(dept)+'</p><p>✓ '+R.correct+' correct, ✗ '+R.wrong+' wrong, 💎 '+R.gems+'</p><p id="status">'+(saved?'✓ Results saved':'⚠ Could not reach server <button class="pill" id="retry">Retry</button>')+'</p><button class="btn" id="nq">Next: '+esc(db[nk].title)+'</button><br><button class="btn" id="pdf">Download report</button></div></div>';
+ $('nq').onclick=()=>{history.pushState({},'','?quest='+nk);start(nk)};
  if(!saved)$('retry').onclick=async()=>{$('status').textContent=await resend()?'✓ Results saved':'⚠ Still not saved. It will be sent next time.'};
  $('pdf').onclick=()=>{const doc=new jspdf.jsPDF(),q=db[R.key];
   doc.setFontSize(14);doc.text('SRM Valliammai Engineering College',105,15,{align:'center'});doc.setFontSize(11);doc.text(q.questID+': '+q.title,105,23,{align:'center'});
