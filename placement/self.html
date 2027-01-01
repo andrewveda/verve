@@ -194,16 +194,16 @@ async function finish(){
  let saved=false;for(let t=0;t<3&&!saved;t++)saved=await send(sub);
  if(!saved)store('pendingInterview',[...(store('pendingInterview')||[]),sub]);
  if(me!==run)return;scrollTo(0,0);
- app.innerHTML='<div class="page"><div class="score"><p class="eyebrow">'+esc(db[R.key].questID)+' complete</p><h1>'+(R.wrong?'Well done.':'Perfect.')+'</h1><p>'+esc(name)+' '+esc(dept)+'</p><p>✓ '+R.correct+' correct, ✗ '+R.wrong+' wrong, 💎 '+R.gems+'</p>
- <p id="status">'+(saved?'✓ Results saved':'⚠ Could not reach server <button class="pill" id="retry">Retry</button>')+'</p>
+ app.innerHTML = `<div class="page"><div class="score"><p class="eyebrow">${esc(db[R.key].questID)} complete</p><h1>${R.wrong ? 'Well done.' : 'Perfect.'}</h1><p>${esc(name)} ${esc(dept)}</p><p>✓ ${R.correct} correct, ✗ ${R.wrong} wrong, 💎 ${R.gems}</p>
+<p id="status">${saved ? '✓ Results saved' : '⚠ Could not reach server <button class="pill" id="retry">Retry</button>'}</p>
 <div style="margin-top:1.2rem;padding:1rem;background:var(--paper);border:1px solid var(--border);border-radius:12px;text-align:left">
 <h3 style="font-family:Cormorant Garamond,serif;font-size:1.4rem">Your GitHub Learning Portfolio</h3>
 <p style="margin-top:.5rem">Create a GitHub repository titled <strong>Professional Communication Laboratory</strong>.</p>
 <p style="margin-top:.5rem">After completing each Quest, download your PDF report and upload it to this repository.</p>
 <p style="margin-top:.8rem;font-style:italic;color:var(--goldk)">Small efforts, repeated consistently, build professional skills and bring you closer to your dream job.</p>
 </div>
-<button class="btn" id="nq">Next: '+esc(db[nk].title)+'</button>
-  <br><button class="btn" id="pdf">Download report</button></div></div>';
+<button class="btn" id="nq">Next: ${esc(db[nk].title)}</button>
+<br><button class="btn" id="pdf">Download report</button></div></div>`;
  $('nq').onclick=()=>{history.pushState({},'','?quest='+nk);start(nk)};
  if(!saved)$('retry').onclick=async()=>{$('status').textContent=await resend()?'✓ Results saved':'⚠ Still not saved. It will be sent next time.'};
  $('pdf').onclick=()=>{const doc=new jspdf.jsPDF(),q=db[R.key];
