@@ -107,7 +107,7 @@ function abort(){
  if(!armed)return;
  armed=false;run++;scrollTo(0,0);
  const key=S.key;
- app.innerHTML='<div class="page"><div class="score"><h1>Test ended</h1><p>You left the test window or tried to open developer tools. Your score has not been sent.</p><button class="btn" id="again">Start again</button><br></div></div>';
+ app.innerHTML='<div class="page"><div class="score"><h1>Test ended</h1><p>You left the test window. Your score has not been sent.</p><button class="btn" id="again">Start again</button><br></div></div>';
  $('again').onclick=()=>start(key);
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)abort()});
