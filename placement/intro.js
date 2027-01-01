@@ -13,7 +13,7 @@ I bring strong problem-solving skills, structured thinking, and steady teamwork 
 My goal is to grow into a backend engineer who builds reliable, scalable services.|reliable scalable services
 I am excited about the Software Development Engineer I role at Amazon because of your focus on high-scale distributed systems, and I hope to contribute clean, maintainable code while learning from experienced engineering teams.|distributed contribute maintainable`],
 
-["AI and Data Science","Microsoft — Associate Data Analyst",`
+["AI and Data Science","Microsoft — Data Analyst",`
 Hello, I'm Albus, a final-year B.Tech. Artificial Intelligence and Data Science student at SRM Valliammai Engineering College.|Artificial Intelligence Science
 
 My main area of interest is data analytics and predictive modeling.|analytics predictive modeling
@@ -25,9 +25,9 @@ Beyond coursework, I have presented two technical papers at department symposium
 My key strengths are analytical rigor, clear communication, and thorough preparation.|analytical communication preparation
 
 I aim to build a career turning messy operational data into clear business decisions.|operational business decisions
-I am keen on the Associate Data Analyst role at Microsoft because of the scale and real-world impact of your enterprise analytics, and I look forward to contributing accurate data preparation and reporting to your team.|enterprise accurate reporting`],
+I am keen on the Data Analyst role at Microsoft because of the scale and real-world impact of your enterprise analytics, and I look forward to contributing accurate data preparation and reporting to your team.|enterprise accurate reporting`],
 
-["Electronics and Communication","Qualcomm — Associate Embedded Engineer",`
+["Electronics and Communication","Qualcomm — Embedded Engineer",`
 Good afternoon. I'm Severus, a final-year B.E. Electronics and Communication Engineering student at SRM Valliammai Engineering College.|Electronics Communication Engineering
 
 My core area of interest is embedded systems and firmware development.|embedded firmware development
@@ -39,7 +39,7 @@ On campus, I coordinated registrations for our department symposium alongside tw
 My core strengths are practical troubleshooting, adaptability, and organized delegation.|troubleshooting adaptability delegation
 
 My career goal is to design reliable, real-time firmware for connected hardware.|reliable real-time hardware
-I am very interested in the Associate Embedded Software Engineer role at Qualcomm because of your leadership in wireless and edge-device architectures, and I hope to contribute disciplined testing and firmware development to your engineering group.|wireless architectures disciplined`],
+I am very interested in the Embedded Software Engineer role at Qualcomm because of your leadership in wireless and edge-device architectures, and I hope to contribute disciplined testing and firmware development to your engineering group.|wireless architectures disciplined`],
 
 ["Electrical and Instrumentation","Siemens — Graduate Trainee Engineer",`
 Good morning. I'm Horace, a final-year B.E. Electrical and Instrumentation Engineering student at SRM Valliammai Engineering College.|Electrical Electronics Engineering
@@ -84,7 +84,7 @@ My key strengths are field adaptability, clear communication with stakeholders, 
 My career goal is to design and implement water-efficient agricultural systems that directly help farmers.|implement water-efficient agricultural
 I am very interested in the Graduate Field Engineer Trainee role at Netafim because of your global leadership in precision drip irrigation, and I hope to contribute grounded field research and dedicated on-site support to your projects.|leadership precision dedicated`],
 
-["Information Technology","Accenture — Associate Software Engineer",`
+["Information Technology","Accenture — Software Engineer",`
 Good morning. I'm Hermione, a final-year B.Tech. Information Technology student at SRM Valliammai Engineering College.|final-year Information Technology
 
 My primary area of interest is full-stack web development and cloud computing.|full-stack web cloud
@@ -96,7 +96,7 @@ Outside academics, I maintain the website for our department club and help junio
 My key strengths are quick learning, careful testing, and clear documentation.|learning testing documentation
 
 My goal is to grow into a solution architect who designs secure, user-friendly applications.|architect secure user-friendly
-I am keen on the Associate Software Engineer role at Accenture because of your work across many industries and technologies, and I hope to contribute dependable code while learning from client projects.|industries dependable client`],
+I am keen on the Software Engineer role at Accenture because of your work across many industries and technologies, and I hope to contribute dependable code while learning from client projects.|industries dependable client`],
 
 ["Medical Electronics","GE HealthCare — Graduate Engineer Trainee",`
 Good afternoon. I'm Molly, a final-year B.E. Medical Electronics Engineering student at SRM Valliammai Engineering College.|final-year Medical Electronics
