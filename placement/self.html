@@ -34,6 +34,9 @@ input,select{width:100%;padding:.8rem;margin-top:1rem;border:1px solid var(--bor
 .choice{padding:.5rem 1.1rem;font-size:1.08rem;background:var(--white);border:1px solid var(--border);border-radius:14px;cursor:pointer;color:var(--ink)}.choice:hover{border-color:var(--gold);transform:translateY(-2px)}
 #next{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:50;display:none}
 .score{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:2rem 1.5rem;text-align:center;line-height:2}
+.veil{position:fixed;inset:0;z-index:100;background:rgba(28,25,22,.55);display:flex;padding:1rem;overflow-y:auto}
+.pop{margin:auto;max-width:480px;background:var(--white);border-radius:18px;padding:1.6rem;line-height:1.6;font-size:.95rem}
+.pop h2{font-size:1.8rem;font-weight:500;line-height:1.25}.pop h3{font-size:.95rem;margin-top:1rem}.pop ol{padding-left:1.2rem;margin-top:.4rem}
 </style></head><body><main id="app"></main>
 <script src="intro.js"></script>
 <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -72,12 +75,12 @@ function identity(){
  dept=g?(g.dept||''):store('playerDept')||localStorage.getItem('playerDept')||'';
 }
 function gate(then){
- run++;clearInterval(clock);
+ armed=false;run++;clearInterval(clock);
  app.innerHTML='<div class="page center"><p class="eyebrow">Welcome</p><h1>Before You Begin</h1><input id="nm" placeholder="Your name"><select id="dp"><option value="">Department</option>'+['Agri and Civil','Cyber Security','CSE-1','CSE-2','CSE-3','Mechanical Engineering','ECE-1','ECE-2','ECE-3','AI DS-1','AI DS-2','EEE','EIE','Medical Electronics','IT-1','IT-2'].map(d=>'<option>'+d+'</option>').join('')+'</select><button class="btn" id="go">Continue</button></div>';
  $('go').onclick=()=>{if(!$('nm').value.trim()||!$('dp').value)return;name=$('nm').value.trim();dept=$('dp').value;try{localStorage.setItem('playerName',name);localStorage.setItem('playerDept',dept)}catch(e){}then()};
 }
 function dashboard(){
- run++;clearInterval(clock);history.replaceState({},'',location.pathname);scrollTo(0,0);
+ armed=false;run++;clearInterval(clock);history.replaceState({},'',location.pathname);scrollTo(0,0);
  const done=store('completedInterview')||[];
  app.innerHTML='<div class="page center"><p class="eyebrow">SRM Valliammai Engineering College</p><h1>Interview Quest Library</h1><p class="sub">'+esc(name)+' '+esc(dept)+'</p><div id="grid"></div></div>';
  Object.keys(db).forEach(k=>{const b=document.createElement('button');b.className='card';b.innerHTML=(done.includes(k)?'<span class="done">✓ Completed</span>':'')+'<span class="eyebrow">'+esc(db[k].questID)+'</span><span class="title">'+esc(db[k].title)+'</span><span class="sub">'+esc(db[k].subtitle)+'</span>';b.onclick=()=>{history.pushState({},'','?quest='+k);start(k)};$('grid').appendChild(b)});
@@ -91,13 +94,56 @@ async function sync(){
   if(add.length){store('completedInterview',done.concat(add));if($('grid'))dashboard()}}catch(e){}
 }
 function start(key){
- run++;clearInterval(clock);
+ armed=false;run++;clearInterval(clock);
  S={key,speaker:speakerOf(key),list:steps(key),i:0,correct:0,wrong:0,gems:0,t0:Date.now()};
- app.innerHTML='<div class="bar" id="bar"></div><div class="strip"><button class="pill" id="home">← Library</button><span class="pill" id="time">⏳ 0s</span><span class="pill" id="gems">💎 0</span><span class="pill" id="count"></span></div><div class="page" style="padding-top:4.5rem" id="chat"></div><button class="btn" id="next">Continue</button>';
+ app.innerHTML='<div class="bar" id="bar"></div><div class="strip"><button class="pill" id="home">← Library</button><span class="pill" id="gems">💎 0</span><span class="pill" id="count"></span></div><div class="page" style="padding-top:4.5rem" id="chat"></div><button class="btn" id="next">Continue</button>';
  $('home').onclick=dashboard;
  $('next').onclick=()=>{$('next').style.display='none';S.i++;show()};
- clock=setInterval(()=>{const s=Math.floor((Date.now()-S.t0)/1000);$('time').textContent='⏳ '+(s>59?Math.floor(s/60)+'m ':'')+s%60+'s'},1000);
- show();
+ howToPlay(()=>{S.t0=Date.now();arm();show()});
+}
+let armed=false,base;
+const gap=()=>({w:outerWidth-innerWidth,h:outerHeight-innerHeight,z:devicePixelRatio});
+function arm(){armed=true;base=gap()}
+function abort(){
+ if(!armed)return;
+ armed=false;run++;scrollTo(0,0);
+ const key=S.key;
+ app.innerHTML='<div class="page"><div class="score"><h1>Test ended</h1><p>You left the test window or tried to open developer tools. Your score has not been sent.</p><button class="btn" id="again">Start again</button><br><button class="btn" id="lib">Library</button></div></div>';
+ $('again').onclick=()=>start(key);$('lib').onclick=dashboard;
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)abort()});
+window.addEventListener('blur',abort);
+window.addEventListener('resize',()=>{
+ if(!armed||!matchMedia('(pointer:fine)').matches)return;
+ const g=gap();
+ if(g.z!==base.z){base=g;return}
+ if(g.w-base.w>160||g.h-base.h>160)abort();
+});
+document.addEventListener('keydown',e=>{
+ if(!armed)return;
+ if(e.key==='F12'||((e.ctrlKey&&e.shiftKey||e.metaKey&&e.altKey)&&/^Key[IJC]$/.test(e.code))){e.preventDefault();abort()}
+});
+document.addEventListener('contextmenu',e=>{if(armed)e.preventDefault()});
+function howToPlay(begin){
+ const v=document.createElement('div');v.className='veil';
+ v.innerHTML=`<div class="pop" role="dialog" aria-modal="true" aria-labelledby="how">
+ <h2 id="how">Prepare to make your first impression</h2>
+ <p>A clear, confident introduction can set the tone for your placement interview. Use this exercise to learn how a strong one is built, so that you can shape your own.</p>
+ <h3>How it works</h3>
+ <ol>
+  <li>Read each sentence carefully as it appears.</li>
+  <li>Select the word that completes the blank. Continue if there is none.</li>
+  <li>A correct answer earns a gem. An incorrect answer costs one, and you will attempt the sentence again.</li>
+ </ol>
+ <h3>Learning beyond your discipline</h3>
+ <p>Some technical terms from other departments may be unfamiliar to you. This is expected. Repetition is an important part of learning, and each attempt will help you become more comfortable with the language.</p>
+ <h3>Sharpen your concentration</h3>
+ <p>When a sentence returns, the blank will appear in a different place. Read the whole sentence again. This attention to detail is essential for the linguistic rounds in some quantitative aptitude tests.</p>
+ <h3>This test is actively monitored</h3>
+ <p>Stay on this screen until you finish. Minimising the window, switching tabs or apps, or opening the developer console will end the test, and your score will not be sent.</p>
+ <button class="btn" id="begin">Begin practice</button></div>`;
+ app.appendChild(v);$('begin').focus();
+ $('begin').onclick=()=>{v.remove();begin()};
 }
 function show(){
  if(S.i>=S.list.length)return finish();
@@ -107,7 +153,9 @@ function show(){
  row.innerHTML=note?'<div><div class="name">'+esc(l.label)+'</div><div class="bubble"></div></div>':'<div class="avatar">'+(side==='left'?'👔':'🎓')+'</div><div class="col"><div class="name">'+(side==='left'?'Interview panel':esc(S.speaker))+'</div><div class="bubble"></div></div>';
  $('chat').appendChild(row);
  const bub=row.querySelector('.bubble');
- const answer=l.targets&&l.targets.length?l.targets[Math.floor(Math.random()*l.targets.length)]:null;
+ const fresh=(l.targets||[]).filter(w=>w!==l.last);
+ const answer=fresh.length?fresh[Math.floor(Math.random()*fresh.length)]:null;
+ l.last=answer;
  const safe=answer?answer.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'):'';
  const at=answer?l.text.search(new RegExp('\\b'+safe+'\\b')):-1;
  const parts=at<0?[l.text]:[l.text.slice(0,at),null,l.text.slice(at+answer.length)];
@@ -145,26 +193,26 @@ async function resend(){
  store('pendingInterview',still);return !still.length;
 }
 async function finish(){
- run++;const me=run;clearInterval(clock);
- const R=S,secs=Math.floor((Date.now()-R.t0)/1000),time=Math.floor(secs/60)+'m '+secs%60+'s',keys=Object.keys(db),nk=keys[(keys.indexOf(R.key)+1)%keys.length];
+ armed=false;run++;const me=run;clearInterval(clock);
+ const R=S,secs=Math.floor((Date.now()-R.t0)/1000),keys=Object.keys(db),nk=keys[(keys.indexOf(R.key)+1)%keys.length];
  store('completedInterview',[...new Set([...(store('completedInterview')||[]),R.key])]);
  const sub={student_name:name,department:dept,correct:R.correct,wrong:R.wrong,time_spent:secs,quest_id:qid(R.key)};
  app.innerHTML='<div class="page center">Saving your results…</div>';
  let saved=false;for(let t=0;t<3&&!saved;t++)saved=await send(sub);
  if(!saved)store('pendingInterview',[...(store('pendingInterview')||[]),sub]);
  if(me!==run)return;scrollTo(0,0);
- app.innerHTML='<div class="page"><div class="score"><p class="eyebrow">'+esc(db[R.key].questID)+' complete</p><h1>'+(R.wrong?'Well done.':'Perfect.')+'</h1><p>'+esc(name)+' '+esc(dept)+'</p><p>✓ '+R.correct+' correct, ✗ '+R.wrong+' wrong, 💎 '+R.gems+'</p><p>⏱ '+time+'</p><p id="status">'+(saved?'✓ Results saved':'⚠ Could not reach server <button class="pill" id="retry">Retry</button>')+'</p><button class="btn" id="nq">Next: '+esc(db[nk].title)+'</button><br><button class="btn" id="pdf">Download report</button><br><button class="btn" id="lib">Library</button></div></div>';
+ app.innerHTML='<div class="page"><div class="score"><p class="eyebrow">'+esc(db[R.key].questID)+' complete</p><h1>'+(R.wrong?'Well done.':'Perfect.')+'</h1><p>'+esc(name)+' '+esc(dept)+'</p><p>✓ '+R.correct+' correct, ✗ '+R.wrong+' wrong, 💎 '+R.gems+'</p><p id="status">'+(saved?'✓ Results saved':'⚠ Could not reach server <button class="pill" id="retry">Retry</button>')+'</p><button class="btn" id="nq">Next: '+esc(db[nk].title)+'</button><br><button class="btn" id="pdf">Download report</button><br><button class="btn" id="lib">Library</button></div></div>';
  $('nq').onclick=()=>{history.pushState({},'','?quest='+nk);start(nk)};$('lib').onclick=dashboard;
  if(!saved)$('retry').onclick=async()=>{$('status').textContent=await resend()?'✓ Results saved':'⚠ Still not saved. It will be sent next time.'};
  $('pdf').onclick=()=>{const doc=new jspdf.jsPDF(),q=db[R.key];
   doc.setFontSize(14);doc.text('SRM Valliammai Engineering College',105,15,{align:'center'});doc.setFontSize(11);doc.text(q.questID+': '+q.title,105,23,{align:'center'});
-  doc.autoTable({startY:30,body:[['Student',name],['Department',dept],['Correct',R.correct],['Wrong',R.wrong],['Gems',R.gems],['Time',time]]});
+  doc.autoTable({startY:30,body:[['Student',name],['Department',dept],['Correct',R.correct],['Wrong',R.wrong],['Gems',R.gems]]});
   doc.autoTable({startY:doc.lastAutoTable.finalY+8,head:[['Speaker','Sentence']],body:R.list.map(x=>[x.who==='note'?x.label:x.who==='candidate'?R.speaker:'Panel',x.text]),columnStyles:{0:{cellWidth:38}}});
   doc.save((name+'_'+q.questID).replace(/[^a-z0-9]/gi,'_')+'.pdf')};
 }
 function boot(){
  resend();const k=new URLSearchParams(location.search).get('quest');
- if(!Object.keys(db).length){app.textContent='The interview could not load. Keep data.js in the same folder as this page.';return}
+ if(!Object.keys(db).length){app.textContent='The interview could not load. Keep intro.js in the same folder as this page.';return}
  const go=()=>db[k]?start(k):dashboard();name&&dept?go():gate(go);
 }
 window.addEventListener('popstate',boot);
