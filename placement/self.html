@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interview Quest | SRM Valliammai Engineering College</title>
+<script src="https://andrewveda.com/verve/auth-guard.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+<style>
+:root{--white:#fff;--bg:#fafaf9;--paper:#f7f5f2;--border:#e8e3dc;--ink:#1c1916;--light:#8a8178;--gold:#c4956a;--goldk:#a07550;--sage:#5f855f;--error:#c0604a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+h1,h2,.bubble,.choice,.title{font-family:'Cormorant Garamond',Georgia,serif}
+.page{max-width:660px;margin:auto;padding:2rem 1.25rem 7rem}.center{text-align:center}
+.eyebrow{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{font-weight:300;font-size:2.4rem}
+.card{display:block;width:100%;text-align:left;background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.2rem 1.5rem;margin-top:1rem;cursor:pointer;font:inherit;color:inherit;transition:.25s}
+.card:hover{border-color:var(--gold);transform:translateY(-2px)}.title{display:block;font-size:1.35rem}.sub{font-size:.82rem;color:var(--light)}.done{float:right;color:var(--sage);font-size:.7rem}
+input,select{width:100%;padding:.8rem;margin-top:1rem;border:1px solid var(--border);border-radius:8px;font:1rem 'DM Sans';background:var(--white)}
+.btn{display:inline-block;padding:.8rem 2.4rem;border:0;border-radius:50px;background:var(--ink);color:#fff;font:500 .78rem 'DM Sans';letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-decoration:none;margin-top:1rem}
+.bar{position:fixed;top:0;left:0;height:2px;background:var(--gold);transition:width .6s;z-index:60}
+.strip{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,.93);border-bottom:1px solid var(--border);padding:.6rem 1.25rem;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:50;font-size:.78rem}
+.pill{background:var(--paper);border:1px solid var(--border);border-radius:20px;padding:.28rem .7rem;cursor:default;font:inherit;color:inherit}button.pill{cursor:pointer}
+.row{display:flex;gap:.7rem;padding:.5rem 0;animation:reveal .5s both;transition:.3s}
+.row.left{padding-right:2.5rem}.row.right{flex-direction:row-reverse;padding-left:2.5rem}.row.narrator{justify-content:center;text-align:center;padding:.6rem 1.5rem}
+@keyframes reveal{from{opacity:0;transform:translateY(14px)}}
+.avatar{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.col{flex:1;min-width:0}.name{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--light);margin-bottom:.3rem}.right .name{text-align:right}
+.bubble{font-size:1.22rem;line-height:1.7;background:var(--white);border:1px solid var(--border);border-radius:16px;padding:.85rem 1.1rem}
+.right .bubble{background:#eef5ee}.narrator .bubble{background:none;border:0;padding:0;font-size:1.08rem;font-style:italic;color:#6d655d}
+.blank{min-width:70px;border:0;border-bottom:1.5px solid var(--gold);background:rgba(196,149,106,.1);font:600 italic 1em 'Cormorant Garamond';color:var(--goldk);cursor:pointer}
+.blank.wrong{border-color:var(--error);animation:shake .45s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.deck{display:flex;flex-wrap:wrap;gap:.6rem;padding-top:.8rem;animation:reveal .4s both}.right .deck{justify-content:flex-end}
+.choice{padding:.5rem 1.1rem;font-size:1.08rem;background:var(--white);border:1px solid var(--border);border-radius:14px;cursor:pointer;color:var(--ink)}.choice:hover{border-color:var(--gold);transform:translateY(-2px)}
+#next{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:50;display:none}
+.score{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:2rem 1.5rem;text-align:center;line-height:2}
+</style></head><body><main id="app"></main>
+<script src="intro.js"></script>
+<script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+const API='https://yellow-lab-4999.andrewveda.workers.dev';
+let sb=null;try{sb=supabase.createClient(API,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFoZXpzc29jenZwYmt0ZWZmY2d6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI4NTk1ODUsImV4cCI6MjA3ODQzNTU4NX0.2ZlqXnZxv0opkhynAT7OlK4S-xPygcc7ETUyTXRfGHE')}catch(e){}
+const db=typeof QuestDatabase==='undefined'?{}:QuestDatabase,app=document.getElementById('app'),$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const shuffle=a=>a.sort(()=>Math.random()-.5);
+const qid=k=>'Interview '+db[k].questID;
+const speakerOf=k=>{
+ const q=db[k];
+ if(q.speaker)return q.speaker;
+ const first=(q.conversation||[]).find(l=>l.speaker==='candidate');
+ const m=first&&first.text.match(/I'm\s+([A-Za-z]+)/);
+ return m?m[1]:'Candidate';
+};
+let name='',dept='',run=0,S,clock;
+
+/* Each answer is followed by its explanations, one sentence per step */
+function steps(key){
+ const conv=db[key].conversation||[];
+ const out=conv[0]&&conv[0].speaker==='candidate'?[{who:'panel',text:'Tell me about yourself.',targets:[]}]:[];
+ let notes=[];
+ const flush=()=>{out.push(...notes);notes=[]};
+ conv.forEach(l=>{
+  if(l.speaker!=='candidate'||l.why)flush();
+  out.push({who:l.speaker,text:l.text,targets:l.targets});
+  if(l.why)notes=[{who:'note',label:'Why this wording',text:l.why},{who:'note',label:'Behavioural science',text:l.science}];
+ });flush();return out;
+}
+function identity(){
+ const g=window.GH;
+ name=g?(g.name||g.username||''):store('playerName')||localStorage.getItem('playerName')||'';
+ dept=g?(g.dept||''):store('playerDept')||localStorage.getItem('playerDept')||'';
+}
+function gate(then){
+ run++;clearInterval(clock);
+ app.innerHTML='<div class="page center"><p class="eyebrow">Welcome</p><h1>Before You Begin</h1><input id="nm" placeholder="Your name"><select id="dp"><option value="">Department</option>'+['Agri and Civil','Cyber Security','CSE-1','CSE-2','CSE-3','Mechanical Engineering','ECE-1','ECE-2','ECE-3','AI DS-1','AI DS-2','EEE','EIE','Medical Electronics','IT-1','IT-2'].map(d=>'<option>'+d+'</option>').join('')+'</select><button class="btn" id="go">Continue</button></div>';
+ $('go').onclick=()=>{if(!$('nm').value.trim()||!$('dp').value)return;name=$('nm').value.trim();dept=$('dp').value;try{localStorage.setItem('playerName',name);localStorage.setItem('playerDept',dept)}catch(e){}then()};
+}
+function dashboard(){
+ run++;clearInterval(clock);history.replaceState({},'',location.pathname);scrollTo(0,0);
+ const done=store('completedInterview')||[];
+ app.innerHTML='<div class="page center"><p class="eyebrow">SRM Valliammai Engineering College</p><h1>Interview Quest Library</h1><p class="sub">'+esc(name)+' '+esc(dept)+'</p><div id="grid"></div></div>';
+ Object.keys(db).forEach(k=>{const b=document.createElement('button');b.className='card';b.innerHTML=(done.includes(k)?'<span class="done">✓ Completed</span>':'')+'<span class="eyebrow">'+esc(db[k].questID)+'</span><span class="title">'+esc(db[k].title)+'</span><span class="sub">'+esc(db[k].subtitle)+'</span>';b.onclick=()=>{history.pushState({},'','?quest='+k);start(k)};$('grid').appendChild(b)});
+ sync();
+}
+async function sync(){
+ if(!sb||!name)return;
+ try{const {data}=await sb.from('report_card_view').select('quest_list').ilike('name',name);
+  const ids=(data||[]).flatMap(r=>(r.quest_list||'').split(',')).map(x=>x.trim().toLowerCase()),done=store('completedInterview')||[];
+  const add=Object.keys(db).filter(k=>ids.includes(qid(k).toLowerCase())&&!done.includes(k));
+  if(add.length){store('completedInterview',done.concat(add));if($('grid'))dashboard()}}catch(e){}
+}
+function start(key){
+ run++;clearInterval(clock);
+ S={key,speaker:speakerOf(key),list:steps(key),i:0,correct:0,wrong:0,gems:0,t0:Date.now()};
+ app.innerHTML='<div class="bar" id="bar"></div><div class="strip"><button class="pill" id="home">← Library</button><span class="pill" id="time">⏳ 0s</span><span class="pill" id="gems">💎 0</span><span class="pill" id="count"></span></div><div class="page" style="padding-top:4.5rem" id="chat"></div><button class="btn" id="next">Continue</button>';
+ $('home').onclick=dashboard;
+ $('next').onclick=()=>{$('next').style.display='none';S.i++;show()};
+ clock=setInterval(()=>{const s=Math.floor((Date.now()-S.t0)/1000);$('time').textContent='⏳ '+(s>59?Math.floor(s/60)+'m ':'')+s%60+'s'},1000);
+ show();
+}
+function show(){
+ if(S.i>=S.list.length)return finish();
+ const me=run,l=S.list[S.i],note=l.who==='note',side=note?'narrator':l.who==='candidate'?'right':'left';
+ $('count').textContent=(S.i+1)+' / '+S.list.length;$('bar').style.width=S.i/S.list.length*100+'%';
+ const row=document.createElement('div');row.className='row '+side;
+ row.innerHTML=note?'<div><div class="name">'+esc(l.label)+'</div><div class="bubble"></div></div>':'<div class="avatar">'+(side==='left'?'👔':'🎓')+'</div><div class="col"><div class="name">'+(side==='left'?'Interview panel':esc(S.speaker))+'</div><div class="bubble"></div></div>';
+ $('chat').appendChild(row);
+ const bub=row.querySelector('.bubble');
+ const answer=l.targets&&l.targets.length?l.targets[Math.floor(Math.random()*l.targets.length)]:null;
+ const safe=answer?answer.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'):'';
+ const at=answer?l.text.search(new RegExp('\\b'+safe+'\\b')):-1;
+ const parts=at<0?[l.text]:[l.text.slice(0,at),null,l.text.slice(at+answer.length)];
+ const tokens=parts.flatMap(p=>p===null?[null]:p.split(/(?<= )/).filter(Boolean));
+ let n=0;
+ (function word(){
+  if(me!==run)return;
+  if(n<tokens.length){
+   if(tokens[n]===null){const b=document.createElement('button');b.className='blank';b.textContent='· · ·';bub.appendChild(b)}
+   else bub.appendChild(document.createTextNode(tokens[n]));
+   n++;row.scrollIntoView({behavior:'smooth',block:'end'});return setTimeout(word,80);
+  }
+  if(at<0){$('next').style.display='inline-block';return}
+  deck(row,answer,me);
+ })();
+}
+function deck(row,answer,me){
+ const pool=shuffle([...new Set(S.list.flatMap(x=>x.targets||[]))].filter(w=>w.toLowerCase()!==answer.toLowerCase())).slice(0,3);
+ const d=document.createElement('div');d.className='deck';const blank=row.querySelector('.blank');let locked=false;
+ shuffle([answer,...pool]).forEach(w=>{const c=document.createElement('button');c.className='choice';c.textContent=w;
+  c.onclick=()=>{if(locked)return;locked=true;
+   const ok=w===answer;ok?(S.correct++,S.gems++):(S.wrong++,S.gems--);$('gems').textContent='💎 '+S.gems;
+   if(ok){blank.textContent=w;blank.disabled=true;d.remove();S.i++;setTimeout(()=>me===run&&show(),900)}
+   else{blank.classList.add('wrong');setTimeout(()=>{row.style.opacity=0;setTimeout(()=>{if(me!==run)return;row.remove();show()},300)},800)}
+  };d.appendChild(c)});
+ row.querySelector('.col').appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});
+}
+async function send(p){
+ try{const c=new AbortController();setTimeout(()=>c.abort(),4000);
+  const r=await fetch(API+'/functions/v1/logQuest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p),signal:c.signal});
+  return r.ok&&(await r.json()).success===true}catch(e){return false}
+}
+async function resend(){
+ const still=[];for(const p of store('pendingInterview')||[])if(!await send(p))still.push(p);
+ store('pendingInterview',still);return !still.length;
+}
+async function finish(){
+ run++;const me=run;clearInterval(clock);
+ const R=S,secs=Math.floor((Date.now()-R.t0)/1000),time=Math.floor(secs/60)+'m '+secs%60+'s',keys=Object.keys(db),nk=keys[(keys.indexOf(R.key)+1)%keys.length];
+ store('completedInterview',[...new Set([...(store('completedInterview')||[]),R.key])]);
+ const sub={student_name:name,department:dept,correct:R.correct,wrong:R.wrong,time_spent:secs,quest_id:qid(R.key)};
+ app.innerHTML='<div class="page center">Saving your results…</div>';
+ let saved=false;for(let t=0;t<3&&!saved;t++)saved=await send(sub);
+ if(!saved)store('pendingInterview',[...(store('pendingInterview')||[]),sub]);
+ if(me!==run)return;scrollTo(0,0);
+ app.innerHTML='<div class="page"><div class="score"><p class="eyebrow">'+esc(db[R.key].questID)+' complete</p><h1>'+(R.wrong?'Well done.':'Perfect.')+'</h1><p>'+esc(name)+' '+esc(dept)+'</p><p>✓ '+R.correct+' correct, ✗ '+R.wrong+' wrong, 💎 '+R.gems+'</p><p>⏱ '+time+'</p><p id="status">'+(saved?'✓ Results saved':'⚠ Could not reach server <button class="pill" id="retry">Retry</button>')+'</p><button class="btn" id="nq">Next: '+esc(db[nk].title)+'</button><br><button class="btn" id="pdf">Download report</button><br><button class="btn" id="lib">Library</button></div></div>';
+ $('nq').onclick=()=>{history.pushState({},'','?quest='+nk);start(nk)};$('lib').onclick=dashboard;
+ if(!saved)$('retry').onclick=async()=>{$('status').textContent=await resend()?'✓ Results saved':'⚠ Still not saved. It will be sent next time.'};
+ $('pdf').onclick=()=>{const doc=new jspdf.jsPDF(),q=db[R.key];
+  doc.setFontSize(14);doc.text('SRM Valliammai Engineering College',105,15,{align:'center'});doc.setFontSize(11);doc.text(q.questID+': '+q.title,105,23,{align:'center'});
+  doc.autoTable({startY:30,body:[['Student',name],['Department',dept],['Correct',R.correct],['Wrong',R.wrong],['Gems',R.gems],['Time',time]]});
+  doc.autoTable({startY:doc.lastAutoTable.finalY+8,head:[['Speaker','Sentence']],body:R.list.map(x=>[x.who==='note'?x.label:x.who==='candidate'?R.speaker:'Panel',x.text]),columnStyles:{0:{cellWidth:38}}});
+  doc.save((name+'_'+q.questID).replace(/[^a-z0-9]/gi,'_')+'.pdf')};
+}
+function boot(){
+ resend();const k=new URLSearchParams(location.search).get('quest');
+ if(!Object.keys(db).length){app.textContent='The interview could not load. Keep data.js in the same folder as this page.';return}
+ const go=()=>db[k]?start(k):dashboard();name&&dept?go():gate(go);
+}
+window.addEventListener('popstate',boot);
+window.addEventListener('DOMContentLoaded',()=>{try{identity()}catch(e){}boot()});
+</script></body></html>
