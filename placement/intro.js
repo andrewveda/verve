@@ -140,7 +140,7 @@ My key strengths are careful planning, site awareness, and clear communication w
 I aspire to design resilient infrastructure that keeps cities safe during heavy monsoons.|resilient cities monsoons
 I am drawn to the Graduate Civil Engineer role at AECOM because of your global infrastructure and water projects, and I hope to contribute accurate drawings and diligent design support to your teams.|water accurate diligent`], 
  ["Cyber Security","Palo Alto Networks — Associate Security Analyst",`
-Good afternoon. I'm Jaqan, a final-year B.E. Computer Science and Engineering (Cyber Security) student at SRM Valliammai Engineering College.|final-year Cyber Security
+Good afternoon. I'm Jaqan, a final-year B.E. Cyber Security student at SRM Valliammai Engineering College.|final-year Cyber Security
 
 My primary area of interest is network security and threat detection.|primary network detection
 My technical skills include Python, Linux, Wireshark, Nmap, and basic SQL.|technical Wireshark Nmap
