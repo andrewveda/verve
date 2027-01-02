@@ -138,7 +138,21 @@ Outside academics, I volunteer with NSS and helped coordinate a clean-up drive n
 My key strengths are careful planning, site awareness, and clear communication with workers and engineers.|planning awareness communication
 
 I aspire to design resilient infrastructure that keeps cities safe during heavy monsoons.|resilient cities monsoons
-I am drawn to the Graduate Civil Engineer role at AECOM because of your global infrastructure and water projects, and I hope to contribute accurate drawings and diligent design support to your teams.|water accurate diligent`]
+I am drawn to the Graduate Civil Engineer role at AECOM because of your global infrastructure and water projects, and I hope to contribute accurate drawings and diligent design support to your teams.|water accurate diligent`], 
+ ["Cyber Security","Palo Alto Networks — Associate Security Analyst",`
+Good afternoon. I'm Jaqan, a final-year B.E. Computer Science and Engineering (Cyber Security) student at SRM Valliammai Engineering College.|final-year Cyber Security
+
+My primary area of interest is network security and threat detection.|primary network detection
+My technical skills include Python, Linux, Wireshark, Nmap, and basic SQL.|technical Wireshark Nmap
+For my main academic project, I built a Python log analyzer that monitors SSH logs in a local lab and flags brute-force login attempts automatically.|analyzer monitors brute-force
+I have also completed an NPTEL certification in Ethical Hacking and practiced vulnerability assessments on authorized lab platforms such as TryHackMe.|certification vulnerability authorized
+
+Outside academics, I coordinate weekend Capture the Flag practice sessions for our college team and share step-by-step write-ups with juniors.|coordinate practice write-ups
+My key strengths are methodical investigation, calm focus under pressure, and clear reporting.|methodical investigation reporting
+
+My career goal is to grow into a security analyst who defends cloud and network systems against evolving threats.|analyst defends evolving
+I am excited about the Associate Security Analyst role at Palo Alto Networks because of your leadership in network security and threat prevention, and I hope to contribute disciplined alert triage and careful documentation while learning from experienced defenders.|prevention triage defenders`]
+
 ];
 
 const QuestDatabase=Object.fromEntries(INTROS.map(([dept,title,body],i)=>{
